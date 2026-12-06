@@ -1046,24 +1046,24 @@ def scaffold_project(
         
         # config.h is local; config.example.h is safe to commit.
         config_content = generate_config_h(project_type, board, project_name)
-        (src_path / "config.example.h").write_text(config_content)
+        (src_path / "config.example.h").write_text(config_content, encoding="utf-8")
         config_path = src_path / "config.h"
         if config_path.exists():
             files_created.append("src/config.h (kept existing; not overwritten)")
         else:
-            config_path.write_text(config_content)
+            config_path.write_text(config_content, encoding="utf-8")
             files_created.append("src/config.h (gitignored)")
         files_created.append("src/config.example.h")
         
         # main.ino
         main_content = generate_main_ino(project_type, board, project_name)
-        (src_path / "main.ino").write_text(main_content)
+        (src_path / "main.ino").write_text(main_content, encoding="utf-8")
         files_created.append("src/main.ino")
         
         # platformio.ini
         libraries = proj.get("libraries", [])
         pio_content = generate_platformio_ini(board, project_name, libraries)
-        (base_path / "platformio.ini").write_text(pio_content)
+        (base_path / "platformio.ini").write_text(pio_content, encoding="utf-8")
         files_created.append("platformio.ini")
         
         # README.md
@@ -1081,7 +1081,7 @@ def scaffold_project(
   signal wires.
 - Never use a 9 V rectangular battery for motors; it cannot supply the current.
 """
-        (base_path / "README.md").write_text(readme_content)
+        (base_path / "README.md").write_text(readme_content, encoding="utf-8")
         files_created.append("README.md")
         
         # .gitignore
@@ -1092,7 +1092,7 @@ config.h
 *.elf
 *.hex
 '''
-        (base_path / ".gitignore").write_text(gitignore)
+        (base_path / ".gitignore").write_text(gitignore, encoding="utf-8")
         files_created.append(".gitignore")
         
         result = f"✓ Created project: {project_name}\n"

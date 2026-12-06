@@ -434,7 +434,7 @@ def interactive_mode():
     
     # Output
     filename = input("\nOutput filename [README.md]: ").strip() or "README.md"
-    with open(filename, 'w') as f:
+    with open(filename, 'w', encoding='utf-8') as f:
         f.write(readme)
     
     print(f"\n✓ Generated: {filename}")
@@ -480,7 +480,7 @@ def main():
     
     readme = generate_readme(project)
     
-    with open(args.output, 'w') as f:
+    with open(args.output, 'w', encoding='utf-8') as f:
         f.write(readme)
     
     print(f"Generated: {args.output}")

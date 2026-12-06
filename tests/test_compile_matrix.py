@@ -28,7 +28,7 @@ class CompileMatrixTests(unittest.TestCase):
         command = matrix.compile_command("snippet-i2c-uno", target, Path("/tmp/sketch"), Path("/tmp/build"))
         self.assertEqual(command[0], "arduino-cli")
         self.assertIn("arduino:avr:uno", command)
-        self.assertIn("/tmp/build", command)
+        self.assertIn(str(Path("/tmp/build")), command)
 
     def test_project_target_command_uses_pio(self) -> None:
         target = matrix.TARGETS["project-robot-uno"]

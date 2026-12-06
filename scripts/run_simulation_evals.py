@@ -56,7 +56,7 @@ def safe_relative(value: Any, label: str, errors: list[str]) -> Path | None:
         errors.append(f"{label} is missing or empty")
         return None
     path = Path(value)
-    if path.is_absolute() or "\\" in value or ".." in path.parts:
+    if path.is_absolute() or value.startswith(("/", "\\")) or (len(value) > 1 and value[1] == ":") or "\\" in value or ".." in path.parts:
         errors.append(f"{label} must be a relative POSIX path: {value!r}")
         return None
     return path
