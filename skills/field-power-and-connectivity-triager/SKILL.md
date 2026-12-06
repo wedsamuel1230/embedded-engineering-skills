@@ -25,8 +25,9 @@ Use this skill when the request includes:
 - "works on USB but not on my power supply"
 - WiFi connects on the bench but not in deployment
 - field-only resets, brownouts, or sensor instability
-- suspected regulator or wiring-path weakness
 - battery, VIN, or 3V3 supply-path questions
+- a device that runs for days on USB but weeks on battery, or sleeps at mA
+  instead of µA
 
 ## Workflow
 
@@ -38,7 +39,12 @@ Use this skill when the request includes:
    `references/wifi-and-peak-current.md`.
 4. Capture actual measurements from `references/measurement-checklist.md`
    before assuming the failure is in user code.
-5. If the target is Uno R4 WiFi, open `../../docs/board-support/uno-r4-family.md`
+5. If the device is battery-powered or fails only after sleep, measure the
+   battery current in the sleep state, not only the MCU sleep current. Add the
+   regulator quiescent current, USB-serial bridge, power LED, and sensor standby.
+6. If a USB-C source behaves differently from an A-to-C cable, check CC1/CC2
+   and the 5.1 kΩ Rd resistors before replacing the supply.
+7. If the target is Uno R4 WiFi, open `../../docs/board-support/uno-r4-family.md`
    and keep the connectivity-side hardware split explicit.
 
 ## Core Rules
@@ -50,6 +56,8 @@ Use this skill when the request includes:
   until measurements say otherwise.
 - Do not use nominal voltage or an idle current reading as proof of peak-current
   safety; compare the measured load path with the board and component limits.
+- A sleep-current budget is the sum of MCU sleep, regulator quiescent current,
+  USB-serial bridge, power LED, and sensor standby. Measure it at the battery.
 
 ## Verification
 

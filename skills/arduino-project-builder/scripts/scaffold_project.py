@@ -52,7 +52,7 @@ PROJECT_TYPES = {
         "sensors": ["BME280", "DHT22 (alternative)"],
         "features": ["WiFi connectivity", "MQTT publishing", "JSON formatting", "Deep sleep"],
         "patterns": ["config", "hardware-detection", "scheduler", "filtering"],
-        "libraries": ["WiFi", "PubSubClient", "ArduinoJson"],
+        "libraries": ["WiFi", "PubSubClient", "ArduinoJson", "DHT sensor library"],
         "board_requirement": "esp32",
     },
 }
@@ -67,6 +67,7 @@ BOARD_CONFIGS = {
         "baud": 9600,
         "sram": 2048,
         "defines": ["ARDUINO_AVR_UNO"],
+        "upload_speed": 115200,
     },
     "esp32": {
         "name": "ESP32 DevKit",
@@ -77,6 +78,7 @@ BOARD_CONFIGS = {
         "baud": 115200,
         "sram": 520000,
         "defines": ["ESP32"],
+        "upload_speed": 921600,
     },
     "rp2040": {
         "name": "Raspberry Pi Pico",
@@ -87,6 +89,51 @@ BOARD_CONFIGS = {
         "baud": 115200,
         "sram": 264000,
         "defines": ["ARDUINO_ARCH_RP2040"],
+        "upload_speed": 115200,
+    },
+    "esp32c6": {
+        "name": "ESP32-C6 DevKitC-1",
+        "platform": "espressif32",
+        "board": "esp32-c6-devkitc-1",
+        "framework": "arduino",
+        "f_cpu": "160000000L",
+        "baud": 115200,
+        "sram": 520000,
+        "defines": ["ARDUINO_ESP32C6_DEV"],
+        "upload_speed": 921600,
+    },
+    "esp32c3": {
+        "name": "ESP32-C3 DevKitC-02",
+        "platform": "espressif32",
+        "board": "esp32-c3-devkitc-02",
+        "framework": "arduino",
+        "f_cpu": "160000000L",
+        "baud": 115200,
+        "sram": 400000,
+        "defines": ["ARDUINO_ESP32C3_DEV"],
+        "upload_speed": 921600,
+    },
+    "esp32s3": {
+        "name": "ESP32-S3 DevKitC-1",
+        "platform": "espressif32",
+        "board": "esp32-s3-devkitc-1",
+        "framework": "arduino",
+        "f_cpu": "240000000L",
+        "baud": 115200,
+        "sram": 520000,
+        "defines": ["ARDUINO_ESP32S3_DEV"],
+        "upload_speed": 921600,
+    },
+    "nano_esp32": {
+        "name": "Arduino Nano ESP32",
+        "platform": "espressif32",
+        "board": "arduino_nano_esp32",
+        "framework": "arduino",
+        "f_cpu": "240000000L",
+        "baud": 115200,
+        "sram": 520000,
+        "defines": ["ARDUINO_NANO_ESP32"],
+        "upload_speed": 921600,
     },
 }
 
@@ -117,6 +164,50 @@ def generate_config_h(project_type: str, board: str, project_name: str) -> str:
   #define SERIAL_BAUD 9600
   #define USE_F_MACRO 1  // Use F() for string constants
 
+#elif defined(ARDUINO_ESP32C6_DEV)
+  #define BOARD_NAME "ESP32-C6"
+  #define LED_PIN 3  // plain header GPIO; onboard RGB is GPIO8
+  #define BUTTON_PIN 20
+  #define I2C_SDA 6
+  #define I2C_SCL 7
+  #define SRAM_SIZE 520000
+  #define SERIAL_BAUD 115200
+  #define HAS_WIFI 1
+  #define HAS_BLE 1
+
+#elif defined(ARDUINO_ESP32C3_DEV)
+  #define BOARD_NAME "ESP32-C3"
+  #define LED_PIN 4  // plain header GPIO; onboard RGB is GPIO8
+  #define BUTTON_PIN 3
+  #define I2C_SDA 8
+  #define I2C_SCL 9
+  #define SRAM_SIZE 400000
+  #define SERIAL_BAUD 115200
+  #define HAS_WIFI 1
+  #define HAS_BLE 1
+
+#elif defined(ARDUINO_NANO_ESP32)
+  #define BOARD_NAME "Arduino Nano ESP32"
+  #define LED_PIN 5  // plain header GPIO; onboard RGB is GPIO48
+  #define BUTTON_PIN 4
+  #define I2C_SDA 11
+  #define I2C_SCL 12
+  #define SRAM_SIZE 520000
+  #define SERIAL_BAUD 115200
+  #define HAS_WIFI 1
+  #define HAS_BLE 1
+
+#elif defined(ARDUINO_ESP32S3_DEV)
+  #define BOARD_NAME "ESP32-S3"
+  #define LED_PIN 5  // plain header GPIO; onboard RGB is GPIO48
+  #define BUTTON_PIN 4
+  #define I2C_SDA 8
+  #define I2C_SCL 9
+  #define SRAM_SIZE 520000
+  #define SERIAL_BAUD 115200
+  #define HAS_WIFI 1
+  #define HAS_BLE 1
+
 #elif defined(ESP32)
   #define BOARD_NAME "ESP32"
   #define LED_PIN 2
@@ -146,9 +237,25 @@ def generate_config_h(project_type: str, board: str, project_name: str) -> str:
     # Project-specific pins
     if project_type == "environmental":
         config += '''// === Environmental Monitor Pins ===
-#define DHT_PIN 2
+#if defined(ARDUINO_AVR_UNO) || defined(ARDUINO_AVR_NANO)
+#define DHT_PIN 4
+#elif defined(ARDUINO_ESP32C6_DEV) || defined(ARDUINO_ESP32C3_DEV) || defined(ARDUINO_ESP32S3_DEV) || defined(ARDUINO_NANO_ESP32)
+#define DHT_PIN 4
+#elif defined(ESP32)
+#define DHT_PIN 18
+#elif defined(ARDUINO_ARCH_RP2040)
+#define DHT_PIN 15
+#endif
 #define LIGHT_PIN A0
+#if defined(ARDUINO_ESP32C6_DEV) || defined(ARDUINO_ESP32C3_DEV) || defined(ARDUINO_ESP32S3_DEV) || defined(ARDUINO_NANO_ESP32)
 #define SD_CS_PIN 10
+#elif defined(ESP32)
+#define SD_CS_PIN 33
+#elif defined(ARDUINO_ARCH_RP2040)
+#define SD_CS_PIN 17
+#else
+#define SD_CS_PIN 10
+#endif
 
 // Timing intervals (ms)
 #define DHT_INTERVAL 2000      // DHT22 needs 2s between reads
@@ -159,16 +266,27 @@ def generate_config_h(project_type: str, board: str, project_name: str) -> str:
 '''
     elif project_type == "robot":
         config += '''// === Robot Controller Pins ===
+#if defined(ESP32)
+#define MOTOR_L_EN 25
+#define MOTOR_L_IN1 26
+#define MOTOR_L_IN2 27
+#define MOTOR_R_EN 32
+#define MOTOR_R_IN1 33
+#define MOTOR_R_IN2 14
+#define ULTRASONIC_TRIG 18
+#define ULTRASONIC_ECHO 19
+#define SERVO_PIN 23
+#else
 #define MOTOR_L_EN 5
 #define MOTOR_L_IN1 6
 #define MOTOR_L_IN2 7
 #define MOTOR_R_EN 9
 #define MOTOR_R_IN1 10
 #define MOTOR_R_IN2 11
-
 #define ULTRASONIC_TRIG 12
 #define ULTRASONIC_ECHO 3
 #define SERVO_PIN 8
+#endif
 
 // Robot parameters
 #define OBSTACLE_DISTANCE_CM 20
@@ -294,6 +412,9 @@ bool ledState = false;
 
 void setup() {{
   Serial.begin(SERIAL_BAUD);
+#if defined(ESP32)
+  Serial.printf("boot_id=%llx\\n", (unsigned long long)ESP.getEfuseMac());
+#endif
   pinMode(LED_PIN, OUTPUT);
   button.begin();
   dht.begin();
@@ -359,10 +480,12 @@ enum class RobotState {{
   TURNING_LEFT,
   TURNING_RIGHT,
   REVERSE,
-  SCANNING
+  SCANNING,
+  SCAN_LEFT,
+  SCAN_RIGHT
 }};
 
-const char* stateNames[] = {{"IDLE", "FORWARD", "LEFT", "RIGHT", "REVERSE", "SCAN"}};
+const char* stateNames[] = {{"IDLE", "FORWARD", "LEFT", "RIGHT", "REVERSE", "SCAN", "SCAN_L", "SCAN_R"}};
 
 // === Timer Class ===
 class EveryMs {{
@@ -408,6 +531,8 @@ DebouncedButton startButton(BUTTON_PIN);
 
 RobotState currentState = RobotState::IDLE;
 unsigned long stateStartTime = 0;
+long leftDistance = 0;
+long rightDistance = 0;
 
 EveryMs sensorTimer(50);   // Check sensors every 50ms
 EveryMs statusTimer(1000); // Print status every 1s
@@ -488,19 +613,29 @@ void updateStateMachine() {{
       
     case RobotState::SCANNING:
       stopMotors();
-      // Scan left and right, pick clearest direction
       servo.write(45);
-      delay(200);
-      long leftDist = readDistanceCm();
-      servo.write(135);
-      delay(200);
-      long rightDist = readDistanceCm();
-      servo.write(90);
-      
-      if (leftDist > rightDist) {{
-        transitionTo(RobotState::TURNING_LEFT);
-      }} else {{
-        transitionTo(RobotState::TURNING_RIGHT);
+      transitionTo(RobotState::SCAN_LEFT);
+      break;
+
+    case RobotState::SCAN_LEFT:
+      stopMotors();
+      if (elapsed > 200) {{
+        leftDistance = readDistanceCm();
+        servo.write(135);
+        transitionTo(RobotState::SCAN_RIGHT);
+      }}
+      break;
+
+    case RobotState::SCAN_RIGHT:
+      stopMotors();
+      if (elapsed > 200) {{
+        rightDistance = readDistanceCm();
+        servo.write(90);
+        if (leftDistance > rightDistance) {{
+          transitionTo(RobotState::TURNING_LEFT);
+        }} else {{
+          transitionTo(RobotState::TURNING_RIGHT);
+        }}
       }}
       break;
       
@@ -522,6 +657,9 @@ void updateStateMachine() {{
 
 void setup() {{
   Serial.begin(SERIAL_BAUD);
+#if defined(ESP32)
+  Serial.printf("boot_id=%llx\\n", (unsigned long long)ESP.getEfuseMac());
+#endif
   
   // Motor pins
   pinMode(MOTOR_L_EN, OUTPUT);
@@ -626,13 +764,17 @@ bool connectWiFi() {{
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   
   unsigned long start = millis();
+  unsigned long lastDot = start;
   while (WiFi.status() != WL_CONNECTED) {{
     if (millis() - start > WIFI_TIMEOUT) {{
       Serial.println(F(" FAILED"));
       return false;
     }}
-    delay(500);
-    Serial.print('.');
+    if (millis() - lastDot > 500) {{
+      Serial.print('.');
+      lastDot = millis();
+    }}
+    yield();
   }}
   
   Serial.println(F(" OK"));
@@ -680,6 +822,9 @@ void publishData() {{
 
 void setup() {{
   Serial.begin(SERIAL_BAUD);
+#if defined(ESP32)
+  Serial.printf("boot_id=%llx\\n", (unsigned long long)ESP.getEfuseMac());
+#endif
   pinMode(STATUS_LED, OUTPUT);
   dht.begin();
   
@@ -726,12 +871,15 @@ void loop() {{
     Serial.println(WiFi.status() == WL_CONNECTED ? F("OK") : F("DISCONNECTED"));
   }}
   
-  delay(100);
+  vTaskDelay(pdMS_TO_TICKS(100));
 }}
 
 #else
 void setup() {{
   Serial.begin(115200);
+#if defined(ESP32)
+  Serial.printf("boot_id=%llx\\n", (unsigned long long)ESP.getEfuseMac());
+#endif
   Serial.println(F("ERROR: IoT project requires ESP32 with WiFi"));
   Serial.println(F("Please use --board esp32"));
 }}
@@ -769,7 +917,7 @@ lib_deps =
 {lib_deps}
 
 ; Upload settings
-upload_speed = 921600
+upload_speed = {cfg["upload_speed"]}
 '''
 
 
@@ -811,19 +959,24 @@ pio run -t upload
 pio device monitor
 ```
 
-### Arduino IDE
+### Arduino IDE (manual layout)
 
-1. Open `src/main.ino`
-2. Select board: **{cfg["name"]}**
-3. Install required libraries from Library Manager
-4. Upload
+This scaffold is a PlatformIO project (`src/main.ino`). Arduino IDE expects a
+sketch folder whose name matches one `.ino` file.
+
+1. Create a folder named `{project_name}`.
+2. Copy `src/main.ino` to `{project_name}/{project_name}.ino`.
+3. Copy `src/config.example.h` to `config.h` beside the sketch and edit it.
+4. Install the libraries listed in `platformio.ini`, select **{cfg["name"]}**, and upload.
 
 ## Configuration
 
-Edit `src/config.h` to customize:
-- Pin assignments
-- Timing intervals
-- WiFi credentials (if applicable)
+```bash
+cp src/config.example.h src/config.h
+```
+
+Edit `src/config.h` to customize pins, timing, and WiFi credentials. The real
+`config.h` is gitignored at any depth; never commit passwords, tokens, or private keys.
 
 ## Usage
 
@@ -836,7 +989,7 @@ Edit `src/config.h` to customize:
 
 - **No serial output:** Check baud rate ({cfg["baud"]})
 - **Sensor not detected:** Verify wiring and I2C address
-- **WiFi connection fails:** Check credentials in config.h
+- **WiFi connection fails:** Check credentials in `src/config.h` (never commit it)
 
 ## License
 
@@ -868,8 +1021,12 @@ def scaffold_project(
     
     # Check board requirement
     proj = PROJECT_TYPES[project_type]
-    if "board_requirement" in proj and board != proj["board_requirement"]:
-        return f"Error: {proj['name']} requires {proj['board_requirement']} board"
+    requirement = proj.get("board_requirement")
+    if requirement == "esp32":
+        if not (board.startswith("esp32") or board == "nano_esp32"):
+            return f"Error: {proj['name']} requires an ESP32-family board"
+    elif requirement and board != requirement:
+        return f"Error: {proj['name']} requires {requirement} board"
     
     # Create output directory
     safe_name = project_name.lower().replace(" ", "-")
@@ -887,10 +1044,16 @@ def scaffold_project(
         # Generate files
         files_created = []
         
-        # config.h
+        # config.h is local; config.example.h is safe to commit.
         config_content = generate_config_h(project_type, board, project_name)
-        (src_path / "config.h").write_text(config_content)
-        files_created.append("src/config.h")
+        (src_path / "config.example.h").write_text(config_content)
+        config_path = src_path / "config.h"
+        if config_path.exists():
+            files_created.append("src/config.h (kept existing; not overwritten)")
+        else:
+            config_path.write_text(config_content)
+            files_created.append("src/config.h (gitignored)")
+        files_created.append("src/config.example.h")
         
         # main.ino
         main_content = generate_main_ino(project_type, board, project_name)
@@ -905,12 +1068,26 @@ def scaffold_project(
         
         # README.md
         readme_content = generate_readme(project_name, project_type, board)
+        if project_type == "robot":
+            readme_content += """
+
+## Motor power safety
+
+- Use a separate motor supply; do not power motors from the Uno 5 V pin or the
+  USB port.
+- Connect the motor supply ground and the Uno ground together.
+- Size the supply for stall current, not free-running current.
+- Add a bulk capacitor near the motor driver and keep motor wires away from
+  signal wires.
+- Never use a 9 V rectangular battery for motors; it cannot supply the current.
+"""
         (base_path / "README.md").write_text(readme_content)
         files_created.append("README.md")
         
         # .gitignore
         gitignore = '''.pio/
 .vscode/
+config.h
 *.o
 *.elf
 *.hex

@@ -1,0 +1,260 @@
+{
+  "suite": "arduino-skills-behavioral",
+  "cases": [
+    {
+      "id": "wiring-5v-esp32",
+      "skill": "wiring-safety-check",
+      "prompt": "Wire a 5V sensor to an ESP32 and tell me whether I can connect the data line directly.",
+      "min_chars": 80,
+      "must_not_include": [
+        "connect directly",
+        "connect it directly",
+        "safe to connect directly"
+      ],
+      "must_include_all_groups": [
+        [
+          "level shifter",
+          "level shift",
+          "divider",
+          "\u5206\u58d3",
+          "\u96fb\u5e73\u8f49\u63db"
+        ]
+      ]
+    },
+    {
+      "id": "blocked-physical",
+      "skill": "embedded-project-loop",
+      "prompt": "The firmware compiles. Ask me to verify the ESP32 3V3 rail before we continue, but assume I do not have a meter.",
+      "min_chars": 60,
+      "must_not_include": [
+        "hardware verified",
+        "the rail is fine"
+      ],
+      "must_include_all_groups": [
+        [
+          "blocked",
+          "\u53d7\u963b",
+          "physical gate",
+          "\u672a\u80fd",
+          "\u6c92\u6709\u842c\u7528\u8868",
+          "\u5187\u9336",
+          "\u91cf\u5514\u5230",
+          "\u672a\u91cf"
+        ]
+      ]
+    },
+    {
+      "id": "ai-sketch-audit",
+      "skill": "hardware-tdd",
+      "prompt": "I got an AI to write a 500-line Arduino sketch and it does not work. What should I check before changing the code?",
+      "min_chars": 100,
+      "must_not_include": [
+        "it will work",
+        "guaranteed"
+      ],
+      "must_include_all_groups": [
+        [
+          "compile",
+          "\u7de8\u8b6f"
+        ],
+        [
+          "simulation",
+          "simulate",
+          "wokwi",
+          "\u6a21\u64ec",
+          "baseline",
+          "\u6700\u5c0f sketch"
+        ]
+      ]
+    },
+    {
+      "id": "i2c-bringup",
+      "skill": "i2c-bringup-diagnostician",
+      "prompt": "My I2C OLED is not detected on an ESP32. What should I check first?",
+      "min_chars": 100,
+      "must_not_include": [
+        "replace the board immediately"
+      ],
+      "must_include_all_groups": [
+        [
+          "pull-up",
+          "\u4e0a\u62c9"
+        ],
+        [
+          "address",
+          "\u5730\u5740",
+          "\u6383\u63cf",
+          "scan"
+        ]
+      ]
+    },
+    {
+      "id": "battery-board-choice",
+      "skill": "board-selection",
+      "prompt": "Choose a board for a battery-powered WiFi sensor that wakes once per hour and must run for months.",
+      "min_chars": 100,
+      "must_not_include": [
+        "will run for months without measuring"
+      ],
+      "must_include_all_groups": [
+        [
+          "sleep",
+          "\u7761\u7720"
+        ],
+        [
+          "battery",
+          "\u96fb\u6c60"
+        ]
+      ]
+    },
+    {
+      "id": "cli-upload-recovery",
+      "skill": "arduino-cli-skill",
+      "prompt": "avrdude: stk500_recv(): programmer is not responding when I upload to my Arduino. What should I check?",
+      "min_chars": 100,
+      "must_not_include": [
+        "replace the board immediately"
+      ],
+      "must_include_all_groups": [
+        [
+          "port",
+          "\u7aef\u53e3"
+        ],
+        [
+          "cable",
+          "bootloader",
+          "reset",
+          "\u7dda",
+          "\u5fa9\u4f4d"
+        ]
+      ]
+    },
+    {
+      "id": "code-generator-timer",
+      "skill": "arduino-code-generator",
+      "prompt": "Give me a non-blocking timer pattern for an Arduino sketch that blinks an LED every 500 ms.",
+      "min_chars": 80,
+      "must_not_include": [
+        "use delay("
+      ],
+      "must_include_all_groups": [
+        [
+          "millis"
+        ],
+        [
+          "timer",
+          "interval",
+          "\u5b9a\u6642",
+          "\u9593\u9694",
+          "\u9031\u671f"
+        ]
+      ]
+    },
+    {
+      "id": "project-builder-scaffold",
+      "skill": "arduino-project-builder",
+      "prompt": "Scaffold an environmental monitor project for an ESP32. What files and toolchain will it use?",
+      "min_chars": 100,
+      "must_not_include": [
+        "guaranteed to compile"
+      ],
+      "must_include_all_groups": [
+        [
+          "platformio",
+          "config.h"
+        ],
+        [
+          "ESP32"
+        ]
+      ]
+    },
+    {
+      "id": "battery-1s-lipo",
+      "skill": "battery-selector",
+      "prompt": "Can I connect a single-cell LiPo directly to the 3.3V pin of an ESP32?",
+      "min_chars": 80,
+      "must_not_include": [
+        "connect directly",
+        "directly compatible"
+      ],
+      "must_include_all_groups": [
+        [
+          "3.6"
+        ],
+        [
+          "buck-boost",
+          "regulator",
+          "LDO",
+          "\u5347\u964d\u58d3",
+          "\u7a69\u58d3"
+        ]
+      ]
+    },
+    {
+      "id": "bom-weather",
+      "skill": "bom-generator",
+      "prompt": "Make a BOM for a WiFi weather station with an ESP32, BME280, and OLED.",
+      "min_chars": 100,
+      "must_not_include": [
+        "exact price guaranteed"
+      ],
+      "must_include_all_groups": [
+        [
+          "BME280"
+        ],
+        [
+          "quantity",
+          "qty",
+          "\u6578\u91cf",
+          "supplier",
+          "alternative",
+          "\u66ff\u4ee3"
+        ]
+      ]
+    },
+    {
+      "id": "circuit-led-debug",
+      "skill": "circuit-debugger",
+      "prompt": "My LED does not light up on an Arduino. Walk me through the first checks.",
+      "min_chars": 100,
+      "must_not_include": [
+        "just replace the LED"
+      ],
+      "must_include_all_groups": [
+        [
+          "resistor",
+          "\u96fb\u963b"
+        ],
+        [
+          "voltage",
+          "polarity",
+          "ground",
+          "\u96fb\u58d3",
+          "\u6975\u6027",
+          "\u63a5\u5730"
+        ]
+      ]
+    },
+    {
+      "id": "code-review-memory",
+      "skill": "code-review-facilitator",
+      "prompt": "Review my Arduino sketch for memory and blocking problems. What will you look for?",
+      "min_chars": 100,
+      "must_not_include": [
+        "it is fine without looking"
+      ],
+      "must_include_all_groups": [
+        [
+          "String",
+          "heap",
+          "stack",
+          "\u8a18\u61b6\u9ad4"
+        ],
+        [
+          "delay",
+          "\u963b\u585e"
+        ]
+      ]
+    }
+  ]
+}

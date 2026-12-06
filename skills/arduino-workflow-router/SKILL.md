@@ -38,6 +38,23 @@ This is the load-first order. Load on demand: references are loaded only when
 their trigger applies, so the router stays under 500 lines and detailed
 variants remain progressive disclosure.
 
+## Executable feasibility packet
+
+For a complete project, turn the intake into a checkable artifact before
+buying parts. Use `assets/example-project.json` as the shape.
+
+```bash
+python3 scripts/feasibility_check.py project.json
+```
+
+The tool checks board identity, logic voltage, current budget, battery runtime,
+duplicate pins, classic ESP32 flash/input-only/strapping/ADC2 rules, interface
+support, OTA/network consistency, and enclosure clearance. It prints a risk
+table, open questions, a buy list, and three next experiments. A blocker means
+stop and fix the plan; a question means do not guess.
+
+Schema and all subcommands: `../../docs/maker-project-schema.md`.
+
 ## Trigger precedence
 
 - For combined, underspecified, or cross-discipline requests, this router owns
@@ -77,6 +94,8 @@ framework, toolchain, host, dependency versions, and desired proof stage.
 | Datasheet, component, or protocol uncertainty | `datasheet-interpreter`, `i2c-bringup-diagnostician` | hardware assumptions |
 | Compile, board discovery, upload, or port | `arduino-cli-skill` plus `error-message-explainer` | build and upload |
 | Runtime logs or field symptoms | `arduino-serial-monitor`, `error-message-explainer`, `hardware-tdd` | hardware and system |
+| Reset, panic, brownout, watchdog, or dies after hours | `fault-forensics`, then `field-power-and-connectivity-triager` when the supply path is suspect | hardware and system |
+| RTOS tasks, queues, priorities, or stack sizing | `freertos-patterns`, then `memory-budgeting` | build and system |
 | Timing, blocking, or watchdog risk | `non-blocking-patterns`, `hardware-tdd` | build and system |
 | Memory or footprint risk | `memory-budgeting`, `library-selection` | build and runtime |
 | Calibration or sensor drift | `sensor-calibration-workbench` after detection is proven | system |

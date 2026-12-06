@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "author": "embedded-engineering-skills",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -62.5, "left": 52.6, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 15.8,
+      "left": 192,
+      "attrs": { "color": "green", "bounce": "0" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": -40, "left": 160, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 20, "left": 120, "attrs": { "value": "220" } },
+    { "type": "wokwi-gnd", "id": "gnd1", "top": 67.2, "left": 268.2, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "btn1:1.l", "esp:D5", "green", [ "h0" ] ],
+    [ "btn1:2.r", "gnd1:GND", "black", [ "h0" ] ],
+    [ "esp:D2", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "led1:A", "green", [ "v0" ] ],
+    [ "led1:C", "gnd1:GND", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

@@ -16,6 +16,28 @@ would be expensive.
 - `references/recovery-and-rollback.md` - rollout safety, rollback, and last-resort recovery planning
 - `../../docs/board-support/uno-r4-family.md` - Uno R4 Minima and Uno R4 WiFi board-family caveats
 
+## Self-hosted release scaffold
+
+Arduino IDE already provides an in-app OTA upload path on supported boards.
+This skill adds the harder case: a fleet release from a self-hosted source with
+a validation callback and rollback.
+
+```bash
+python3 scripts/scaffold_ota.py \
+  --output build/ota --owner OWNER --repo REPO --version 0.1.0
+```
+
+The generated sketch reads WiFi and a GitHub token from NVS, checks the latest
+release, compares versions, downloads the first `.bin` asset, flashes it, and
+validates on the next boot. A failed `validateRuntime()` marks the image invalid
+and rolls back. It refuses the TLS check below 60 KB free heap, uses an
+OTA-capable partition scheme, and never hardcodes a token.
+
+Review the generated `README.md` before deploying. SHA-256 proves integrity,
+not authorship; the signing boundary is recorded in
+`../../docs/adr/0002-ota-signing-boundary.md`. The scaffold is not a
+signed-update or secure-boot implementation.
+
 ## When to Use
 
 Use this skill when the request involves:

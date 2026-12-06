@@ -89,7 +89,7 @@ COMPONENT_DATABASE = {
         },
         "typical_mode": "active_1mhz"
     },
-    
+
     # Sensors
     "BME280": {
         "voltage": 3.3,
@@ -140,7 +140,7 @@ COMPONENT_DATABASE = {
         },
         "typical_mode": "ranging"
     },
-    
+
     # Displays
     "OLED_128x64": {
         "voltage": 3.3,
@@ -175,7 +175,7 @@ COMPONENT_DATABASE = {
         },
         "typical_mode": "static"
     },
-    
+
     # Communication
     "NRF24L01": {
         "voltage": 3.3,
@@ -206,7 +206,7 @@ COMPONENT_DATABASE = {
         },
         "typical_mode": "tracking"
     },
-    
+
     # Actuators
     "Servo_SG90": {
         "voltage": 5.0,
@@ -256,16 +256,16 @@ COMPONENT_DATABASE = {
 
 # Battery capacities in mAh
 BATTERY_DATABASE = {
-    "CR2032": {"capacity": 220, "voltage": 3.0, "chemistry": "Lithium", "rechargeable": False},
-    "AA_Alkaline": {"capacity": 2500, "voltage": 1.5, "chemistry": "Alkaline", "rechargeable": False},
-    "AA_NiMH": {"capacity": 2000, "voltage": 1.2, "chemistry": "NiMH", "rechargeable": True},
-    "AAA_Alkaline": {"capacity": 1000, "voltage": 1.5, "chemistry": "Alkaline", "rechargeable": False},
-    "18650_LiPo": {"capacity": 3000, "voltage": 3.7, "chemistry": "Li-ion", "rechargeable": True},
-    "LiPo_1000": {"capacity": 1000, "voltage": 3.7, "chemistry": "LiPo", "rechargeable": True},
-    "LiPo_2000": {"capacity": 2000, "voltage": 3.7, "chemistry": "LiPo", "rechargeable": True},
-    "LiPo_5000": {"capacity": 5000, "voltage": 3.7, "chemistry": "LiPo", "rechargeable": True},
-    "9V_Alkaline": {"capacity": 550, "voltage": 9.0, "chemistry": "Alkaline", "rechargeable": False},
-    "LiFePO4_1500": {"capacity": 1500, "voltage": 3.2, "chemistry": "LiFePO4", "rechargeable": True}
+    "CR2032": {"capacity": 220, "voltage": 3.0, "chemistry": "Lithium", "rechargeable": False, "max_continuous_ma": 3},
+    "AA_Alkaline": {"capacity": 2500, "voltage": 1.5, "chemistry": "Alkaline", "rechargeable": False, "max_continuous_ma": 500},
+    "AA_NiMH": {"capacity": 2000, "voltage": 1.2, "chemistry": "NiMH", "rechargeable": True, "max_continuous_ma": 1000},
+    "AAA_Alkaline": {"capacity": 1000, "voltage": 1.5, "chemistry": "Alkaline", "rechargeable": False, "max_continuous_ma": 300},
+    "18650_LiPo": {"capacity": 3000, "voltage": 3.7, "chemistry": "Li-ion", "rechargeable": True, "max_continuous_ma": 3000},
+    "LiPo_1000": {"capacity": 1000, "voltage": 3.7, "chemistry": "LiPo", "rechargeable": True, "max_continuous_ma": 1000},
+    "LiPo_2000": {"capacity": 2000, "voltage": 3.7, "chemistry": "LiPo", "rechargeable": True, "max_continuous_ma": 2000},
+    "LiPo_5000": {"capacity": 5000, "voltage": 3.7, "chemistry": "LiPo", "rechargeable": True, "max_continuous_ma": 5000},
+    "9V_Alkaline": {"capacity": 550, "voltage": 9.0, "chemistry": "Alkaline", "rechargeable": False, "max_continuous_ma": 100},
+    "LiFePO4_1500": {"capacity": 1500, "voltage": 3.2, "chemistry": "LiFePO4", "rechargeable": True, "max_continuous_ma": 1500}
 }
 
 
@@ -279,12 +279,12 @@ class ComponentEntry:
     duty_cycle_percent: float = 100.0
     quantity: int = 1
     notes: str = ""
-    
+
     @property
     def effective_current_ma(self) -> float:
         """Current adjusted for duty cycle"""
         return self.current_ma * (self.duty_cycle_percent / 100.0) * self.quantity
-    
+
     @property
     def power_mw(self) -> float:
         """Power in milliwatts"""
@@ -298,30 +298,34 @@ class PowerBudget:
     system_voltage: float = 3.3
     components: list = field(default_factory=list)
     safety_margin_percent: float = 20.0
-    
+    converter_efficiency: float = 0.85
+    regulator_quiescent_ma: float = 0.0
+    converter_type: str = "ldo"
+    converter_dropout_v: float = 0.3
+
     @property
     def total_current_ma(self) -> float:
         """Total current draw in mA"""
         return sum(c.effective_current_ma for c in self.components)
-    
+
     @property
     def total_current_with_margin_ma(self) -> float:
         """Total current with safety margin"""
         return self.total_current_ma * (1 + self.safety_margin_percent / 100.0)
-    
+
     @property
     def total_power_mw(self) -> float:
         """Total power in milliwatts"""
         return sum(c.power_mw for c in self.components)
-    
+
     def calculate_battery_life(self, battery_name: str) -> dict:
         """Calculate runtime for a specific battery"""
         if battery_name not in BATTERY_DATABASE:
             return {"error": f"Unknown battery: {battery_name}"}
-        
+
         battery = BATTERY_DATABASE[battery_name]
         capacity = battery["capacity"]
-        
+
         # Peukert effect approximation (capacity reduces at higher currents)
         current = self.total_current_with_margin_ma
         if current > capacity * 0.2:  # High drain
@@ -330,37 +334,67 @@ class PowerBudget:
             effective_capacity = capacity * 0.85
         else:  # Low drain
             effective_capacity = capacity * 0.95
-        
-        hours = effective_capacity / current if current > 0 else float('inf')
-        
+
+        # Battery-side current includes regulator conversion and quiescent draw.
+        efficiency = max(0.1, min(1.0, self.converter_efficiency))
+        battery_current = (
+            current * self.system_voltage / (battery["voltage"] * efficiency)
+            + self.regulator_quiescent_ma
+        )
+
+        hours = effective_capacity / battery_current if battery_current > 0 else float('inf')
+        failures = []
+        max_continuous = battery.get("max_continuous_ma")
+        if max_continuous and battery_current > max_continuous:
+            failures.append(
+                f"continuous current {battery_current:.1f} mA exceeds the pack limit {max_continuous} mA"
+            )
+        if battery["voltage"] < self.system_voltage and self.converter_type not in ("boost", "buck-boost"):
+            failures.append(
+                f"{battery['voltage']:g} V battery cannot supply {self.system_voltage:g} V without a boost converter"
+            )
+        if self.converter_type == "ldo" and battery["voltage"] - self.system_voltage < self.converter_dropout_v:
+            failures.append(
+                f"LDO headroom {battery['voltage'] - self.system_voltage:.2f} V is below dropout {self.converter_dropout_v:.2f} V"
+            )
+
         return {
             "battery": battery_name,
             "capacity_mah": capacity,
             "effective_capacity_mah": round(effective_capacity, 1),
+            "battery_current_ma": round(battery_current, 3),
+            "converter_efficiency": efficiency,
+            "regulator_quiescent_ma": self.regulator_quiescent_ma,
             "runtime_hours": round(hours, 2),
             "runtime_days": round(hours / 24, 2),
-            "suitable": hours > 1,  # At least 1 hour runtime
+            "converter_type": self.converter_type,
+            "converter_dropout_v": self.converter_dropout_v,
+            "max_continuous_ma": max_continuous,
+            "failures": failures,
+            "suitable": hours > 1 and not failures,
             "peukert_note": "High drain reduces effective capacity" if current > capacity * 0.1 else None
         }
-    
+
     def recommend_batteries(self, min_hours: float = 24) -> list:
         """Recommend batteries that meet minimum runtime"""
         recommendations = []
         for battery_name in BATTERY_DATABASE:
             result = self.calculate_battery_life(battery_name)
-            if result.get("runtime_hours", 0) >= min_hours:
+            if result.get("suitable") and result.get("runtime_hours", 0) >= min_hours:
                 recommendations.append(result)
-        
+
         # Sort by runtime descending
         recommendations.sort(key=lambda x: x["runtime_hours"], reverse=True)
         return recommendations
-    
+
     def to_dict(self) -> dict:
         """Export to dictionary"""
         return {
             "project_name": self.project_name,
             "system_voltage": self.system_voltage,
             "safety_margin_percent": self.safety_margin_percent,
+            "converter_efficiency": self.converter_efficiency,
+            "regulator_quiescent_ma": self.regulator_quiescent_ma,
             "components": [
                 {
                     "name": c.name,
@@ -381,11 +415,11 @@ class PowerBudget:
                 "total_power_mw": round(self.total_power_mw, 3)
             }
         }
-    
+
     def to_json(self) -> str:
         """Export to JSON string"""
         return json.dumps(self.to_dict(), indent=2)
-    
+
     def to_markdown_report(self) -> str:
         """Generate markdown report"""
         lines = [
@@ -400,13 +434,13 @@ class PowerBudget:
             "| Component | Mode | Current (mA) | Duty % | Eff. Current (mA) | Power (mW) |",
             "|-----------|------|--------------|--------|-------------------|------------|"
         ]
-        
+
         for c in self.components:
             lines.append(
                 f"| {c.name} | {c.mode} | {c.current_ma:.2f} | {c.duty_cycle_percent:.1f} | "
                 f"{c.effective_current_ma:.3f} | {c.power_mw:.3f} |"
             )
-        
+
         lines.extend([
             "",
             "## Totals",
@@ -419,39 +453,39 @@ class PowerBudget:
             "| Battery | Capacity (mAh) | Runtime (hours) | Runtime (days) |",
             "|---------|----------------|-----------------|----------------|"
         ])
-        
+
         for battery_name in BATTERY_DATABASE:
             result = self.calculate_battery_life(battery_name)
             lines.append(
                 f"| {battery_name} | {result['capacity_mah']} | "
                 f"{result['runtime_hours']:.1f} | {result['runtime_days']:.2f} |"
             )
-        
+
         return "\n".join(lines)
 
 
-def add_component_from_database(budget: PowerBudget, component_name: str, 
-                                mode: Optional[str] = None, 
+def add_component_from_database(budget: PowerBudget, component_name: str,
+                                mode: Optional[str] = None,
                                 duty_cycle: float = 100.0,
                                 quantity: int = 1) -> bool:
     """Add a component from the database to the budget"""
     if component_name not in COMPONENT_DATABASE:
         print(f"Warning: Unknown component '{component_name}'", file=sys.stderr)
         return False
-    
+
     comp_data = COMPONENT_DATABASE[component_name]
-    
+
     # Use specified mode or typical mode
     if mode is None:
         mode = comp_data.get("typical_mode", list(comp_data["modes"].keys())[0])
-    
+
     if mode not in comp_data["modes"]:
         print(f"Warning: Unknown mode '{mode}' for {component_name}", file=sys.stderr)
         return False
-    
+
     current = comp_data["modes"][mode]
     voltage = comp_data["voltage"]
-    
+
     entry = ComponentEntry(
         name=component_name,
         mode=mode,
@@ -460,7 +494,7 @@ def add_component_from_database(budget: PowerBudget, component_name: str,
         duty_cycle_percent=duty_cycle,
         quantity=quantity
     )
-    
+
     budget.components.append(entry)
     return True
 
@@ -471,28 +505,28 @@ def interactive_mode():
     print("Power Budget Calculator - Interactive Mode")
     print("=" * 60)
     print()
-    
+
     project_name = input("Project name [My Project]: ").strip() or "My Project"
     voltage_str = input("System voltage (3.3/5.0) [3.3]: ").strip() or "3.3"
-    
+
     try:
         voltage = float(voltage_str)
     except ValueError:
         voltage = 3.3
-    
+
     budget = PowerBudget(project_name=project_name, system_voltage=voltage)
-    
+
     print("\nAvailable components:")
     for i, name in enumerate(COMPONENT_DATABASE.keys(), 1):
         print(f"  {i:2}. {name}")
-    
+
     print("\nEnter components (empty line to finish):")
-    
+
     while True:
         comp_input = input("\nComponent name (or number): ").strip()
         if not comp_input:
             break
-        
+
         # Handle numeric input
         if comp_input.isdigit():
             idx = int(comp_input) - 1
@@ -502,34 +536,34 @@ def interactive_mode():
             else:
                 print("Invalid number")
                 continue
-        
+
         if comp_input not in COMPONENT_DATABASE:
             print(f"Unknown component: {comp_input}")
             continue
-        
+
         # Show available modes
         modes = COMPONENT_DATABASE[comp_input]["modes"]
         typical = COMPONENT_DATABASE[comp_input].get("typical_mode", list(modes.keys())[0])
         print(f"  Available modes: {', '.join(modes.keys())}")
-        
+
         mode = input(f"  Mode [{typical}]: ").strip() or typical
         duty_str = input("  Duty cycle % [100]: ").strip() or "100"
         qty_str = input("  Quantity [1]: ").strip() or "1"
-        
+
         try:
             duty = float(duty_str)
             qty = int(qty_str)
         except ValueError:
             duty = 100.0
             qty = 1
-        
+
         add_component_from_database(budget, comp_input, mode, duty, qty)
         print(f"  Added: {comp_input} ({mode}) @ {duty}% duty x{qty}")
-    
+
     # Generate report
     print("\n" + "=" * 60)
     print(budget.to_markdown_report())
-    
+
     # Save option
     save = input("\nSave report to file? (y/n) [n]: ").strip().lower()
     if save == 'y':
@@ -537,7 +571,7 @@ def interactive_mode():
         with open(filename, 'w') as f:
             f.write(budget.to_markdown_report())
         print(f"Saved to: {filename}")
-        
+
         # Also save JSON
         json_filename = f"{project_name.replace(' ', '_')}_power_budget.json"
         with open(json_filename, 'w') as f:
@@ -552,11 +586,15 @@ def main():
     parser.add_argument("--component", "-c", type=str, help="Single component to calculate")
     parser.add_argument("--mode", "-m", type=str, help="Operating mode for component")
     parser.add_argument("--duty", "-d", type=float, default=100.0, help="Duty cycle percentage")
+    parser.add_argument("--efficiency", type=float, default=None, help="Converter efficiency 0-1 (default 0.85)")
+    parser.add_argument("--regulator-iq", type=float, default=None, help="Regulator quiescent current in mA")
+    parser.add_argument("--converter", choices=["ldo", "buck", "boost", "buck-boost", "none"], default=None, help="Converter topology")
+    parser.add_argument("--dropout", type=float, default=None, help="LDO dropout voltage in V")
     parser.add_argument("--list", "-l", action="store_true", help="List all components")
     parser.add_argument("--output", "-o", type=str, help="Output file (json or md)")
-    
+
     args = parser.parse_args()
-    
+
     if args.list:
         print("Available Components:")
         print("-" * 60)
@@ -566,29 +604,33 @@ def main():
         print("\nAvailable Batteries:")
         print("-" * 60)
         for name, data in BATTERY_DATABASE.items():
-            print(f"{name}: {data['capacity']}mAh @ {data['voltage']}V ({data['chemistry']})")
+            print(f"{name}: {data['capacity']}mAh @ {data['voltage']}V ({data['chemistry']}), max {data['max_continuous_ma']}mA continuous")
         return
-    
+
     if args.interactive:
         interactive_mode()
         return
-    
+
     if args.json:
         # Load from JSON
         with open(args.json, 'r') as f:
             config = json.load(f)
-        
+
         budget = PowerBudget(
             project_name=config.get("project_name", "Loaded Project"),
             system_voltage=config.get("system_voltage", 3.3),
-            safety_margin_percent=config.get("safety_margin_percent", 20.0)
+            safety_margin_percent=config.get("safety_margin_percent", 20.0),
+            converter_efficiency=args.efficiency if args.efficiency is not None else config.get("converter_efficiency", 0.85),
+            regulator_quiescent_ma=args.regulator_iq if args.regulator_iq is not None else config.get("regulator_quiescent_ma", 0.0),
+            converter_type=args.converter or config.get("converter_type", "ldo"),
+            converter_dropout_v=args.dropout if args.dropout is not None else config.get("converter_dropout_v", 0.3),
         )
-        
+
         for comp in config.get("components", []):
             if comp.get("name") in COMPONENT_DATABASE:
                 add_component_from_database(
-                    budget, 
-                    comp["name"], 
+                    budget,
+                    comp["name"],
                     comp.get("mode"),
                     comp.get("duty_cycle_percent", 100.0),
                     comp.get("quantity", 1)
@@ -604,7 +646,7 @@ def main():
                     quantity=comp.get("quantity", 1)
                 )
                 budget.components.append(entry)
-        
+
         if args.output:
             if args.output.endswith('.json'):
                 with open(args.output, 'w') as f:
@@ -616,13 +658,17 @@ def main():
         else:
             print(budget.to_markdown_report())
         return
-    
+
     if args.component:
-        budget = PowerBudget(project_name="Quick Calculation")
+        budget = PowerBudget(
+            project_name="Quick Calculation",
+            converter_efficiency=args.efficiency if args.efficiency is not None else 0.85,
+            regulator_quiescent_ma=args.regulator_iq if args.regulator_iq is not None else 0.0,
+        )
         add_component_from_database(budget, args.component, args.mode, args.duty)
         print(budget.to_json())
         return
-    
+
     # Default: show help
     parser.print_help()
 

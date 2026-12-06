@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked": "2026-08-11",
+  "checked": "2026-12-06",
   "description": "Source-backed board profiles for board selection and hardware-aware Arduino workflows.",
   "source_policy": "Use the exact board, revision, module suffix, framework, core, and toolchain. Treat product pages as date-checked when no immutable revision is published.",
   "ai_query_contract": "ai-reference-schema.md",
@@ -11,21 +11,51 @@
       "path": "arduino-uno-r3.md",
       "ledger_label": "Uno R3",
       "status": "source-backed",
-      "frameworks": ["Arduino AVR"],
+      "frameworks": [
+        "Arduino AVR"
+      ],
       "sources": [
         "https://docs.arduino.cc/hardware/uno-rev3",
         "https://onlinedocs.microchip.com/oxy/GUID-0EC909F9-8FB7-46B2-BF4B-05290662B5C3-en-US-12/index.html"
       ],
-      "aliases": ["Uno", "Uno Rev3", "ATmega328P Arduino"],
+      "aliases": [
+        "Uno",
+        "Uno Rev3",
+        "ATmega328P Arduino"
+      ],
       "mcu": "ATmega328P",
       "architecture": "AVR 8-bit",
       "logic_level": "5 V",
-      "capability_tags": ["adc", "i2c", "pwm", "spi", "uart", "5v-logic"],
-      "risk_tags": ["usb-serial-pins", "onboard-led-pin", "clone-variance"],
+      "capability_tags": [
+        "adc",
+        "i2c",
+        "pwm",
+        "spi",
+        "uart",
+        "5v-logic"
+      ],
+      "risk_tags": [
+        "usb-serial-pins",
+        "onboard-led-pin",
+        "clone-variance"
+      ],
       "identity_scope": "Official Arduino Uno Rev3; clones require separate board and regulator verification.",
-      "identity_contract": {"profile_type": "exact-board", "variants": [], "required_for_pin_advice": [], "required_for_electrical_advice": []},
-      "toolchains": ["Arduino IDE", "Arduino CLI", "PlatformIO"],
-      "evidence": {"source_confidence": "primary-source-backed-with-explicit-gaps", "checked": "2026-08-10", "physical_status": "unverified"}
+      "identity_contract": {
+        "profile_type": "exact-board",
+        "variants": [],
+        "required_for_pin_advice": [],
+        "required_for_electrical_advice": []
+      },
+      "toolchains": [
+        "Arduino IDE",
+        "Arduino CLI",
+        "PlatformIO"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-08-10",
+        "physical_status": "unverified"
+      }
     },
     {
       "id": "arduino-uno-r4",
@@ -33,21 +63,61 @@
       "path": "arduino-uno-r4.md",
       "ledger_label": "Uno R4",
       "status": "source-backed",
-      "frameworks": ["Arduino Renesas", "Arduino Mbed OS for connectivity"],
+      "frameworks": [
+        "Arduino Renesas",
+        "Arduino Mbed OS for connectivity"
+      ],
       "sources": [
         "https://docs.arduino.cc/hardware/uno-r4-minima",
         "https://docs.arduino.cc/hardware/uno-r4-wifi"
       ],
-      "aliases": ["Uno R4", "Uno R4 Minima", "Uno R4 WiFi"],
+      "aliases": [
+        "Uno R4",
+        "Uno R4 Minima",
+        "Uno R4 WiFi"
+      ],
       "mcu": "Renesas RA4M1; WiFi variant adds ESP32-S3-MINI-1 connectivity MCU",
       "architecture": "Arm Cortex-M4 with optional ESP32-S3 connectivity domain",
       "logic_level": "5 V",
-      "capability_tags": ["adc", "can", "i2c", "pwm", "spi", "uart", "5v-logic", "wifi-variant"],
-      "risk_tags": ["minima-wifi-split", "can-transceiver-required", "clone-variance"],
+      "capability_tags": [
+        "adc",
+        "can",
+        "i2c",
+        "pwm",
+        "spi",
+        "uart",
+        "5v-logic",
+        "wifi-variant"
+      ],
+      "risk_tags": [
+        "minima-wifi-split",
+        "can-transceiver-required",
+        "clone-variance"
+      ],
       "identity_scope": "Official Uno R4 Minima or WiFi header; WiFi connectivity pins are not Renesas header GPIO.",
-      "identity_contract": {"profile_type": "bounded-variant-family", "variants": ["Minima", "WiFi"], "required_for_pin_advice": ["variant"], "required_for_electrical_advice": ["variant"]},
-      "toolchains": ["Arduino IDE", "Arduino CLI", "PlatformIO"],
-      "evidence": {"source_confidence": "primary-source-backed-with-explicit-gaps", "checked": "2026-08-10", "physical_status": "unverified"}
+      "identity_contract": {
+        "profile_type": "bounded-variant-family",
+        "variants": [
+          "Minima",
+          "WiFi"
+        ],
+        "required_for_pin_advice": [
+          "variant"
+        ],
+        "required_for_electrical_advice": [
+          "variant"
+        ]
+      },
+      "toolchains": [
+        "Arduino IDE",
+        "Arduino CLI",
+        "PlatformIO"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-08-10",
+        "physical_status": "unverified"
+      }
     },
     {
       "id": "esp32-devkit",
@@ -55,21 +125,71 @@
       "path": "esp32-devkit.md",
       "ledger_label": "Classic ESP32",
       "status": "source-backed",
-      "frameworks": ["Arduino ESP32", "ESP-IDF"],
+      "frameworks": [
+        "Arduino ESP32",
+        "ESP-IDF"
+      ],
       "sources": [
         "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html",
         "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
       ],
-      "aliases": ["ESP32 DevKit", "ESP32 DevKitC", "ESP32-WROOM"],
+      "aliases": [
+        "ESP32 DevKit",
+        "ESP32 DevKitC",
+        "ESP32-WROOM"
+      ],
       "mcu": "ESP32",
       "architecture": "dual-core Xtensa LX6",
       "logic_level": "3.3 V",
-      "capability_tags": ["adc", "i2c", "pwm", "spi", "uart", "touch", "wifi", "ble", "dual-core", "3v3-logic"],
-      "risk_tags": ["gpio34-39-input-only", "gpio6-11-flash", "strapping-pins", "adc2-wifi", "module-variance", "clone-variance"],
+      "capability_tags": [
+        "adc",
+        "i2c",
+        "pwm",
+        "spi",
+        "uart",
+        "touch",
+        "wifi",
+        "ble",
+        "dual-core",
+        "3v3-logic"
+      ],
+      "risk_tags": [
+        "gpio34-39-input-only",
+        "gpio6-11-flash",
+        "strapping-pins",
+        "adc2-wifi",
+        "module-variance",
+        "clone-variance"
+      ],
       "identity_scope": "Classic ESP32 DevKit/WROOM only; exact DevKit revision, WROOM suffix, and flash population are required.",
-      "identity_contract": {"profile_type": "bounded-variant-family", "variants": ["DevKit", "WROOM"], "required_for_pin_advice": ["devkit_revision", "wroom_suffix", "flash_population"], "required_for_electrical_advice": ["devkit_revision", "wroom_suffix", "flash_population"]},
-      "toolchains": ["Arduino IDE", "Arduino CLI", "PlatformIO", "ESP-IDF"],
-      "evidence": {"source_confidence": "primary-source-backed-with-explicit-gaps", "checked": "2026-08-10", "physical_status": "unverified"}
+      "identity_contract": {
+        "profile_type": "bounded-variant-family",
+        "variants": [
+          "DevKit",
+          "WROOM"
+        ],
+        "required_for_pin_advice": [
+          "devkit_revision",
+          "wroom_suffix",
+          "flash_population"
+        ],
+        "required_for_electrical_advice": [
+          "devkit_revision",
+          "wroom_suffix",
+          "flash_population"
+        ]
+      },
+      "toolchains": [
+        "Arduino IDE",
+        "Arduino CLI",
+        "PlatformIO",
+        "ESP-IDF"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-08-10",
+        "physical_status": "unverified"
+      }
     },
     {
       "id": "esp32-s3-devkit",
@@ -77,21 +197,72 @@
       "path": "esp32-s3-devkit.md",
       "ledger_label": "ESP32-S3",
       "status": "source-backed",
-      "frameworks": ["Arduino ESP32", "ESP-IDF"],
+      "frameworks": [
+        "Arduino ESP32",
+        "ESP-IDF"
+      ],
       "sources": [
         "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html",
         "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
       ],
-      "aliases": ["ESP32-S3 DevKit", "ESP32-S3 DevKitC", "ESP32-S3-WROOM"],
+      "aliases": [
+        "ESP32-S3 DevKit",
+        "ESP32-S3 DevKitC",
+        "ESP32-S3-WROOM"
+      ],
       "mcu": "ESP32-S3",
       "architecture": "dual-core Xtensa LX7",
       "logic_level": "3.3 V",
-      "capability_tags": ["adc", "i2c", "pwm", "spi", "uart", "touch", "usb", "wifi", "ble", "dual-core", "3v3-logic"],
-      "risk_tags": ["strapping-pins", "usb-pins", "flash-psram-pins", "module-variance", "clone-variance"],
+      "capability_tags": [
+        "adc",
+        "i2c",
+        "pwm",
+        "spi",
+        "uart",
+        "touch",
+        "usb",
+        "wifi",
+        "ble",
+        "dual-core",
+        "3v3-logic"
+      ],
+      "risk_tags": [
+        "strapping-pins",
+        "usb-pins",
+        "flash-psram-pins",
+        "module-variance",
+        "clone-variance"
+      ],
       "identity_scope": "ESP32-S3 DevKit/WROOM reference only; exact DevKit revision, WROOM suffix, flash/PSRAM, and USB mode are required.",
-      "identity_contract": {"profile_type": "bounded-variant-family", "variants": ["DevKit", "WROOM"], "required_for_pin_advice": ["devkit_revision", "wroom_suffix", "flash_psram_population", "usb_mode"], "required_for_electrical_advice": ["devkit_revision", "wroom_suffix", "flash_psram_population"]},
-      "toolchains": ["Arduino IDE", "Arduino CLI", "PlatformIO", "ESP-IDF"],
-      "evidence": {"source_confidence": "primary-source-backed-with-explicit-gaps", "checked": "2026-08-10", "physical_status": "unverified"}
+      "identity_contract": {
+        "profile_type": "bounded-variant-family",
+        "variants": [
+          "DevKit",
+          "WROOM"
+        ],
+        "required_for_pin_advice": [
+          "devkit_revision",
+          "wroom_suffix",
+          "flash_psram_population",
+          "usb_mode"
+        ],
+        "required_for_electrical_advice": [
+          "devkit_revision",
+          "wroom_suffix",
+          "flash_psram_population"
+        ]
+      },
+      "toolchains": [
+        "Arduino IDE",
+        "Arduino CLI",
+        "PlatformIO",
+        "ESP-IDF"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-08-10",
+        "physical_status": "unverified"
+      }
     },
     {
       "id": "pico-pico-w",
@@ -99,21 +270,65 @@
       "path": "pico-pico-w.md",
       "ledger_label": "Pico/Pico W",
       "status": "source-backed",
-      "frameworks": ["Arduino-Pico", "Pico SDK"],
+      "frameworks": [
+        "Arduino-Pico",
+        "Pico SDK"
+      ],
       "sources": [
         "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
         "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"
       ],
-      "aliases": ["Raspberry Pi Pico", "Pico", "Pico W", "RP2040 Pico"],
+      "aliases": [
+        "Raspberry Pi Pico",
+        "Pico",
+        "Pico W",
+        "RP2040 Pico"
+      ],
       "mcu": "RP2040",
       "architecture": "dual-core Arm Cortex-M0+",
       "logic_level": "3.3 V",
-      "capability_tags": ["adc", "i2c", "pwm", "spi", "uart", "pio", "dual-core", "wifi-variant", "3v3-logic"],
-      "risk_tags": ["qspi-flash-pins", "pwm-slice-sharing", "pico-w-power", "clone-variance"],
+      "capability_tags": [
+        "adc",
+        "i2c",
+        "pwm",
+        "spi",
+        "uart",
+        "pio",
+        "dual-core",
+        "wifi-variant",
+        "3v3-logic"
+      ],
+      "risk_tags": [
+        "qspi-flash-pins",
+        "pwm-slice-sharing",
+        "pico-w-power",
+        "clone-variance"
+      ],
       "identity_scope": "Raspberry Pi Pico/Pico W with RP2040 and Arduino-Pico; does not cover RP2350 or arbitrary carriers.",
-      "identity_contract": {"profile_type": "bounded-variant-family", "variants": ["Pico", "Pico W"], "required_for_pin_advice": ["variant"], "required_for_electrical_advice": ["variant"]},
-      "toolchains": ["Arduino IDE", "Arduino CLI", "PlatformIO", "Pico SDK"],
-      "evidence": {"source_confidence": "primary-source-backed-with-explicit-gaps", "checked": "2026-08-10", "physical_status": "unverified"}
+      "identity_contract": {
+        "profile_type": "bounded-variant-family",
+        "variants": [
+          "Pico",
+          "Pico W"
+        ],
+        "required_for_pin_advice": [
+          "variant"
+        ],
+        "required_for_electrical_advice": [
+          "variant"
+        ]
+      },
+      "toolchains": [
+        "Arduino IDE",
+        "Arduino CLI",
+        "PlatformIO",
+        "Pico SDK"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-08-10",
+        "physical_status": "unverified"
+      }
     },
     {
       "id": "arduino-mega-2560",
@@ -121,22 +336,53 @@
       "path": "arduino-mega-2560.md",
       "ledger_label": "Mega 2560 Rev3",
       "status": "source-backed",
-      "frameworks": ["Arduino AVR"],
+      "frameworks": [
+        "Arduino AVR"
+      ],
       "sources": [
         "https://docs.arduino.cc/hardware/mega-2560",
         "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega640-1280-1281-2560-2561-Datasheet-DS40002211A.pdf",
         "https://github.com/arduino/ArduinoCore-avr/blob/11b9130371e8447920edb65a75706a6c951e51fc/variants/mega/pins_arduino.h"
       ],
-      "aliases": ["Mega 2560", "Mega 2560 Rev3", "Arduino Mega"],
+      "aliases": [
+        "Mega 2560",
+        "Mega 2560 Rev3",
+        "Arduino Mega"
+      ],
       "mcu": "ATmega2560",
       "architecture": "AVR 8-bit",
       "logic_level": "5 V",
-      "capability_tags": ["adc", "i2c", "pwm", "spi", "uart", "4-uart", "5v-logic"],
-      "risk_tags": ["usb-serial-pins", "spi-icsp", "clone-variance"],
+      "capability_tags": [
+        "adc",
+        "i2c",
+        "pwm",
+        "spi",
+        "uart",
+        "4-uart",
+        "5v-logic"
+      ],
+      "risk_tags": [
+        "usb-serial-pins",
+        "spi-icsp",
+        "clone-variance"
+      ],
       "identity_scope": "Official Arduino Mega 2560 Rev3; regulator, shield, and clone load behavior require exact verification.",
-      "identity_contract": {"profile_type": "exact-board", "variants": [], "required_for_pin_advice": [], "required_for_electrical_advice": []},
-      "toolchains": ["Arduino IDE", "Arduino CLI", "PlatformIO"],
-      "evidence": {"source_confidence": "primary-source-backed-with-explicit-gaps", "checked": "2026-08-11", "physical_status": "unverified"}
+      "identity_contract": {
+        "profile_type": "exact-board",
+        "variants": [],
+        "required_for_pin_advice": [],
+        "required_for_electrical_advice": []
+      },
+      "toolchains": [
+        "Arduino IDE",
+        "Arduino CLI",
+        "PlatformIO"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-12-06",
+        "physical_status": "unverified"
+      }
     },
     {
       "id": "arduino-nano-every",
@@ -144,22 +390,51 @@
       "path": "arduino-nano-every.md",
       "ledger_label": "Nano Every",
       "status": "source-backed",
-      "frameworks": ["Arduino megaAVR"],
+      "frameworks": [
+        "Arduino megaAVR"
+      ],
       "sources": [
         "https://docs.arduino.cc/hardware/nano-every",
         "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega4808-09-DataSheet-DS40002173C.pdf",
         "https://github.com/arduino/ArduinoCore-megaavr/blob/bbdfd4b8c5f0c6bdaec4dc162460c32d993e7d4e/variants/nona4809/pins_arduino.h"
       ],
-      "aliases": ["Nano Every", "Arduino Nano Every", "ATmega4809 Nano"],
+      "aliases": [
+        "Nano Every",
+        "Arduino Nano Every",
+        "ATmega4809 Nano"
+      ],
       "mcu": "ATmega4809",
       "architecture": "AVR 8-bit megaAVR",
       "logic_level": "5 V",
-      "capability_tags": ["adc", "i2c", "pwm", "spi", "uart", "5v-logic"],
-      "risk_tags": ["megaavr-register-differences", "clone-variance"],
+      "capability_tags": [
+        "adc",
+        "i2c",
+        "pwm",
+        "spi",
+        "uart",
+        "5v-logic"
+      ],
+      "risk_tags": [
+        "megaavr-register-differences",
+        "clone-variance"
+      ],
       "identity_scope": "Official Arduino Nano Every; do not substitute a classic ATmega328P Nano or an unverified clone.",
-      "identity_contract": {"profile_type": "exact-board", "variants": [], "required_for_pin_advice": [], "required_for_electrical_advice": []},
-      "toolchains": ["Arduino IDE", "Arduino CLI", "PlatformIO"],
-      "evidence": {"source_confidence": "primary-source-backed-with-explicit-gaps", "checked": "2026-08-11", "physical_status": "unverified"}
+      "identity_contract": {
+        "profile_type": "exact-board",
+        "variants": [],
+        "required_for_pin_advice": [],
+        "required_for_electrical_advice": []
+      },
+      "toolchains": [
+        "Arduino IDE",
+        "Arduino CLI",
+        "PlatformIO"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-12-06",
+        "physical_status": "unverified"
+      }
     },
     {
       "id": "arduino-nano-esp32",
@@ -167,23 +442,62 @@
       "path": "arduino-nano-esp32.md",
       "ledger_label": "Nano ESP32",
       "status": "source-backed",
-      "frameworks": ["Arduino ESP32", "MicroPython"],
+      "frameworks": [
+        "Arduino ESP32",
+        "MicroPython"
+      ],
       "sources": [
         "https://docs.arduino.cc/hardware/nano-esp32",
         "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf",
         "https://github.com/espressif/arduino-esp32/blob/d8a1bf60d01aac021fc5f3cff30126f11d1e10a6/variants/arduino_nano_nora/pins_arduino.h",
         "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
       ],
-      "aliases": ["Nano ESP32", "Arduino Nano ESP32", "ABX00083"],
+      "aliases": [
+        "Nano ESP32",
+        "Arduino Nano ESP32",
+        "ABX00083"
+      ],
       "mcu": "ESP32-S3 in NORA-W106 module",
       "architecture": "dual-core Xtensa LX7",
       "logic_level": "3.3 V",
-      "capability_tags": ["adc", "i2c", "pwm", "spi", "uart", "usb", "wifi", "ble", "dual-core", "3v3-logic"],
-      "risk_tags": ["strapping-pins", "usb-pins", "flash-psram-pins", "nora-header-map", "partition-variance", "clone-variance"],
+      "capability_tags": [
+        "adc",
+        "i2c",
+        "pwm",
+        "spi",
+        "uart",
+        "usb",
+        "wifi",
+        "ble",
+        "dual-core",
+        "3v3-logic"
+      ],
+      "risk_tags": [
+        "strapping-pins",
+        "usb-pins",
+        "flash-psram-pins",
+        "nora-header-map",
+        "partition-variance",
+        "clone-variance"
+      ],
       "identity_scope": "Official Arduino Nano ESP32 ABX00083 with NORA-W106; header aliases and partition behavior are board/core-specific.",
-      "identity_contract": {"profile_type": "exact-board", "variants": [], "required_for_pin_advice": [], "required_for_electrical_advice": []},
-      "toolchains": ["Arduino IDE", "Arduino CLI", "PlatformIO", "MicroPython"],
-      "evidence": {"source_confidence": "primary-source-backed-with-explicit-gaps", "checked": "2026-08-11", "physical_status": "unverified"}
+      "identity_contract": {
+        "profile_type": "exact-board",
+        "variants": [],
+        "required_for_pin_advice": [],
+        "required_for_electrical_advice": []
+      },
+      "toolchains": [
+        "Arduino IDE",
+        "Arduino CLI",
+        "PlatformIO",
+        "MicroPython"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-12-06",
+        "physical_status": "unverified"
+      }
     },
     {
       "id": "esp32-c3-devkitc-02",
@@ -191,23 +505,353 @@
       "path": "esp32-c3-devkitc-02.md",
       "ledger_label": "ESP32-C3 DevKitC-02",
       "status": "source-backed",
-      "frameworks": ["Arduino ESP32", "ESP-IDF"],
+      "frameworks": [
+        "Arduino ESP32",
+        "ESP-IDF"
+      ],
       "sources": [
         "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitc-02/user_guide.html",
         "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf",
         "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/api-reference/peripherals/gpio.html",
         "https://github.com/espressif/arduino-esp32/blob/d8a1bf60d01aac021fc5f3cff30126f11d1e10a6/variants/esp32c3/pins_arduino.h"
       ],
-      "aliases": ["ESP32-C3 DevKitC-02", "ESP32-C3-WROOM-02 DevKit", "ESP32-C3-DevKitC-02"],
+      "aliases": [
+        "ESP32-C3 DevKitC-02",
+        "ESP32-C3-WROOM-02 DevKit",
+        "ESP32-C3-DevKitC-02"
+      ],
       "mcu": "ESP32-C3",
       "architecture": "single-core RISC-V",
       "logic_level": "3.3 V",
-      "capability_tags": ["adc", "i2c", "pwm", "spi", "uart", "usb", "wifi", "ble", "3v3-logic"],
-      "risk_tags": ["strapping-pins", "usb-jtag-pins", "adc2-wifi", "rgb-led-pin", "module-variance", "clone-variance"],
+      "capability_tags": [
+        "adc",
+        "i2c",
+        "pwm",
+        "spi",
+        "uart",
+        "usb",
+        "wifi",
+        "ble",
+        "3v3-logic"
+      ],
+      "risk_tags": [
+        "strapping-pins",
+        "usb-jtag-pins",
+        "adc2-wifi",
+        "rgb-led-pin",
+        "module-variance",
+        "clone-variance"
+      ],
       "identity_scope": "Official ESP32-C3-DevKitC-02 with WROOM-02/02U; clone and revision differences require verification.",
-      "identity_contract": {"profile_type": "bounded-variant-family", "variants": ["WROOM-02", "WROOM-02U"], "required_for_pin_advice": ["module_suffix", "devkit_revision"], "required_for_electrical_advice": ["module_suffix", "devkit_revision"]},
-      "toolchains": ["Arduino IDE", "Arduino CLI", "PlatformIO", "ESP-IDF"],
-      "evidence": {"source_confidence": "primary-source-backed-with-explicit-gaps", "checked": "2026-08-11", "physical_status": "unverified"}
+      "identity_contract": {
+        "profile_type": "bounded-variant-family",
+        "variants": [
+          "WROOM-02",
+          "WROOM-02U"
+        ],
+        "required_for_pin_advice": [
+          "module_suffix",
+          "devkit_revision"
+        ],
+        "required_for_electrical_advice": [
+          "module_suffix",
+          "devkit_revision"
+        ]
+      },
+      "toolchains": [
+        "Arduino IDE",
+        "Arduino CLI",
+        "PlatformIO",
+        "ESP-IDF"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-12-06",
+        "physical_status": "unverified"
+      }
+    },
+    {
+      "id": "esp32-c6-devkitc-1",
+      "name": "ESP32-C6-DevKitC-1",
+      "path": "esp32-c6-devkitc-1.md",
+      "ledger_label": "ESP32-C6 DevKitC-1",
+      "status": "source-backed",
+      "frameworks": [
+        "Arduino ESP32",
+        "ESP-IDF"
+      ],
+      "sources": [
+        "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/peripherals/gpio.html"
+      ],
+      "aliases": [
+        "ESP32-C6",
+        "ESP32-C6 DevKitC",
+        "ESP32-C6-DevKitC-1"
+      ],
+      "mcu": "ESP32-C6",
+      "architecture": "RISC-V 32-bit",
+      "logic_level": "3.3 V",
+      "capability_tags": [
+        "adc",
+        "i2c",
+        "pwm",
+        "spi",
+        "uart",
+        "wifi",
+        "ble",
+        "802.15.4",
+        "usb",
+        "riscv",
+        "3v3-logic"
+      ],
+      "risk_tags": [
+        "strapping-pins",
+        "usb-jtag",
+        "flash-pins",
+        "module-variant"
+      ],
+      "identity_scope": "ESP32-C6-DevKitC-1 v1.2 with ESP32-C6-WROOM-1 or WROOM-1U; module antenna and flash variant must be confirmed.",
+      "identity_contract": {
+        "profile_type": "exact-board",
+        "variants": [],
+        "required_for_pin_advice": [
+          "module_variant",
+          "flash_size"
+        ],
+        "required_for_electrical_advice": [
+          "module_variant"
+        ]
+      },
+      "toolchains": [
+        "Arduino CLI",
+        "ESP-IDF",
+        "PlatformIO"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-12-06",
+        "physical_status": "unverified"
+      }
+    },
+    {
+      "id": "raspberry-pi-pico-2",
+      "name": "Raspberry Pi Pico 2",
+      "path": "raspberry-pi-pico-2.md",
+      "ledger_label": "Pico 2",
+      "status": "source-backed",
+      "frameworks": [
+        "Pico SDK",
+        "Arduino-Pico",
+        "MicroPython"
+      ],
+      "sources": [
+        "https://www.raspberrypi.com/products/raspberry-pi-pico-2/",
+        "https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf",
+        "https://datasheets.raspberrypi.com/pico/raspberry-pi-pico-c-sdk.pdf",
+        "https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf"
+      ],
+      "aliases": [
+        "Pico 2",
+        "Pico 2 W",
+        "RP2350 Pico"
+      ],
+      "mcu": "RP2350",
+      "architecture": "Arm Cortex-M33 or Hazard3 RISC-V",
+      "logic_level": "3.3 V",
+      "capability_tags": [
+        "adc",
+        "i2c",
+        "pwm",
+        "spi",
+        "uart",
+        "pio",
+        "usb",
+        "riscv",
+        "wifi-variant",
+        "ble-variant",
+        "3v3-logic"
+      ],
+      "risk_tags": [
+        "wireless-variant",
+        "boot-pins",
+        "adc-reference",
+        "core-choice"
+      ],
+      "identity_scope": "Raspberry Pi Pico 2 or Pico 2 W with RP2350; wireless variant and Arm/RISC-V image must be named.",
+      "identity_contract": {
+        "profile_type": "bounded-variant-family",
+        "variants": [
+          "Pico 2",
+          "Pico 2 W"
+        ],
+        "required_for_pin_advice": [
+          "variant",
+          "core_architecture"
+        ],
+        "required_for_electrical_advice": [
+          "variant"
+        ]
+      },
+      "toolchains": [
+        "Pico SDK",
+        "Arduino CLI",
+        "MicroPython"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-12-06",
+        "physical_status": "unverified"
+      }
+    },
+    {
+      "id": "raspberry-pi-5",
+      "name": "Raspberry Pi 5",
+      "path": "raspberry-pi-5.md",
+      "ledger_label": "Raspberry Pi 5",
+      "status": "source-backed",
+      "frameworks": [
+        "Linux",
+        "Python",
+        "C/C++"
+      ],
+      "sources": [
+        "https://www.raspberrypi.com/products/raspberry-pi-5/",
+        "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+        "https://datasheets.raspberrypi.com/rp1/rp1-peripherals.pdf"
+      ],
+      "aliases": [
+        "Pi 5",
+        "Raspberry Pi 5"
+      ],
+      "mcu": "Broadcom BCM2712",
+      "architecture": "Arm Cortex-A76 quad-core MPU",
+      "logic_level": "3.3 V",
+      "capability_tags": [
+        "gpio",
+        "i2c",
+        "spi",
+        "uart",
+        "usb",
+        "hdmi",
+        "ethernet",
+        "wifi",
+        "ble",
+        "pcie",
+        "linux",
+        "3v3-logic"
+      ],
+      "risk_tags": [
+        "linux-not-realtime",
+        "thermal",
+        "usb-c-pd",
+        "gpio-3v3-only",
+        "no-adc"
+      ],
+      "identity_scope": "Raspberry Pi 5 single-board computer; RAM variant and power supply must be confirmed.",
+      "identity_contract": {
+        "profile_type": "bounded-variant-family",
+        "variants": [
+          "1GB",
+          "2GB",
+          "4GB",
+          "8GB",
+          "16GB"
+        ],
+        "required_for_pin_advice": [
+          "ram_variant"
+        ],
+        "required_for_electrical_advice": [
+          "ram_variant",
+          "power_supply"
+        ]
+      },
+      "toolchains": [
+        "Linux",
+        "Python",
+        "C/C++"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-12-06",
+        "physical_status": "unverified"
+      }
+    },
+    {
+      "id": "arduino-uno-q",
+      "name": "Arduino UNO Q",
+      "path": "arduino-uno-q.md",
+      "ledger_label": "UNO Q",
+      "status": "source-backed",
+      "frameworks": [
+        "Arduino App Lab",
+        "Arduino IDE",
+        "Arduino CLI",
+        "Zephyr",
+        "Debian Linux"
+      ],
+      "sources": [
+        "https://docs.arduino.cc/hardware/uno-q/",
+        "https://docs.arduino.cc/tutorials/uno-q/user-manual",
+        "https://docs.arduino.cc/resources/pinouts/ABX00162-full-pinout.pdf",
+        "https://docs.arduino.cc/resources/schematics/ABX00162-schematics.pdf"
+      ],
+      "aliases": [
+        "UNO Q",
+        "Arduino UNO Q",
+        "ABX00162"
+      ],
+      "mcu": "Qualcomm QRB2210 MPU + STM32U585 MCU",
+      "architecture": "Arm Cortex-A53 MPU + Cortex-M33 MCU",
+      "logic_level": "3.3 V MCU; UNO shield voltage requires verification",
+      "capability_tags": [
+        "gpio",
+        "i2c",
+        "spi",
+        "uart",
+        "usb",
+        "wifi",
+        "ble",
+        "linux",
+        "zephyr",
+        "3v3-logic"
+      ],
+      "risk_tags": [
+        "hybrid-mpu-mcu",
+        "shield-voltage",
+        "linux-update",
+        "rpc-latency",
+        "ram-variant"
+      ],
+      "identity_scope": "Arduino UNO Q ABX00162; RAM variant, Linux image, and shield compatibility must be confirmed.",
+      "identity_contract": {
+        "profile_type": "bounded-variant-family",
+        "variants": [
+          "2GB",
+          "4GB"
+        ],
+        "required_for_pin_advice": [
+          "ram_variant",
+          "shield_voltage"
+        ],
+        "required_for_electrical_advice": [
+          "ram_variant",
+          "power_supply"
+        ]
+      },
+      "toolchains": [
+        "Arduino App Lab",
+        "Arduino IDE",
+        "Arduino CLI",
+        "Linux"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-12-06",
+        "physical_status": "unverified"
+      }
     }
   ]
 }

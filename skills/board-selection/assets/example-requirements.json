@@ -1,0 +1,8 @@
+{
+  "logic_level": "3.3 V",
+  "wireless": true,
+  "buses": ["i2c", "spi"],
+  "adc": true,
+  "toolchain": "Arduino CLI",
+  "framework": "Arduino"
+}

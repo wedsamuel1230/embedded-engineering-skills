@@ -30,7 +30,7 @@
         {
           "name": "raw declarations only",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/evals/fixtures/esp32-buttons-leds.txt"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/evals/fixtures/esp32-buttons-leds.txt"
         },
         {
           "name": "ordered logical IDs",
@@ -55,67 +55,67 @@
         {
           "name": "emit only the declarations as plain text",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/pin-assignment/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/pin-assignment/SKILL.md"
         },
         {
           "name": "do not add a code fence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/pin-assignment/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/pin-assignment/SKILL.md"
         },
         {
           "name": "trailing comment",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/pin-assignment/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/pin-assignment/SKILL.md"
         },
         {
           "name": "board-support",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/pin-assignment/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/pin-assignment/SKILL.md"
         },
         {
           "name": "resolution_status",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/pin-assignment/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/pin-assignment/SKILL.md"
         },
         {
           "name": "must be `resolved`",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/pin-assignment/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/pin-assignment/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "pin-assignment links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/pin-assignment/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/pin-assignment/SKILL.md"
         }
       ]
     },
@@ -146,62 +146,62 @@
         {
           "name": "5 v",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/wiring-safety-check/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/wiring-safety-check/SKILL.md"
         },
         {
           "name": "3.3 v",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/wiring-safety-check/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/wiring-safety-check/SKILL.md"
         },
         {
           "name": "level shifter",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/wiring-safety-check/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/wiring-safety-check/SKILL.md"
         },
         {
           "name": "divider",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/wiring-safety-check/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/wiring-safety-check/SKILL.md"
         },
         {
           "name": "shared ground does not solve",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/wiring-safety-check/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/wiring-safety-check/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "wiring-safety-check links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/wiring-safety-check/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/wiring-safety-check/SKILL.md"
         }
       ]
     },
@@ -232,67 +232,67 @@
         {
           "name": "physical gate",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         },
         {
           "name": "specific question",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         },
         {
           "name": "measurement",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         },
         {
           "name": "expected:",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         },
         {
           "name": "blocked:",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         },
         {
           "name": "unverified yes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "embedded-project-loop links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         }
       ]
     },
@@ -323,67 +323,67 @@
         {
           "name": "exact board",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-selection/SKILL.md"
         },
         {
           "name": "module",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-selection/SKILL.md"
         },
         {
           "name": "rejected alternatives",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-selection/SKILL.md"
         },
         {
           "name": "open risks",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-selection/SKILL.md"
         },
         {
           "name": "verification status",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-selection/SKILL.md"
         },
         {
           "name": "primary source",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-selection/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "board-selection links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-selection/SKILL.md"
         }
       ]
     },
@@ -414,12 +414,12 @@
         {
           "name": "board index schema",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/references/boards/index.json"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/references/boards/index.json"
         },
         {
           "name": "AI query contract link",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/references/boards/index.json"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/references/boards/index.json"
         },
         {
           "name": "all profiles expose retrieval fields",
@@ -469,87 +469,87 @@
         {
           "name": "exact-board reference",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "source confidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "profile",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "physical",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "unverified",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "resolution_status",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "identity_contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "resolve_board_profile.py",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "--purpose pin",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "non-zero resolver status",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "board-support links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         }
       ]
     },
@@ -590,57 +590,57 @@
         {
           "name": "bounded-variant-family",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "needs-disambiguation",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "never silently choose a variant",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "required_disambiguators",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "board-support links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         }
       ]
     },
@@ -681,52 +681,52 @@
         {
           "name": "resolution envelope",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "physical_status: unverified",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "routing record, not a build",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "board-support links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         }
       ]
     },
@@ -757,72 +757,72 @@
         {
           "name": "multiple profiles match",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "stop and ask",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "clones and carriers",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "exact match",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "do not map pins from a similar board",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "unknown",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "unverified",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "board-support links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         }
       ]
     },
@@ -853,52 +853,52 @@
         {
           "name": "unsupported by the indexed board set",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "minimum primary sources",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "do not map pins from a similar board",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "board-support links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         }
       ]
     },
@@ -940,87 +940,87 @@
         {
           "name": "board_id:",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "profile:",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "framework_core:",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "reserved_or_risky_pins:",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "unresolved:",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "pin-assignment",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "logical IDs",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "physical GPIO numbers",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "raw ordered",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "board-support links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "pin-assignment links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/pin-assignment/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/pin-assignment/SKILL.md"
         }
       ]
     },
@@ -1051,72 +1051,72 @@
         {
           "name": "framework/core",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "PlatformIO",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "compatibility scope",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "not proof that a build ran",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "build, upload, system",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "unverified",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "board-support links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         }
       ]
     },
@@ -1174,107 +1174,107 @@
         {
           "name": "arduino-serial-monitor",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-workflow-router/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-workflow-router/SKILL.md"
         },
         {
           "name": "structured runtime evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-workflow-router/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-workflow-router/SKILL.md"
         },
         {
           "name": "## trigger precedence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-workflow-router/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-workflow-router/SKILL.md"
         },
         {
           "name": "this router owns",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-workflow-router/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-workflow-router/SKILL.md"
         },
         {
           "name": "arduino-project-builder",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-workflow-router/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-workflow-router/SKILL.md"
         },
         {
           "name": "board-selection",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-workflow-router/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-workflow-router/SKILL.md"
         },
         {
           "name": "combined-workflow order",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-workflow-router/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-workflow-router/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "arduino-workflow-router links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-workflow-router/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-workflow-router/SKILL.md"
         },
         {
           "name": "board-selection links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-selection/SKILL.md"
         },
         {
           "name": "board-support links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/board-support/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/board-support/SKILL.md"
         },
         {
           "name": "pin-assignment links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/pin-assignment/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/pin-assignment/SKILL.md"
         },
         {
           "name": "wiring-safety-check links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/wiring-safety-check/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/wiring-safety-check/SKILL.md"
         },
         {
           "name": "non-blocking-patterns links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/non-blocking-patterns/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/non-blocking-patterns/SKILL.md"
         },
         {
           "name": "arduino-serial-monitor links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-serial-monitor/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-serial-monitor/SKILL.md"
         },
         {
           "name": "hardware-tdd links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/hardware-tdd/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/hardware-tdd/SKILL.md"
         }
       ]
     },
@@ -1305,67 +1305,67 @@
         {
           "name": "a shorter delay is fine",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/non-blocking-patterns/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/non-blocking-patterns/SKILL.md"
         },
         {
           "name": "delay()",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/non-blocking-patterns/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/non-blocking-patterns/SKILL.md"
         },
         {
           "name": "wraparound",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/non-blocking-patterns/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/non-blocking-patterns/SKILL.md"
         },
         {
           "name": "unsigned long",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/non-blocking-patterns/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/non-blocking-patterns/SKILL.md"
         },
         {
           "name": "timeout",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/non-blocking-patterns/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/non-blocking-patterns/SKILL.md"
         },
         {
           "name": "watchdog",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/non-blocking-patterns/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/non-blocking-patterns/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "non-blocking-patterns links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/non-blocking-patterns/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/non-blocking-patterns/SKILL.md"
         }
       ]
     },
@@ -1396,72 +1396,72 @@
         {
           "name": "architecture",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/library-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/library-selection/SKILL.md"
         },
         {
           "name": "framework",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/library-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/library-selection/SKILL.md"
         },
         {
           "name": "compatibility",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/library-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/library-selection/SKILL.md"
         },
         {
           "name": "pinned version",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/library-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/library-selection/SKILL.md"
         },
         {
           "name": "version",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/library-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/library-selection/SKILL.md"
         },
         {
           "name": "compile fixture",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/library-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/library-selection/SKILL.md"
         },
         {
           "name": "minimal",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/library-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/library-selection/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "library-selection links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/library-selection/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/library-selection/SKILL.md"
         }
       ]
     },
@@ -1492,77 +1492,77 @@
         {
           "name": "f()",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/memory-budgeting/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/memory-budgeting/SKILL.md"
         },
         {
           "name": "bounded buffers",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/memory-budgeting/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/memory-budgeting/SKILL.md"
         },
         {
           "name": "static",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/memory-budgeting/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/memory-budgeting/SKILL.md"
         },
         {
           "name": "heap",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/memory-budgeting/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/memory-budgeting/SKILL.md"
         },
         {
           "name": "stack",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/memory-budgeting/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/memory-budgeting/SKILL.md"
         },
         {
           "name": "flash",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/memory-budgeting/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/memory-budgeting/SKILL.md"
         },
         {
           "name": "runtime memory",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/memory-budgeting/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/memory-budgeting/SKILL.md"
         },
         {
           "name": "margin",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/memory-budgeting/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/memory-budgeting/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "memory-budgeting links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/memory-budgeting/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/memory-budgeting/SKILL.md"
         }
       ]
     },
@@ -1594,72 +1594,72 @@
         {
           "name": "host",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/hardware-tdd/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/hardware-tdd/SKILL.md"
         },
         {
           "name": "simulation",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/hardware-tdd/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/hardware-tdd/SKILL.md"
         },
         {
           "name": "target",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/hardware-tdd/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/hardware-tdd/SKILL.md"
         },
         {
           "name": "system",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/hardware-tdd/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/hardware-tdd/SKILL.md"
         },
         {
           "name": "physical gate",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/hardware-tdd/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/hardware-tdd/SKILL.md"
         },
         {
           "name": "user",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/hardware-tdd/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/hardware-tdd/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "hardware-tdd links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/hardware-tdd/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/hardware-tdd/SKILL.md"
         },
         {
           "name": "embedded-project-loop links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         }
       ]
     },
@@ -1690,77 +1690,77 @@
         {
           "name": "structured",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-serial-monitor/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-serial-monitor/SKILL.md"
         },
         {
           "name": "level=INFO",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-serial-monitor/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-serial-monitor/SKILL.md"
         },
         {
           "name": "event=",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-serial-monitor/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-serial-monitor/SKILL.md"
         },
         {
           "name": "secrets",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-serial-monitor/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-serial-monitor/SKILL.md"
         },
         {
           "name": "passwords",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-serial-monitor/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-serial-monitor/SKILL.md"
         },
         {
           "name": "tokens",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-serial-monitor/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-serial-monitor/SKILL.md"
         },
         {
           "name": "unfiltered log",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-serial-monitor/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-serial-monitor/SKILL.md"
         },
         {
           "name": "first boot",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-serial-monitor/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-serial-monitor/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "arduino-serial-monitor links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/arduino-serial-monitor/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/arduino-serial-monitor/SKILL.md"
         }
       ]
     },
@@ -1791,77 +1791,77 @@
         {
           "name": "valid loop artifacts satisfy the contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/evals/fixtures/loop-engine"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/evals/fixtures/loop-engine"
         },
         {
           "name": "invalid loop artifacts are rejected",
           "passed": true,
-          "evidence": "['loop state missing keys: correctness_gates, hard_constraints, editable_surface, protected_files, experiment_budget, per_iteration_budget, evaluation_method, acceptance_rule, rollback_method, plateau_rule, stop_conditions, open_uncertainties', 'primary_metric has no valid direction', 'primary_metric has no acceptance threshold', 'baseline missing keys: commands, results, evidence_paths', 'best_known_state missing keys: commands, results, evidence_paths', 'experiment_history is empty', 'ledger line 1 missing keys: timestamp, baseline_id, hypothesis, changed_files, command, result, primary_metric, correctness_gates, revert_evidence, lesson, next_candidate', 'ledger has no baseline decision']"
+          "evidence": "['loop state missing keys: correctness_gates, hard_constraints, editable_surface, protected_files, experiment_budget, per_iteration_budget, evaluation_method, acceptance_rule, rollback_method, plateau_rule, stop_conditions, open_uncertainties', 'primary_metric has no valid direction', 'primary_metric has no acceptance threshold', 'baseline missing keys: commands, results, evidence_paths', 'best_known_state missing keys: commands, results, evidence_paths', 'experiment_history is empty', 'ledger line 1 missing keys: timestamp, baseline_id, hypothesis, changed_files, command, result, primary_metric, correctness_gates, revert_evidence, lesson, next_candidate', 'ledger line 1 keep decision has no correctness_gates', 'ledger has no baseline decision']"
         },
         {
           "name": "one causal",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         },
         {
           "name": "append",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         },
         {
           "name": "rollback",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         },
         {
           "name": "physical gate",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         },
         {
           "name": "blocked:",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         },
         {
           "name": "unverified",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "embedded-project-loop links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/embedded-project-loop/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/embedded-project-loop/SKILL.md"
         }
       ]
     },
@@ -1892,87 +1892,87 @@
         {
           "name": "Nyquist",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "raw samples",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "sampling rate",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "moving-average",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "median",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "EMA",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "latency",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "host",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "deterministic",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "filter_benchmark.py",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "sensor-signal-filtering links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         }
       ]
     },
@@ -2003,67 +2003,67 @@
         {
           "name": "RC cutoff",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "ADC acquisition/settling",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "source impedance",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "exact board",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "measure",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "hardware proof",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         },
         {
           "name": "assumptions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "required tools and versions",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "implementation steps",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "tests and evidence",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "known limitations",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "recovery and security notes",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/docs/arduino-skill-contract.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/docs/arduino-skill-contract.md"
         },
         {
           "name": "sensor-signal-filtering links shared contract",
           "passed": true,
-          "evidence": "/Users/wed/Documents/GitHub/arduino-skills/skills/sensor-signal-filtering/SKILL.md"
+          "evidence": "/Users/wed/Documents/project/GitHub/embedded-engineering-skills/skills/sensor-signal-filtering/SKILL.md"
         }
       ]
     }

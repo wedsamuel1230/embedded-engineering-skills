@@ -23,12 +23,13 @@ per-skill path selection:
 npx skills add wedsamuel1230/arduino-skills --skill pin-assignment
 ```
 
-`board-support`, `board-selection`, `pin-assignment`, and the workflow router
-are package-context skills: their contract, index, profiles, and neighboring
-skills are intentionally shared resources. Install the complete repository or
-host plugin for those entry points. A per-skill copy without
-`references/boards/`, `docs/arduino-skill-contract.md`, and the resolver is not
-a supported board-reference installation.
+`board-support`, `board-selection`, `pin-assignment`, `hardware-tdd`,
+`enclosure-designer`, `ota-deployment-guardian`, `fault-forensics`, and the
+workflow router are package-context skills: their contract, index, profiles,
+shared tool, and neighboring skills are intentionally shared resources. Install
+the complete repository or host plugin for those entry points. A per-skill copy
+without `references/boards/`, `docs/arduino-skill-contract.md`, and the resolver
+is not a supported board-reference installation.
 
 Use `-g -y` for a user-level install when the skill should be available across
 projects, or `-a claude-code cursor` to target named Agent Skills hosts.

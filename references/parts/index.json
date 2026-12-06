@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "checked": "2026-12-06",
+  "description": "Curated, source-backed parts and SBC/MPU entries for hardware selection. Facts are datasheet-level; breakout boards add regulators, level shifters, and connectors that must be verified separately.",
+  "source_policy": "Every entry names at least two manufacturer or primary datasheet sources. A recommendation requires a lifecycle, package, and explicit verification gaps.",
+  "parts": [
+    {
+      "id": "bme280",
+      "name": "Bosch BME280",
+      "category": "sensor",
+      "subtype": "temperature-humidity-pressure",
+      "recommendation": "recommended",
+      "lifecycle": "mature",
+      "voltage": "1.71-3.6 V",
+      "current": "0.714 mA measurement peak; 3.6 uA average at 1 Hz (H+P+T)",
+      "interface": [
+        "i2c",
+        "spi"
+      ],
+      "package": "8-pin LGA 2.5 x 2.5 x 0.93 mm",
+      "notes": "Good default environmental sensor. Breakout boards may add a 3.3 V regulator and level shifter; verify the actual module.",
+      "alternatives": [
+        "bme688 for gas sensing"
+      ],
+      "sources": [
+        "https://www.bosch-sensortec.com/products/environmental-sensors/humidity-sensors-bme280/",
+        "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf"
+      ],
+      "to_verify": [
+        "breakout regulator and logic level",
+        "I2C address strap",
+        "supply decoupling"
+      ]
+    },
+    {
+      "id": "mpu6050",
+      "name": "TDK InvenSense MPU-6050",
+      "category": "sensor",
+      "subtype": "6-axis-imu",
+      "recommendation": "caution",
+      "lifecycle": "mature",
+      "voltage": "2.375-3.46 V",
+      "current": "3.8 mA typical",
+      "interface": [
+        "i2c"
+      ],
+      "package": "QFN-24 4 x 4 x 0.9 mm",
+      "notes": "Very common but old. New designs should compare ICM-42688-P or BMI270 for noise, bias, and lifecycle.",
+      "alternatives": [
+        "ICM-42688-P",
+        "BMI270"
+      ],
+      "sources": [
+        "https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf",
+        "https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map1.pdf"
+      ],
+      "to_verify": [
+        "module regulator and pull-ups",
+        "I2C address",
+        "mechanical mounting and vibration"
+      ]
+    },
+    {
+      "id": "ads1115",
+      "name": "Texas Instruments ADS1115",
+      "category": "sensor",
+      "subtype": "16-bit-adc",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "2.0-5.5 V",
+      "current": "150 uA continuous conversion",
+      "interface": [
+        "i2c"
+      ],
+      "package": "X2QFN-10, SOT-10, VSSOP-10",
+      "notes": "16-bit, 4-channel, PGA. ADS111C02 is a newer 4 kSPS preview; confirm availability before a long-life design.",
+      "alternatives": [
+        "ADS111C02 (preview)",
+        "ADS1015 for 12-bit"
+      ],
+      "sources": [
+        "https://www.ti.com/product/ADS1115",
+        "https://www.ti.com/lit/gpn/ADS1115"
+      ],
+      "to_verify": [
+        "input range and PGA setting",
+        "reference and source impedance",
+        "I2C address"
+      ]
+    },
+    {
+      "id": "ds18b20",
+      "name": "Analog Devices DS18B20",
+      "category": "sensor",
+      "subtype": "digital-temperature",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "3.0-5.5 V",
+      "current": "1.5 mA active conversion",
+      "interface": [
+        "one-wire"
+      ],
+      "package": "TO-92, 8-SOIC, uSOP",
+      "notes": "Parasitic power is possible but a strong 4.7 kOhm pull-up and a real 3-wire supply are more reliable on long cables.",
+      "alternatives": [
+        "MAX31820",
+        "SHT45 for humidity+temperature"
+      ],
+      "sources": [
+        "https://www.analog.com/en/products/ds18b20.html",
+        "https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf"
+      ],
+      "to_verify": [
+        "cable capacitance and pull-up",
+        "parasitic vs 3-wire power",
+        "bus length"
+      ]
+    },
+    {
+      "id": "ams1117-3.3",
+      "name": "AMS1117-3.3 LDO",
+      "category": "power",
+      "subtype": "ldo",
+      "recommendation": "caution",
+      "lifecycle": "mature",
+      "voltage": "4.75-15 V input, 3.3 V output",
+      "current": "1 A rated; ~5 mA quiescent; ~1.1 V dropout at 1 A",
+      "interface": [
+        "power"
+      ],
+      "package": "SOT-223, TO-252",
+      "notes": "Not suitable for a 1S LiPo: 4.2 V full charge and ~1.1 V dropout leave no regulation. Also poor sleep current. Use a buck-boost or a low-Iq LDO with adequate headroom.",
+      "alternatives": [
+        "TPS63020",
+        "TLV755P",
+        "TPS631010"
+      ],
+      "sources": [
+        "https://www.advanced-monolithic.com/pdf/ds1117.pdf",
+        "https://www.diodes.com/assets/Datasheets/AMS1117.pdf"
+      ],
+      "to_verify": [
+        "thermal rise at real current",
+        "output capacitor ESR",
+        "input source headroom"
+      ]
+    },
+    {
+      "id": "tps63020",
+      "name": "Texas Instruments TPS63020",
+      "category": "power",
+      "subtype": "buck-boost",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "1.8-5.5 V input, 1.2-5.5 V output",
+      "current": "2 A output at 3.3 V with Vin > 2.5 V; 25 uA quiescent",
+      "interface": [
+        "power"
+      ],
+      "package": "VSON-14 3 x 4 mm",
+      "notes": "Good 1S LiPo to 3.3 V choice. TPS631010 is newer with 8 uA Iq and a smaller package; compare inductor and solution size.",
+      "alternatives": [
+        "TPS631010",
+        "TPS630250"
+      ],
+      "sources": [
+        "https://www.ti.com/product/TPS63020",
+        "https://www.ti.com/lit/gpn/TPS63020"
+      ],
+      "to_verify": [
+        "inductor and output capacitor selection",
+        "thermal at load",
+        "sleep current in the final circuit"
+      ]
+    },
+    {
+      "id": "tp4056",
+      "name": "TP4056 Li-ion charger",
+      "category": "power",
+      "subtype": "linear-charger",
+      "recommendation": "caution",
+      "lifecycle": "mature",
+      "voltage": "4.5-5.5 V input, 4.2 V charge",
+      "current": "1 A default; set by PROG resistor",
+      "interface": [
+        "power"
+      ],
+      "package": "SOP-8",
+      "notes": "The common module needs a protected cell or a separate protection IC. Set charge current near 0.5C for small packs and check thermal rise. BQ24075 is a more integrated alternative.",
+      "alternatives": [
+        "BQ24075",
+        "MCP73831 for small packs"
+      ],
+      "sources": [
+        "https://toppwr.com/uploadfile/file/20240130/65b892bb04a3c.pdf",
+        "https://download.mikroe.com/documents/datasheets/TP4056%20Datasheet.pdf"
+      ],
+      "to_verify": [
+        "cell protection",
+        "charge current resistor",
+        "thermal and USB source current"
+      ]
+    },
+    {
+      "id": "txs0108e",
+      "name": "Texas Instruments TXS0108E",
+      "category": "interface",
+      "subtype": "level-shifter",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "A side 1.2-3.6 V; B side 1.65-5.5 V",
+      "current": "uA quiescent; drive depends on load",
+      "interface": [
+        "gpio",
+        "spi",
+        "uart"
+      ],
+      "package": "TSSOP-20, VQFN-20",
+      "notes": "Auto-direction, good for push-pull signals. Not ideal for open-drain I2C without checking the pull-up and one-shot behavior; PCA9306 is the I2C-specific choice.",
+      "alternatives": [
+        "PCA9306 for I2C",
+        "74LVC1T45 for one line"
+      ],
+      "sources": [
+        "https://www.ti.com/product/TXS0108E",
+        "https://www.ti.com/lit/gpn/TXS0108E"
+      ],
+      "to_verify": [
+        "direction and speed",
+        "pull-ups",
+        "enable and startup state"
+      ]
+    },
+    {
+      "id": "pca9306",
+      "name": "Texas Instruments PCA9306",
+      "category": "interface",
+      "subtype": "i2c-level-shifter",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "VREF1 1.0-3.3 V; VREF2 1.8-5.5 V",
+      "current": "uA quiescent",
+      "interface": [
+        "i2c"
+      ],
+      "package": "VSSOP-8, DSBGA-8",
+      "notes": "Purpose-built I2C/SMBus translator. Keep the enable divider and pull-ups on the correct side.",
+      "alternatives": [
+        "TXS0102 for two lines",
+        "PCA9517"
+      ],
+      "sources": [
+        "https://www.ti.com/product/PCA9306",
+        "https://www.ti.com/lit/gpn/PCA9306"
+      ],
+      "to_verify": [
+        "bus capacitance",
+        "pull-up values on both sides",
+        "enable threshold"
+      ]
+    },
+    {
+      "id": "drv8833",
+      "name": "Texas Instruments DRV8833",
+      "category": "motor",
+      "subtype": "dual-h-bridge",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "2.7-10.8 V motor supply",
+      "current": "1.5 A per channel peak",
+      "interface": [
+        "pwm",
+        "gpio"
+      ],
+      "package": "TSSOP-16, WQFN-16",
+      "notes": "Better default than L298N for small DC motors: lower loss and no huge heatsink. Check stall current and add flyback/decoupling.",
+      "alternatives": [
+        "TB6612FNG",
+        "DRV8871 for higher current"
+      ],
+      "sources": [
+        "https://www.ti.com/product/DRV8833",
+        "https://www.ti.com/lit/gpn/DRV8833"
+      ],
+      "to_verify": [
+        "stall current",
+        "thermal",
+        "PWM frequency and current sense"
+      ]
+    },
+    {
+      "id": "l298n",
+      "name": "ST L298N",
+      "category": "motor",
+      "subtype": "dual-h-bridge",
+      "recommendation": "legacy",
+      "lifecycle": "mature",
+      "voltage": "5-35 V motor supply",
+      "current": "2 A per channel with heatsink",
+      "interface": [
+        "pwm",
+        "gpio"
+      ],
+      "package": "Multiwatt-15",
+      "notes": "High saturation loss and an old design. Fine for a demo, poor for a battery product. Prefer DRV8833 or TB6612FNG.",
+      "alternatives": [
+        "DRV8833",
+        "TB6612FNG",
+        "DRV8871"
+      ],
+      "sources": [
+        "https://www.st.com/en/motor-drivers/l298.html",
+        "https://www.st.com/resource/en/datasheet/l298.pdf"
+      ],
+      "to_verify": [
+        "heatsink and thermal",
+        "stall current",
+        "5 V logic compatibility"
+      ]
+    },
+    {
+      "id": "esp32-c6-wroom-1",
+      "name": "Espressif ESP32-C6-WROOM-1",
+      "category": "wireless-module",
+      "subtype": "wifi6-ble-802154",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "3.0-3.6 V",
+      "current": "radio peaks depend on mode; verify in the datasheet",
+      "interface": [
+        "wifi",
+        "ble",
+        "802.15.4",
+        "i2c",
+        "spi",
+        "uart",
+        "adc",
+        "pwm"
+      ],
+      "package": "Module with PCB or external antenna",
+      "notes": "Current Wi-Fi 6 + BLE + 802.15.4 module. DevKitC-1 has 8 MB flash. USB Serial/JTAG changes debug and recovery behavior.",
+      "alternatives": [
+        "ESP32-C5 for dual-band",
+        "ESP32-H2 for 802.15.4-only"
+      ],
+      "sources": [
+        "https://www.espressif.com/sites/default/files/documentation/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf",
+        "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html"
+      ],
+      "to_verify": [
+        "antenna variant",
+        "flash size",
+        "strapping pins",
+        "USB-JTAG recovery"
+      ]
+    },
+    {
+      "id": "nrf52840",
+      "name": "Nordic nRF52840",
+      "category": "wireless-module",
+      "subtype": "ble5-802154-usb",
+      "recommendation": "recommended",
+      "lifecycle": "mature",
+      "voltage": "1.7-5.5 V",
+      "current": "radio peaks depend on mode; verify in the datasheet",
+      "interface": [
+        "ble",
+        "802.15.4",
+        "usb",
+        "i2c",
+        "spi",
+        "uart",
+        "adc",
+        "pwm"
+      ],
+      "package": "aQFN-73 7 x 7 mm",
+      "notes": "Mature BLE/Thread/USB part with a large ecosystem. Compare nRF5340 or nRF54L15 for new dual-core or newer process designs.",
+      "alternatives": [
+        "nRF5340",
+        "nRF54L15"
+      ],
+      "sources": [
+        "https://www.nordicsemi.com/Products/nRF52840",
+        "https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html"
+      ],
+      "to_verify": [
+        "module vs bare IC",
+        "antenna and RF certification",
+        "sleep current in the final design"
+      ]
+    },
+    {
+      "id": "raspberry-pi-5",
+      "name": "Raspberry Pi 5",
+      "category": "sbc",
+      "subtype": "linux-mpu",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "5 V/5 A USB-C PD input; 3.3 V GPIO",
+      "current": "board current depends on load; use the 27 W supply",
+      "interface": [
+        "gpio",
+        "i2c",
+        "spi",
+        "uart",
+        "usb",
+        "hdmi",
+        "ethernet",
+        "wifi",
+        "ble",
+        "pcie"
+      ],
+      "package": "Single-board computer",
+      "notes": "BCM2712 quad Cortex-A76, 1-16 GB LPDDR4X, Linux, dual 4K HDMI, PCIe, 40-pin GPIO. Needs active cooling under sustained load.",
+      "alternatives": [
+        "Raspberry Pi 4 for lower cost",
+        "CM5 for embedded carriers"
+      ],
+      "sources": [
+        "https://www.raspberrypi.com/products/raspberry-pi-5/",
+        "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html"
+      ],
+      "to_verify": [
+        "RAM variant",
+        "power supply and PD negotiation",
+        "thermal solution",
+        "GPIO header voltage"
+      ]
+    },
+    {
+      "id": "arduino-uno-q",
+      "name": "Arduino UNO Q",
+      "category": "sbc",
+      "subtype": "hybrid-mpu-mcu",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "USB-C input; STM32U585 MCU 3.3 V; UNO header shield compatibility requires verification",
+      "current": "board current depends on MPU load and USB peripherals",
+      "interface": [
+        "gpio",
+        "i2c",
+        "spi",
+        "uart",
+        "usb",
+        "wifi",
+        "ble",
+        "qwiic"
+      ],
+      "package": "UNO form factor single-board computer",
+      "notes": "Qualcomm QRB2210 quad Cortex-A53 running Debian plus STM32U585 Cortex-M33 running Zephyr/Arduino sketches. RPC bridge connects the two domains. Program the MCU with Arduino IDE or CLI; use App Lab for both.",
+      "alternatives": [
+        "Raspberry Pi 5 + MCU",
+        "Portenta X8"
+      ],
+      "sources": [
+        "https://docs.arduino.cc/hardware/uno-q/",
+        "https://docs.arduino.cc/tutorials/uno-q/user-manual"
+      ],
+      "to_verify": [
+        "RAM variant",
+        "shield voltage compatibility",
+        "Linux image and update path",
+        "RPC bridge latency"
+      ]
+    },
+    {
+      "id": "raspberry-pi-pico-2",
+      "name": "Raspberry Pi Pico 2",
+      "category": "dev-board",
+      "subtype": "mcu",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "1.8-5.5 V input; 3.3 V GPIO",
+      "current": "board current depends on load; RP2350 sleep current must be measured",
+      "interface": [
+        "gpio",
+        "i2c",
+        "spi",
+        "uart",
+        "pwm",
+        "adc",
+        "usb",
+        "pio"
+      ],
+      "package": "Pico form factor",
+      "notes": "RP2350 dual Cortex-M33 or dual Hazard3 RISC-V, 520 KB SRAM, 4 MB flash. Pico 2 W adds Wi-Fi/BLE. Security features include TrustZone and signed boot.",
+      "alternatives": [
+        "Pico 2 W for wireless",
+        "Pico 1 for cost"
+      ],
+      "sources": [
+        "https://www.raspberrypi.com/products/raspberry-pi-pico-2/",
+        "https://datasheets.raspberrypi.com/pico/raspberry-pi-pico-c-sdk.pdf"
+      ],
+      "to_verify": [
+        "wireless variant",
+        "ADC reference",
+        "sleep current",
+        "USB boot and recovery"
+      ]
+    }
+  ]
+}

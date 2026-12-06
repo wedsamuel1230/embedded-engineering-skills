@@ -187,7 +187,7 @@ void setup() {
 }
 
 void loop() {
-  StaticJsonDocument<200> doc;
+  JsonDocument doc;  // ArduinoJson 7; for v6 use StaticJsonDocument<200>
   doc["temperature"] = analogRead(A0) * 0.488;
   doc["humidity"] = analogRead(A1) * 0.146;
   doc["timestamp"] = millis();

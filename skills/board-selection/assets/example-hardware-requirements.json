@@ -1,0 +1,6 @@
+{
+  "target_type": "sensor",
+  "interfaces": ["i2c"],
+  "voltage": "3.3 V",
+  "recommended_only": true
+}

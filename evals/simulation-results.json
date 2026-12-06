@@ -1,0 +1,48 @@
+{
+  "suite": "arduino-skills-simulation",
+  "evaluation_mode": "tiered-simulation-evidence",
+  "generated_at": "2026-12-06T15:10:01+00:00",
+  "git": {
+    "commit": "d6e77bb2461a2126267e0e00b697b28abe0c0ea2",
+    "dirty": true
+  },
+  "python": "3.14.4",
+  "tools": {
+    "arduino_cli": "arduino-cli  Version: 1.4.1 Commit: e39419312 Date: 2026-01-19T16:13:01Z",
+    "wokwi_cli": "0.29.1 (0aa185144b92)"
+  },
+  "requested": {
+    "compile": true,
+    "simulate": true,
+    "require_simulation": true
+  },
+  "fixtures": [
+    {
+      "id": "esp32-blink-button",
+      "fixture": "sim/esp32-blink",
+      "board": "ESP32 DevKit V1 (Wokwi model wokwi-esp32-devkit-v1)",
+      "fqbn": "esp32:esp32:esp32",
+      "manifest_sha256": "b7a2281cfdbe14533294c10fc1a0881a514cba284099f7b40204348e4979dc83",
+      "checks": [
+        {
+          "name": "static fixture contract",
+          "status": "passed",
+          "detail": "config, diagram, manifest, scenario, and sketch agree"
+        },
+        {
+          "name": "exact-target compile",
+          "status": "passed",
+          "detail": "esp32:esp32:esp32; build/esp32_blink.ino.bin (272144 bytes)"
+        },
+        {
+          "name": "board-level simulation",
+          "status": "passed",
+          "detail": "scenario button.test.yaml met all serial markers"
+        }
+      ],
+      "status": "passed",
+      "simulation_status": "passed"
+    }
+  ],
+  "passed": true
+}

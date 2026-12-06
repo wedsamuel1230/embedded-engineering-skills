@@ -194,7 +194,13 @@ Generate using this structure (based on awesome-readme best practices):
 
 ## ⚙️ Configuration
 
-Before uploading, customize `config.h`:
+Before uploading, copy the tracked example and edit the local file:
+
+```bash
+cp src/config.example.h src/config.h
+```
+
+`src/config.h` is gitignored. Never commit WiFi passwords, tokens, or keys.
 
 ```cpp
 // === NETWORK SETTINGS ===
@@ -291,7 +297,8 @@ Navigate to `http://[device-ip]` to access:
 1. Power supply too weak - use 500mA+ source
 2. Add 100µF capacitor near MCU
 3. Check for short circuits
-4. Disable brownout detector (ESP32)
+4. Measure the rail during radio transmit; fix the supply or decoupling.
+   Do not disable the brownout detector as a fix.
 </details>
 
 ### Still Stuck?
@@ -438,7 +445,8 @@ project-name/
 ├── .gitignore            # Ignore build files
 ├── src/
 │   ├── main.ino          # Main sketch
-│   └── config.h          # User configuration
+│   ├── config.example.h  # Safe template
+│   └── config.h          # Local, gitignored
 ├── lib/                  # Local libraries (optional)
 ├── docs/
 │   ├── WIRING.md         # Detailed wiring guide
@@ -473,6 +481,7 @@ Before publishing, verify:
 □ Usage section shows expected output
 □ Troubleshooting covers common issues
 □ License file present
+□ No WiFi passwords, tokens, or private keys; config.h is gitignored
 □ Contact information included
 □ No broken links
 □ Spelling/grammar checked

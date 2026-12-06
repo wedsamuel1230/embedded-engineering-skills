@@ -24,13 +24,31 @@ stage required by the user.
 2. Write host tests for pure C/C++ logic using fakes for time, serial, sensors,
    and actuators. Keep hardware adapters thin.
 3. Use Wokwi or another simulator only for peripherals and timing that its model
-   actually represents; record model limitations.
+   actually represents; record model limitations. The repository gate is
+   `python3 scripts/run_simulation_evals.py --simulate` over `sim/*`; see
+   `docs/research/simulation-evidence-pipeline-2026-12-06.md` for the tier model.
 4. Run an exact-board compile and static checks with the selected toolchain.
 5. Create a one-change target checklist: power-off continuity, controlled
    power-up, input observation, output inhibit, reset/recovery, and logs.
 6. Ask a physical gate for measurements, photos, or serial output. Do not infer
    target success from a host test or compile log.
 7. Record failures as evidence and keep the next test bounded.
+
+## Claim audit
+
+Before calling a feature complete, write the claims down and let the tool check
+the evidence boundaries:
+
+```bash
+python3 scripts/claim_audit.py claims.json
+```
+
+A `build` or `simulation` claim must point at an existing artifact; a simulation
+claim must point at a report with a passed T3 fixture. A `hardware`, `system`,
+or `deployment` claim needs a real artifact kind, and an electrical claim cannot
+be verified by a photo alone. A blocked claim must state why.
+
+Schema: `../../docs/maker-project-schema.md`.
 
 ## Test matrix
 

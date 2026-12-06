@@ -1,0 +1,54 @@
+{
+  "project": "desk-weather",
+  "board": "esp32-devkit",
+  "identity": {
+    "devkit_revision": "DevKitC V4",
+    "wroom_suffix": "WROOM-32E",
+    "flash_population": "4MB"
+  },
+  "supply": {
+    "source": "usb-5v",
+    "voltage": 5.0,
+    "current_limit_ma": 500,
+    "battery_mah": 3000,
+    "target_hours": 720
+  },
+  "peripherals": [
+    {
+      "name": "BME280",
+      "interface": "i2c",
+      "voltage": 3.3,
+      "current_ma": 0.7,
+      "duty_cycle_percent": 10,
+      "qty": 1,
+      "pins": {"SDA": 21, "SCL": 22}
+    },
+    {
+      "name": "SSD1306 OLED",
+      "interface": "i2c",
+      "voltage": 3.3,
+      "current_ma": 12,
+      "duty_cycle_percent": 25,
+      "qty": 1,
+      "pins": {"SDA": 21, "SCL": 22}
+    }
+  ],
+  "pins": [
+    {"pin": 21, "signal": "I2C_SDA", "direction": "bidirectional"},
+    {"pin": 22, "signal": "I2C_SCL", "direction": "output"}
+  ],
+  "connectivity": {"wifi": true, "ble": false, "ota": true, "dashboard": true},
+  "firmware": {"toolchain": "Arduino CLI", "framework": "Arduino", "ota": true},
+  "mechanical": {
+    "enclosure": true,
+    "board_width_mm": 54,
+    "board_depth_mm": 32,
+    "board_height_mm": 15,
+    "max_width_mm": 80,
+    "max_depth_mm": 60,
+    "battery": "18650",
+    "connectors": [
+      {"name": "USB-C", "wall": "left", "width_mm": 9, "height_mm": 3, "offset_mm": 12}
+    ]
+  }
+}

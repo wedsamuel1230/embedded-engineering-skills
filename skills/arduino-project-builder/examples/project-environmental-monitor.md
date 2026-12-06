@@ -2,6 +2,8 @@
 
 **Description:** Multi-sensor data logger for temperature, humidity, and light levels with SD card storage and real-time Serial output. Perfect for greenhouse monitoring, weather stations, or indoor climate tracking.
 
+> The wiring below is for **Arduino Uno R3**. For ESP32, generate a project with `--board esp32` and use its `config.h`; do not reuse Uno pin numbers.
+
 **Hardware Requirements:**
 - Arduino UNO or ESP32
 - DHT22 temperature/humidity sensor
@@ -30,7 +32,7 @@ LED:
   Cathode (-) → GND
 
 SD Card Module (optional):
-  CS → Pin 10
+  CS → SD_CS_PIN (10 on Uno; use the generated value on ESP32)
   MOSI → Pin 11
   MISO → Pin 12
   SCK → Pin 13
@@ -54,10 +56,12 @@ SD Card Module (optional):
   #define BOARD_TYPE "Arduino UNO"
   #define SERIAL_BAUD 9600
   #define USE_SD_CARD false  // Limited SRAM on UNO
+  #define SD_CS_PIN 10
 #elif defined(ESP32)
   #define BOARD_TYPE "ESP32"
   #define SERIAL_BAUD 115200
   #define USE_SD_CARD true   // ESP32 has plenty of RAM
+  #define SD_CS_PIN 33       // classic ESP32; generated config.h is authoritative
 #endif
 
 #define DHT_PIN 2
@@ -180,7 +184,7 @@ void setup() {
   Serial.println(F(BOARD_TYPE));
   
   #if USE_SD_CARD
-  if (SD.begin(10)) {
+  if (SD.begin(SD_CS_PIN)) {
     Serial.println(F("SD card ready"));
     if (!SD.exists(LOG_FILE)) {
       dataFile = SD.open(LOG_FILE, FILE_WRITE);
@@ -284,7 +288,8 @@ Logging: ON
 ```
 
 **Troubleshooting:**
-- **DHT22 read error:** Check wiring, ensure VCC is 5V (3.3V for ESP32)
+- **DHT22 read error:** Check wiring; use the board-specific supply and data pin. On classic ESP32, GPIO6-11 are SPI flash, so the SD card uses different SPI pins.
+- **SD card fails on ESP32:** Confirm `SD_CS_PIN` and the SPI pin map in `config.h`; do not copy the Uno wiring.
 - **Light sensor reads 0 or 1023:** Check photoresistor orientation, verify 10kΩ resistor
 - **SD card init failed:** Check wiring, try different SD card (FAT32 formatted)
 - **Button not responding:** Verify INPUT_PULLUP mode, check button wiring

@@ -2,11 +2,23 @@ __pycache__/
 *.pyc
 .vscode/
 *.tmp
+.DS_Store
 /temp/
 memory-bank/
+# Local build and simulation output.
+.pio/
+**/.pio/
+sim/**/build/
+/evals/simulation-artifacts/
+/evals/compile-matrix-*.json
 # Keep local Loop Engine snapshots out of release commits.
 **/loop-state.json
 .github/*
 !.github/
 !.github/workflows/
 !.github/workflows/sensor-signal-filtering.yml
+!.github/workflows/simulation.yml
+!.github/workflows/compile-matrix.yml
+
+# Local Arduino build output inside loop fixtures.
+**/.arduino/

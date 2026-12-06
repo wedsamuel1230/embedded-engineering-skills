@@ -7,8 +7,8 @@ Welcome! This guide explains how to set up the Arduino Skills workspace, run aut
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/wedsamuel1230/arduino-skills.git
-cd arduino-skills
+git clone https://github.com/wedsamuel1230/embedded-engineering-skills.git
+cd embedded-engineering-skills
 ```
 
 ### 2. Install Dependencies
@@ -45,6 +45,7 @@ python3 scripts/validate_agent_skills.py
 python3 scripts/validate_arduino_skill_contract.py
 python3 scripts/validate_arduino_plugin.py
 python3 scripts/run_arduino_evals.py
+python3 scripts/run_simulation_evals.py --check
 git diff --check
 ```
 
@@ -54,10 +55,35 @@ passes 20/20 cases and validates a complete durable loop state and append-only l
 while proving that an incomplete fixture is rejected. This is contract evidence
 only; it does not replace user-supplied measurements or target-board tests.
 
+### Simulation Evidence
+
+Tier 0 (static fixture contract), Tier 2 (exact-target compile), and Tier 3
+(board simulation) are separate gates. A missing tool or token reports
+`blocked`, never `passed`.
+
+```bash
+# T0 only: validate sim/* fixture contracts without a toolchain
+python3 scripts/run_simulation_evals.py --check
+
+# T0 + T2: compile the fixture with arduino-cli
+python3 scripts/run_simulation_evals.py --compile
+
+# T0 + T2 + T3: run the Wokwi scenario (needs wokwi-cli and WOKWI_CLI_TOKEN)
+python3 scripts/run_simulation_evals.py --simulate --require-simulation
+```
+
+Results are written to `evals/simulation-results.json` with the timestamp, git
+commit, dirty flag, tool versions, fixture hash, and per-stage checks. The
+GitHub workflow runs T0+T2 on every matching change and runs T3 only when the
+`WOKWI_CLI_TOKEN` secret exists; fork pull requests therefore never fake a
+simulation pass. See
+[docs/research/simulation-evidence-pipeline-2026-12-06.md](docs/research/simulation-evidence-pipeline-2026-12-06.md)
+and [the ADR](docs/adr/0001-tiered-simulation-evidence.md).
+
 ## Workspace Structure
 
 ```
-arduino-skills/
+embedded-engineering-skills/
 ├── README.md                    # Main documentation
 ├── CONTRIBUTING.md              # Contribution guidelines
 ├── DEVELOPMENT.md               # This file
@@ -74,9 +100,14 @@ arduino-skills/
 │   ├── validate_arduino_skill_contract.py # Cross-skill workflow validator
 │   ├── validate_arduino_plugin.py # Plugin, reference, and fixture validator
 │   ├── resolve_board_profile.py # Exact board lookup and identity gate
-│   └── run_arduino_evals.py     # Deterministic behavioral fixture runner
+│   ├── run_arduino_evals.py     # Deterministic forward-contract runner
+│   ├── run_behavioral_evals.py  # Real-agent prompt checks
+│   ├── run_compile_matrix.py    # Multi-target compile evidence
+│   └── run_simulation_evals.py  # Tiered static/build/Wokwi evidence runner
+├── sim/                         # Wokwi fixtures and automation scenarios
 ├── evals/                       # Scenarios, fixtures, results, fresh review
 ├── references/boards/           # Board-family facts and source links
+├── references/parts/            # Curated, source-backed part catalog
 └── skills/
     ├── arduino-workflow-router/
     ├── arduino-code-generator/

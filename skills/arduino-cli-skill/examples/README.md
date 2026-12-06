@@ -31,5 +31,5 @@ arduino-cli upload -p /dev/serial/by-id/usb-... --fqbn arduino:avr:uno /home/use
 
 - Replace the sketch path with your local project folder.
 - Prefer stable `/dev/serial/by-id` paths on Linux to avoid port changes between reboots.
-- For scripted workflows, consider `arduino-cli ... --format json` for machine-readable output.
+- For scripted workflows, consider `arduino-cli ... --json` for machine-readable output.
 ```

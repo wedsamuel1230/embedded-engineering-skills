@@ -1,0 +1,26 @@
+{
+  "project": "desk-weather",
+  "claims": [
+    {
+      "id": "build",
+      "claim": "firmware compiles for esp32:esp32:esp32",
+      "stage": "build",
+      "status": "unverified",
+      "evidence": "build.log"
+    },
+    {
+      "id": "sim",
+      "claim": "button toggles the LED",
+      "stage": "simulation",
+      "status": "unverified",
+      "evidence": "evals/simulation-results.json"
+    },
+    {
+      "id": "rail",
+      "claim": "3V3 rail stays above 3.2 V at boot",
+      "stage": "hardware",
+      "status": "blocked",
+      "blocked_reason": "no meter at the bench"
+    }
+  ]
+}

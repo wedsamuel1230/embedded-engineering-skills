@@ -31,22 +31,31 @@ def extract_states(code):
     define_pattern = r'#define\s+(STATE_\w+)\s+\d+'
     states += re.findall(define_pattern, code)
     
-    return list(set(states))
+    return list(dict.fromkeys(states))
 
 def extract_transitions(code, states):
-    """Extract state transitions from code."""
+    """Extract state transitions, preferring the enclosing switch state."""
     transitions = []
-    
-    for state in states:
-        # Pattern: currentState = NEXT_STATE or state = NEXT_STATE
-        pattern = rf'\w*[Ss]tate\s*=\s*({"|".join(states)})'
-        matches = re.findall(pattern, code)
-        
-        for next_state in matches:
-            if next_state in states and next_state != state:
-                transitions.append((state, next_state))
-    
-    return list(set(transitions))
+    switch_pattern = re.compile(r"switch\s*\(\s*\w+\s*\)\s*\{(.*?)\n\s*\}", re.DOTALL)
+    for switch_match in switch_pattern.finditer(code):
+        body = switch_match.group(1)
+        case_pattern = re.compile(r"case\s+(\w+)\s*:(.*?)(?=case\s+\w+\s*:|default\s*:|\Z)", re.DOTALL)
+        for case_match in case_pattern.finditer(body):
+            source = case_match.group(1)
+            if source not in states:
+                continue
+            for target in re.findall(r"\w*[Ss]tate\s*=\s*(\w+)", case_match.group(2)):
+                if target in states and target != source:
+                    transitions.append((source, target))
+
+    if not transitions:
+        for state in states:
+            pattern = rf'\w*[Ss]tate\s*=\s*({"|".join(states)})'
+            for next_state in re.findall(pattern, code):
+                if next_state in states and next_state != state:
+                    transitions.append((state, next_state))
+
+    return list(dict.fromkeys(transitions))
 
 def generate_state_diagram(states, transitions):
     """Generate Mermaid state diagram."""

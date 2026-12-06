@@ -42,7 +42,7 @@ the script's claimed support.
 ## Resources
 
 - **examples/** - Complete project examples (environmental monitor, robot controller, IoT device)
-- **scripts/scaffold_project.py** - CLI tool for project scaffolding (config.h, main.ino, platformio.ini, README)
+- **scripts/scaffold_project.py** - CLI tool for project scaffolding (config.example.h, gitignored config.h, main.ino, platformio.ini, README)
 - **assets/workflow.mmd** - Mermaid diagram of project assembly workflow
 
 ## Supported Project Types
@@ -89,7 +89,7 @@ High-frequency sampling, SD card logging, real-time visualization
 ## Resources
 
 - **examples/** - Complete project examples with full implementations
-- **scripts/scaffold_project.py** - CLI tool for project scaffolding with config.h, main.ino, platformio.ini, README
+- **scripts/scaffold_project.py** - CLI tool for project scaffolding with config.example.h, gitignored config.h, main.ino, platformio.ini, README
 - **assets/workflow.mmd** - Mermaid diagram of project assembly workflow
 - **workflow/** - Step-by-step project assembly process
 - **rules/** - Quality standards and board-specific optimizations

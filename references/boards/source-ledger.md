@@ -1,6 +1,6 @@
 # Board Source Ledger
 
-Checked: 2026-08-11
+Checked: 2026-12-06
 
 This ledger records the primary-source basis for the board profiles. GitHub
 variant and core references use immutable commits. Product pages and PDFs that
@@ -20,6 +20,10 @@ clone, carrier, or populated module matches the reference board.
 | ESP32-S3 DevKit | Espressif S3 GPIO API, S3 and WROOM-1 datasheets, DevKit guide, Arduino-ESP32 variant | Arduino-ESP32 variant pinned to commit `d8a1bf60d01aac021fc5f3cff30126f11d1e10a6`; Espressif datasheet URL was reachable when checked | DevKit revision, USB mode, flash/PSRAM, ADC calibration, and total load remain SKU-specific |
 | Pico/Pico W | Raspberry Pi Pico and RP2040 datasheets, Pico documentation, Arduino-Pico README and variant | Raspberry Pi datasheet URLs were reachable when checked; Arduino-Pico sources pinned to commit `9a0bc35654e9af3eccfb88c54f9cc73f9e153ac6` | Exact flash population, carrier exposure, radio-burst rail, and aggregate board load remain product-specific |
 
+| ESP32-C6 DevKitC-1 | Espressif DevKitC-1 guide, ESP32-C6-WROOM-1 datasheet, ESP32-C6 datasheet, ESP-IDF GPIO API | Official Espressif pages and PDFs were reachable on 2026-12-06 | Module antenna variant, flash population, USB-JTAG recovery, and aggregate load remain board-specific |
+| Pico 2 | Raspberry Pi Pico 2 product page, Pico 2 and RP2350 datasheets, Pico SDK documentation | Official Raspberry Pi pages and PDFs were reachable on 2026-12-06 | Wireless variant, core architecture, ADC reference, and radio peak current remain measurement-specific |
+| Raspberry Pi 5 | Raspberry Pi 5 product page, hardware documentation, RP1 peripherals document | Official Raspberry Pi pages and PDF were reachable on 2026-12-06 | RAM variant, PD negotiation, thermal throttling, and real-time latency remain workload-specific |
+| UNO Q | Arduino UNO Q hardware page, user manual, ABX00162 pinout and schematic | Official Arduino pages and PDFs were reachable on 2026-12-06 | RAM variant, shield voltage compatibility, Linux update path, and RPC latency remain revision-specific |
 ## Verification rules
 
 - Board identity, pin map, memory, voltage, and bus facts require at least two

@@ -170,6 +170,9 @@ void setup() {
   Serial.println(F(" bytes"));
   Serial.println();
   
+#if defined(ESP32) || defined(ARDUINO_ARCH_RP2040)
+  EEPROM.begin(512);  // ESP32/RP2040 emulate EEPROM in flash
+#endif
   logger.begin();
   
   Serial.println(F("Commands:"));

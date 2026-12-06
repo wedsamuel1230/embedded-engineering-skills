@@ -1,0 +1,60 @@
+name: Simulation evidence
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "sim/**"
+      - "scripts/run_simulation_evals.py"
+      - "tests/test_run_simulation_evals.py"
+      - "skills/hardware-tdd/**"
+      - "docs/arduino-skill-contract.md"
+      - "docs/research/simulation-evidence-pipeline-2026-12-06.md"
+      - "docs/adr/0001-tiered-simulation-evidence.md"
+      - ".github/workflows/simulation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    env:
+      WOKWI_TOKEN_PRESENT: ${{ secrets.WOKWI_CLI_TOKEN != '' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install arduino-cli
+        uses: arduino/setup-arduino-cli@v2
+      - name: Install ESP32 core
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+      - name: Run static contract tests
+        run: python -m unittest tests.test_run_simulation_evals -v
+      - name: Collect static and build evidence
+        run: python scripts/run_simulation_evals.py --compile --output evals/simulation-results.json
+      - name: Install Wokwi CLI
+        run: |
+          curl -L https://wokwi.com/ci/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Collect board-level simulation evidence
+        if: ${{ env.WOKWI_TOKEN_PRESENT == 'true' }}
+        env:
+          WOKWI_CLI_TOKEN: ${{ secrets.WOKWI_CLI_TOKEN }}
+        run: >-
+          python scripts/run_simulation_evals.py --simulate --require-simulation
+          --output evals/simulation-results.json
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulation-evidence
+          path: |
+            evals/simulation-results.json
+            evals/simulation-artifacts/
+          if-no-files-found: ignore

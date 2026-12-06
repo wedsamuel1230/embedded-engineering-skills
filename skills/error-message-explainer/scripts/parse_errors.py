@@ -254,6 +254,23 @@ ERROR_PATTERNS = {
         ]
     },
     
+    r"fatal error occurred: failed to connect": {
+        "type": "upload_fail",
+        "explanation": "The uploader could not enter the bootloader or open the target.",
+        "causes": [
+            "Wrong port or board selected",
+            "Board not in download/boot mode",
+            "USB cable or hub problem",
+            "Another program holding the port",
+        ],
+        "fixes": [
+            "Select the exact board and port",
+            "Hold BOOT, tap RESET, then upload",
+            "Try a direct data cable and another USB port",
+            "Close serial monitors and other uploaders",
+        ]
+    },
+
     r"ser_open\(\).*can't open device": {
         "type": "port_error",
         "explanation": "Cannot open the serial port. The port may be in use or disconnected.",
@@ -366,8 +383,8 @@ def parse_error(error_text: str) -> List[ParsedError]:
     lines = error_text.strip().split('\n')
     
     for line in lines:
-        # Skip non-error lines
-        if 'error:' not in line.lower() and 'warning:' not in line.lower():
+        lowered = line.lower()
+        if not any(token in lowered for token in ("error:", "warning:", "avrdude:", "fatal error occurred", "failed to connect")):
             continue
         
         file_name, line_num = extract_location(line)

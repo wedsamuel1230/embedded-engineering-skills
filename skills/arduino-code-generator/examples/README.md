@@ -218,11 +218,19 @@ Automated verification scripts are also available:
 Prerequisites (once per environment):
 
 ```bash
-# Install cores before compiling
+# Add vendor indexes; the default index can lag the vendor release
+arduino-cli config add board_manager.additional_urls \
+  https://espressif.github.io/arduino-esp32/package_esp32_index.json \
+  https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+arduino-cli core update-index
+
 arduino-cli core install arduino:avr
-arduino-cli core install esp32:esp32
-arduino-cli core install rp2040:rp2040
+arduino-cli core install esp32:esp32@<tested-esp32-version>
+arduino-cli core install rp2040:rp2040@<tested-pico-version>
 ```
+
+Record the exact installed versions with `arduino-cli core list`; a default-index
+`esp32:esp32` install may be much older than the current vendor release.
 
 ---
 

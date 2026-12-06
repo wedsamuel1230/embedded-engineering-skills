@@ -29,8 +29,12 @@ remain the human-readable source of the fact-to-source maps.
 | Arduino Nano ESP32 | [arduino-nano-esp32.md](arduino-nano-esp32.md) |
 | Classic ESP32 DevKit / WROOM | [esp32-devkit.md](esp32-devkit.md) |
 | ESP32-C3-DevKitC-02 | [esp32-c3-devkitc-02.md](esp32-c3-devkitc-02.md) |
+| ESP32-C6 DevKitC-1 | [esp32-c6-devkitc-1.md](esp32-c6-devkitc-1.md) |
 | ESP32-S3 DevKit | [esp32-s3-devkit.md](esp32-s3-devkit.md) |
 | Raspberry Pi Pico and Pico W | [pico-pico-w.md](pico-pico-w.md) |
+| Raspberry Pi Pico 2 and Pico 2 W | [raspberry-pi-pico-2.md](raspberry-pi-pico-2.md) |
+| Raspberry Pi 5 | [raspberry-pi-5.md](raspberry-pi-5.md) |
+| Arduino UNO Q | [arduino-uno-q.md](arduino-uno-q.md) |
 
 The source and accessibility ledger is [source-ledger.md](source-ledger.md).
 It records the check date, immutable commit pins where a repository is used,
@@ -56,8 +60,8 @@ when a pin assignment or electrical limit matters. Do not treat `PWM`, `ADC`,
 or `touch` labels as available pins until conflicts with boot, flash, PSRAM,
 USB, debug, radio, and other buses are checked.
 
-The five baseline profiles were checked on 2026-08-10 and the four added
-profiles on 2026-08-11. A product page without a public revision is identified
+The nine baseline profiles were checked on 2026-08-10/11; the four added
+profiles were checked on 2026-12-06. A product page without a public revision is identified
 as date-checked rather than falsely treated as a pinned snapshot. A fact that
 cannot be confirmed from an accessible primary source is listed as a gap in
 the profile and ledger.

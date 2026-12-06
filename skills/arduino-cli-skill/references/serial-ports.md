@@ -30,5 +30,5 @@ This reference lists commands to detect serial/COM ports on Windows, macOS, and 
 
 ## Tips
 
-- Use `arduino-cli board list --format json` to get arduino-cli's view of connected boards and ports.
+- Use `arduino-cli --json board list` to get arduino-cli's view of connected boards and ports.
 - When scripting, prefer `/dev/serial/by-id` on Linux for stable identifiers.

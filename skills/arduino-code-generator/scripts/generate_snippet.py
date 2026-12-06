@@ -300,7 +300,11 @@ void setup() {{
   Serial.begin({baud});
   while (!Serial) {{ ; }}  // Wait for Serial (Leonardo/Pro Micro)
   
+#if defined(ARDUINO_ARCH_AVR)
+  Wire.begin();
+#else
   Wire.begin({sda}, {scl});
+#endif
   Serial.println(F("I2C Scanner Ready"));
   Serial.print(F("SDA: Pin {sda}, SCL: Pin {scl}"));
   
@@ -308,9 +312,12 @@ void setup() {{
 }}
 
 void loop() {{
-  // Rescan every 5 seconds
-  delay(5000);
-  scanI2C();
+  // Rescan every 5 seconds without blocking the rest of the sketch
+  static unsigned long lastScan = 0;
+  if (millis() - lastScan >= 5000) {{
+    lastScan = millis();
+    scanI2C();
+  }}
 }}
 ''',
     },

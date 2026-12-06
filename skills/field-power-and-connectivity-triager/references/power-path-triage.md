@@ -39,6 +39,32 @@ Possible causes:
 - grounding differences
 - regulator interaction with analog front ends
 
+### USB-C: A-to-C Works, C-to-C Fails
+
+A USB-C source only supplies 5 V after the sink presents Rd on CC1 and CC2.
+Many maker boards and bare connectors omit the two 5.1 kΩ resistors.
+
+Check:
+
+- CC1 and CC2 to GND resistance (about 5.1 kΩ each on a sink)
+- the same board with an A-to-C cable and a known 5 V source
+- Vbus at the board input, not only at the charger
+
+Do not assume a C-to-C charger is faulty before checking Rd.
+
+### Battery Runs Days, Not Months
+
+The MCU sleep current is not the board sleep current. Measure at the battery and
+sum:
+
+- MCU deep-sleep current
+- regulator quiescent current (an AMS1117 can be several mA)
+- USB-serial bridge and power LED
+- sensor standby current
+- battery self-discharge
+
+If the sum is mA, fix the board or add a load switch before tuning software.
+
 ## First Measurements
 
 - supply voltage at source

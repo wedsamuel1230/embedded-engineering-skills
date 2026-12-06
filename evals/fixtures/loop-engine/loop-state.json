@@ -18,10 +18,10 @@
     "evidence_paths": [".arduino/evidence/build/baseline.txt"]
   },
   "best_known_state": {
-    "id": "candidate-002",
-    "commands": ["python3 tests/check_power_contract.py"],
-    "results": ["host check pass; hardware gate remains open"],
-    "evidence_paths": [".arduino/evidence/build/candidate-002.txt"]
+    "id": "baseline-001",
+    "commands": ["arduino-cli compile --fqbn esp32:esp32:esp32 project"],
+    "results": ["build pass only"],
+    "evidence_paths": [".arduino/evidence/build/baseline.txt"]
   },
   "experiment_budget": 3,
   "per_iteration_budget": "one causal change and one verification pass",
@@ -32,7 +32,7 @@
   "stop_conditions": ["missing measurement", "unsafe power state", "repeated failure"],
   "experiment_history": [
     {"id": "baseline-001", "decision": "baseline"},
-    {"id": "candidate-002", "decision": "keep"}
+    {"id": "candidate-002", "decision": "revert"}
   ],
   "open_uncertainties": ["meter reading not yet supplied"]
 }

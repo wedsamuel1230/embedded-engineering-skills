@@ -1,6 +1,6 @@
 ---
 name: datasheet-interpreter
-description: Extracts key specifications from component datasheet PDFs for maker projects. Use when user shares a datasheet PDF URL, asks about component specs, needs pin assignments, I2C addresses, timing requirements, or register maps. Downloads and parses PDF to extract essentials. Complements datasheet-parser for quick lookups.
+description: Extracts key specifications from component datasheet PDFs for maker projects. Use when user shares a datasheet PDF URL, asks about component specs, needs pin assignments, I2C addresses, timing requirements, or register maps. Downloads and parses PDF to extract essentials. Use with board-support for exact board facts.
 metadata: {triggers: "datasheet, pinout, I2C address, timing requirement, register map"}
 ---
 
@@ -42,7 +42,7 @@ uv run --no-project scripts/extract_specs.py --interactive
 - Quick reference without full driver generation
 
 ## Relationship to Other Skills
-- **datasheet-parser**: Full driver library generation (lexus2k-style)
+- **board-support**: Exact board profiles, pin risks, and capability boundaries; this skill extracts the component side.
 - **datasheet-interpreter** (this): Quick spec extraction for immediate use
 
 ---

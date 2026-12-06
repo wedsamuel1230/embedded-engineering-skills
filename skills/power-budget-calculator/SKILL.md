@@ -115,6 +115,11 @@ Runtime = [Z] hours ([days] days)
 - [Sleep mode configuration]
 ```
 
+This is a battery-side estimate only if `I_avg` already includes the converter
+and regulator. For a LiPo -> 5 V boost, divide by efficiency and add regulator
+quiescent current; otherwise runtime is overstated. Measure the sleep current
+at the battery, not only at the MCU.
+
 ## Current Draw Database
 
 ### Microcontrollers
@@ -150,8 +155,8 @@ Runtime = [Z] hours ([days] days)
 #### RP2040 (Pico)
 | Mode | Current | Notes |
 |------|---------|-------|
-| Active (both cores) | 25-50mA | Depends on clock |
-| Single core | 15-25mA | One core dormant |
+| Active (both cores) | 93mA | Both cores @ 133MHz |
+| Active (single core) | 24mA | Lower clock |
 | Dormant | 0.18mA | Wake on GPIO/RTC |
 | Sleep | 1.3mA | |
 
@@ -167,7 +172,7 @@ Runtime = [Z] hours ([days] days)
 | Sensor | Active | Sleep | Notes |
 |--------|--------|-------|-------|
 | DHT22 | 1.5mA | 50µA | During read |
-| BME280 | 0.35mA | 0.1µA | Forced mode |
+| BME280 | 0.714mA | 0.1µA | Forced mode |
 | BMP280 | 0.27mA | 0.1µA | |
 | MPU6050 | 3.8mA | 5µA | All axes |
 | DS18B20 | 1.5mA | 1µA | During conversion |
@@ -270,7 +275,7 @@ ISR(WDT_vect) {
 - [ ] Reduce clock speed if possible
 - [ ] Batch data and transmit less frequently
 - [ ] Turn off WiFi/BLE when not needed
-- [ ] Disable brown-out detector in deep sleep
+- [ ] Measure the rail during radio/sleep transitions; do not disable the brown-out detector as a fix
 - [ ] Use interrupts instead of polling
 
 ### Design Patterns
@@ -308,13 +313,27 @@ Runtime = 2000mAh × 0.8 / 0.34mA = 4706 hours = 196 days
 
 | Type | Voltage | Typical Capacity | Notes |
 |------|---------|------------------|-------|
-| CR2032 | 3V | 220mAh | Very low current only |
+| CR2032 | 3V | 220mAh | 3 mA continuous class; not for ESP32 radio peaks |
 | 2x AA Alkaline | 3V | 2500mAh | Good for low power |
 | 3x AA Alkaline | 4.5V | 2500mAh | Direct to 5V systems |
 | 4x AA Alkaline | 6V | 2500mAh | With LDO to 5V |
 | 18650 Li-ion | 3.7V | 2000-3500mAh | Rechargeable, popular |
 | LiPo 1S | 3.7V | Various | Flat, light |
-| 9V Alkaline | 9V | 500mAh | Poor energy density |
+| 9V Alkaline | 9V | 500mAh | Poor energy density; not for motors |
+
+### Safety checks the calculator enforces
+
+- **Continuous current vs pack limit**: a 260 mA ESP32 burst on a CR2032 is
+  rejected, even if the average runtime looks acceptable.
+- **Converter topology**: a 3.7 V 1S LiPo cannot feed a 5 V rail through an LDO
+  or buck converter; select `boost` or `buck-boost`.
+- **LDO headroom**: `Vbattery - Vsystem` must exceed the dropout voltage.
+- **Peak current**: size the pack for radio, motor, and display peaks, not only
+  the average.
+
+```bash
+python3 scripts/calculate_power.py --json project.json --converter ldo --dropout 0.3
+```
 
 ### Voltage Over Discharge
 

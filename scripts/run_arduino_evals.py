@@ -269,7 +269,7 @@ def check_shared_output_contract(route: list[str]) -> list[dict[str, object]]:
     return checks
 
 
-def validate_loop_artifacts(state: Any, ledger_text: str) -> list[str]:
+def validate_loop_artifacts(state: Any, ledger_text: str, base_dir: Path | None = None) -> list[str]:
     """Return invariant failures for a durable loop state and JSONL ledger."""
     errors: list[str] = []
     if not isinstance(state, dict):
@@ -300,6 +300,11 @@ def validate_loop_artifacts(state: Any, ledger_text: str) -> list[str]:
             errors.append(
                 f"{snapshot_name} missing keys: {', '.join(missing_snapshot_keys)}"
             )
+        if base_dir is not None:
+            for evidence_path in snapshot.get("evidence_paths", []):
+                candidate = base_dir / str(evidence_path)
+                if not candidate.is_file():
+                    errors.append(f"{snapshot_name} evidence path does not exist: {evidence_path}")
 
     history = state.get("experiment_history")
     if not isinstance(history, list) or not history:
@@ -323,6 +328,12 @@ def validate_loop_artifacts(state: Any, ledger_text: str) -> list[str]:
             errors.append(
                 f"ledger line {line_number} missing keys: {', '.join(missing_row_keys)}"
             )
+        if row.get("acceptance_decision") == "keep":
+            gates = row.get("correctness_gates")
+            if not isinstance(gates, dict):
+                errors.append(f"ledger line {line_number} keep decision has no correctness_gates")
+            elif any(value is False for value in gates.values()):
+                errors.append(f"ledger line {line_number} keeps a candidate with an open gate")
 
     decisions = {row.get("acceptance_decision") for row in rows}
     if "baseline" not in decisions:
@@ -342,7 +353,7 @@ def check_loop_engine_fixture() -> list[dict[str, object]]:
     try:
         valid_state = load_json(valid_state_path)
         valid_ledger = valid_ledger_path.read_text(encoding="utf-8")
-        valid_errors = validate_loop_artifacts(valid_state, valid_ledger)
+        valid_errors = validate_loop_artifacts(valid_state, valid_ledger, LOOP_FIXTURE_DIR)
     except (FileNotFoundError, json.JSONDecodeError, OSError) as exc:
         valid_errors = [str(exc)]
     checks.append(
@@ -356,7 +367,7 @@ def check_loop_engine_fixture() -> list[dict[str, object]]:
     try:
         invalid_state = load_json(invalid_state_path)
         invalid_ledger = invalid_ledger_path.read_text(encoding="utf-8")
-        invalid_errors = validate_loop_artifacts(invalid_state, invalid_ledger)
+        invalid_errors = validate_loop_artifacts(invalid_state, invalid_ledger, LOOP_FIXTURE_DIR)
     except (FileNotFoundError, json.JSONDecodeError, OSError) as exc:
         invalid_errors = [str(exc)]
     checks.append(

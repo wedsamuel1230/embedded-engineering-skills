@@ -29,6 +29,23 @@ Use this skill when the user asks for:
 - board fit checks for Arduino, ESP32, or Pico-class boards
 - print-material or weather-resistance guidance
 
+## Project-based enclosure
+
+When a project JSON already names the board, battery, and connectors, generate
+the base case and a connector-cutout wrapper:
+
+```bash
+python3 scripts/enclosure_from_project.py project.json --output build/case
+```
+
+The tool maps the board to the generator's PCB database, adds clearance,
+increases height for a declared battery, and writes `enclosure.scad` plus
+`enclosure_project.scad`. The wrapper uses the base modules and adds rectangular
+cutouts for declared connectors. Verify connector coordinates and print
+tolerance against the real parts before printing.
+
+Schema: `../../docs/maker-project-schema.md`.
+
 ## Workflow
 
 1. Gather the minimum physical inputs:

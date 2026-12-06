@@ -83,17 +83,23 @@ Report evidence by stage. A passing earlier stage does not prove a later one:
 
 1. **Build proof**: source/configuration parses and compiles for the exact
    target and dependency versions.
-2. **Upload proof**: the intended device accepts the image through the named
+2. **Simulation proof**: firmware runs on a named simulator model, with the
+   scenario, model version, and serial/artifact evidence recorded. State what
+   the model does not represent.
+3. **Upload proof**: the intended device accepts the image through the named
    transport and the image identity is recorded.
-3. **Hardware proof**: power, reset, pins, buses, peripherals, and runtime
+4. **Hardware proof**: power, reset, pins, buses, peripherals, and runtime
    observations match the design on the target hardware.
-4. **System proof**: the integrated behavior meets the requirement under
+5. **System proof**: the integrated behavior meets the requirement under
    representative load, network, timing, and failure conditions.
-5. **Deployment proof**: update, rollback, recovery, observability, and
+6. **Deployment proof**: update, rollback, recovery, observability, and
    maintenance procedures work for the intended field environment.
 
 Use `unverified` when a stage was not run. Compilation success is never a
-substitute for hardware or system success.
+substitute for simulation, hardware, or system success; simulation success is
+never a substitute for hardware or system success. See
+[the simulation evidence pipeline](research/simulation-evidence-pipeline-2026-12-06.md)
+for the tier model and the repository fixture.
 
 ## Pin declaration convention
 

@@ -1,0 +1,17 @@
+name: ESP32 boot and button simulation
+version: 1
+author: embedded-engineering-skills
+
+steps:
+  - wait-serial: 'event=boot'
+  - wait-serial: 'READY'
+  - set-control:
+      part-id: btn1
+      name: pressed
+      value: 1
+  - wait-serial: 'event=button state=pressed'
+  - delay: 120ms
+  - set-control:
+      part-id: btn1
+      name: pressed
+      value: 0

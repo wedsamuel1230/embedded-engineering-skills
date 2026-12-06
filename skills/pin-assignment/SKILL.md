@@ -38,6 +38,21 @@ using a similar profile.
 6. If a physical map is requested, provide it separately and label assumptions
    and source-backed constraints.
 
+## Executable wiring export
+
+A pin list is not a wiring document. Given a project JSON, export the pin map,
+a Mermaid netlist, and a BOM:
+
+```bash
+python3 scripts/plan_wiring.py project.json --format mermaid
+python3 scripts/plan_wiring.py project.json --output wiring.md
+```
+
+The export flags duplicate pins and keeps the board, signal, direction, and
+owner visible. It does not prove continuity, voltage, or current. Use
+`wiring-safety-check` for the electrical review and a physical gate for the
+continuity check.
+
 ## Required declaration convention
 
 For the user's custom output mode, use raw C++ declarations in numeric order:

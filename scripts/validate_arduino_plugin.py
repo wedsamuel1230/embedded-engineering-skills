@@ -58,6 +58,10 @@ BOARD_FILES = {
     "esp32-devkit.md": ("espressif.com", "docs.espressif.com"),
     "esp32-s3-devkit.md": ("espressif.com", "docs.espressif.com"),
     "pico-pico-w.md": ("raspberrypi.com", "github.com/earlephilhower"),
+    "esp32-c6-devkitc-1.md": ("espressif.com", "docs.espressif.com"),
+    "raspberry-pi-pico-2.md": ("raspberrypi.com", "datasheets.raspberrypi.com"),
+    "raspberry-pi-5.md": ("raspberrypi.com", "datasheets.raspberrypi.com"),
+    "arduino-uno-q.md": ("docs.arduino.cc",),
 }
 FRONTMATTER_NAME = re.compile(r"^name:\s*(.+?)\s*$")
 FRONTMATTER_DESCRIPTION = re.compile(r"^description:\s*(.*)$")
@@ -245,9 +249,6 @@ def validate_boards(errors: list[str]) -> None:
     s3 = (board_dir / "esp32-s3-devkit.md").read_text(encoding="utf-8")
     if "Do not carry the classic ESP32 GPIO34-39 input-only rule" not in s3:
         errors.append("ESP32-S3 reference lacks the classic-ESP32 distinction")
-    research = Path("/Users/wed/.codex/workflows/arduino-mainstream-plugin-2026-08-10/research/board-specs.md")
-    if research.is_file() and "GPIO34-39 are input-only on ESP32-S3" in research.read_text(encoding="utf-8"):
-        errors.append("board research still claims classic GPIO34-39 input-only behavior on S3")
     ledger = board_dir / "source-ledger.md"
     if not ledger.is_file():
         errors.append("missing board source ledger: references/boards/source-ledger.md")

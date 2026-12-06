@@ -1,13 +1,13 @@
 {
   "name": "arduino-skills",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "Toolchain-neutral, hardware-aware Arduino and embedded development skills.",
   "author": {
     "name": "arduino-skills contributors",
-    "url": "https://github.com/wedsamuel1230/arduino-skills"
+    "url": "https://github.com/wedsamuel1230/embedded-engineering-skills"
   },
-  "homepage": "https://github.com/wedsamuel1230/arduino-skills",
-  "repository": "https://github.com/wedsamuel1230/arduino-skills",
+  "homepage": "https://github.com/wedsamuel1230/embedded-engineering-skills",
+  "repository": "https://github.com/wedsamuel1230/embedded-engineering-skills",
   "license": "MIT",
   "keywords": ["arduino", "embedded", "esp32", "rp2040", "hardware", "firmware"],
   "skills": "./skills/",

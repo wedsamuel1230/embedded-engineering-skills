@@ -45,6 +45,12 @@ README_TEMPLATE = '''# {project_name}
 
 {wiring_diagram}
 
+{pin_map}
+
+> Wiring is a template, not a power recommendation. Verify the exact board
+> profile, rail voltage, logic level, and connector pinout before powering the
+> circuit.
+
 ## 📦 Dependencies
 
 {dependencies}
@@ -77,7 +83,7 @@ ASCII_WIRING_TEMPLATES = {
     "i2c": '''```
                     {board}
                  ┌──────────┐
-                 │  VIN  5V │─────────────┐
+                 │  VCC  ?V │─────────────┐
                  │  GND     │───────────┐ │
                  │  SDA {sda} │────────┐ │ │
                  │  SCL {scl} │──────┐ │ │ │
@@ -95,7 +101,7 @@ ASCII_WIRING_TEMPLATES = {
     "spi": '''```
                     {board}
                  ┌──────────┐
-                 │  VIN  5V │─────────────┐
+                 │  VCC  ?V │─────────────┐
                  │  GND     │───────────┐ │
                  │  MOSI {mosi}│────────┐ │ │
                  │  MISO {miso}│──────┐ │ │ │
@@ -125,7 +131,7 @@ ASCII_WIRING_TEMPLATES = {
     "servo": '''```
     {board}               Servo
  ┌──────────┐         ┌────────┐
- │  VIN  5V │─────────│ Red    │
+ │  VCC  ?V │─────────│ Red    │
  │  GND     │─────────│ Brown  │
  │  Pin {pin} │─────────│ Orange │
  └──────────┘         └────────┘
@@ -161,6 +167,7 @@ class ProjectInfo:
     license: str = "MIT"
     author: str = ""
     version: str = "1.0.0"
+    pins: Dict[str, str] = field(default_factory=dict)
 
 
 def scan_ino_file(filepath: str) -> Dict:
@@ -199,7 +206,11 @@ def scan_ino_file(filepath: str) -> Dict:
 
 def generate_wiring_diagram(project: ProjectInfo) -> str:
     """Generate ASCII wiring diagram"""
-    pinout = BOARD_PINOUTS.get(project.board, BOARD_PINOUTS["Arduino Uno"])
+    base_pinout = BOARD_PINOUTS.get(project.board)
+    if base_pinout is None:
+        return "_Pinout not generated: this board is not in the local pinout table. Use `board-support` for the exact profile, then add the pins to the README._"
+    pinout = dict(base_pinout)
+    pinout.update(project.pins)
     
     if project.wiring_type == "i2c" and project.hardware:
         device = project.hardware[0].get("name", "I2C Device")
@@ -323,6 +334,12 @@ def generate_readme(project: ProjectInfo) -> str:
     badges += f"![Board](https://img.shields.io/badge/board-{project.board.replace(' ', '%20')}-green) "
     badges += f"![License](https://img.shields.io/badge/license-{project.license}-orange)"
     
+    # Generate pin map
+    pin_map = ""
+    if project.pins:
+        rows = "\n".join(f"| {name} | {pin} |" for name, pin in sorted(project.pins.items()))
+        pin_map = f"### Pin Map\n\n| Name | Pin |\n|---|---|\n{rows}\n"
+
     # Generate features list
     features = ""
     if project.features:
@@ -338,6 +355,7 @@ def generate_readme(project: ProjectInfo) -> str:
         features=features,
         hardware_list=generate_hardware_list(project),
         wiring_diagram=generate_wiring_diagram(project),
+        pin_map=pin_map,
         dependencies=generate_dependencies(project),
         installation=generate_installation(project),
         usage=generate_usage(project),
@@ -449,13 +467,15 @@ def main():
     if args.scan:
         for root, dirs, files in os.walk(args.scan):
             for f in files:
-                if f.endswith('.ino'):
+                if f.endswith('.ino') or f == 'config.h':
                     info = scan_ino_file(os.path.join(root, f))
                     project.libraries.extend(info.get("libraries", []))
                     if info.get("uses_i2c"):
                         project.wiring_type = "i2c"
                     elif info.get("uses_spi"):
                         project.wiring_type = "spi"
+                    for name, number in info.get("pins", []):
+                        project.pins[name.lower()] = str(number)
         project.libraries = list(set(project.libraries))  # Remove duplicates
     
     readme = generate_readme(project)

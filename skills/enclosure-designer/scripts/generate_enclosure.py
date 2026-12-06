@@ -244,7 +244,12 @@ def generate_standoffs(config: EnclosureConfig) -> str:
     """Generate PCB standoff modules"""
     
     if not config.mounting_holes:
-        return "// No mounting holes defined"
+        return """
+// PCB Standoffs
+module standoffs() {
+    // No mounting holes defined
+}
+"""
     
     standoffs = []
     for i, (x, y) in enumerate(config.mounting_holes):
@@ -269,7 +274,12 @@ def generate_ventilation(config: EnclosureConfig) -> str:
     """Generate ventilation slots"""
     
     if not config.ventilation:
-        return "// Ventilation disabled"
+        return """
+// Ventilation slots
+module vent_slots() {
+    // Ventilation disabled
+}
+"""
     
     outer_w = config.inner_width + 2 * config.wall_thickness
     
@@ -306,7 +316,12 @@ def generate_cable_hole(config: EnclosureConfig) -> str:
     """Generate cable hole cutout"""
     
     if not config.cable_hole:
-        return "// Cable hole disabled"
+        return """
+// Cable hole
+module cable_hole() {
+    // Cable hole disabled
+}
+"""
     
     outer_w = config.inner_width + 2 * config.wall_thickness
     outer_d = config.inner_depth + 2 * config.wall_thickness
@@ -334,7 +349,12 @@ def generate_display_cutout(config: EnclosureConfig) -> str:
     """Generate display cutout for lid"""
     
     if not config.display_cutout:
-        return "// Display cutout disabled"
+        return """
+// Display cutout
+module display_cutout() {
+    // Display cutout disabled
+}
+"""
     
     outer_w = config.inner_width + 2 * config.wall_thickness
     outer_d = config.inner_depth + 2 * config.wall_thickness

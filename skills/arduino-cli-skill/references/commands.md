@@ -2,11 +2,14 @@
 
 Basic `arduino-cli` commands commonly used in automation and agent-driven workflows.
 
+Tested with `arduino-cli` 1.4.1. Record `arduino-cli version`; `--json` is a
+global flag, not a per-command `--format` flag.
+
 ## Board discovery
 
 - List all installed boards:
 
-  arduino-cli board list --format json
+  arduino-cli --json board list
 
 - List all available platforms and cores:
 
@@ -41,9 +44,9 @@ Basic `arduino-cli` commands commonly used in automation and agent-driven workfl
 
 - These command forms are stable across recent arduino-cli releases. For authoritative and up-to-date syntax consult the official reference: https://arduino.github.io/arduino-cli/latest/commands/arduino-cli
 - Verify your installed CLI version before running scripts: `arduino-cli version`.
-- If you rely on machine-readable output in scripts, prefer `--format json` when available and confirm the CLI version supports it.
+- If you rely on machine-readable output in scripts, prefer `--json` when available and confirm the CLI version supports it.
 
 ## Additional flags
 
-- Use `--format json` on list commands for machine-readable output.
-- Use `--verify` to only compile and check without producing an upload.
+- Use `--json` on list commands for machine-readable output.
+- Use `--verify` to verify the uploaded binary after upload; it does not replace a compile check.

@@ -1,0 +1,35 @@
+{
+  "goal": "One measurable goal",
+  "primary_metric": {
+    "name": "metric_name",
+    "direction": "increase",
+    "baseline": 0,
+    "target": 1,
+    "threshold": "what counts as accepted"
+  },
+  "correctness_gates": ["build evidence", "hardware evidence", "rollback evidence"],
+  "hard_constraints": ["one physical change per iteration", "no invented measurements"],
+  "editable_surface": ["firmware/config.h"],
+  "protected_files": [".arduino/goal.md", ".arduino/experiment-log.jsonl"],
+  "baseline": {
+    "id": "baseline-001",
+    "commands": ["arduino-cli compile --fqbn esp32:esp32:esp32 project"],
+    "results": ["build pass only"],
+    "evidence_paths": [".arduino/evidence/build/baseline.txt"]
+  },
+  "best_known_state": {
+    "id": "baseline-001",
+    "commands": ["arduino-cli compile --fqbn esp32:esp32:esp32 project"],
+    "results": ["build pass only"],
+    "evidence_paths": [".arduino/evidence/build/baseline.txt"]
+  },
+  "experiment_budget": 3,
+  "per_iteration_budget": "one causal change and one verification pass",
+  "evaluation_method": "independent host checks plus user-supplied physical evidence",
+  "acceptance_rule": "keep only if all applicable gates pass and no protected file changes",
+  "rollback_method": "restore the experiment surface and rerun the baseline check",
+  "plateau_rule": "stop after two consecutive non-improving candidates",
+  "stop_conditions": ["missing measurement", "unsafe power state", "repeated failure"],
+  "experiment_history": [{"id": "baseline-001", "decision": "baseline"}],
+  "open_uncertainties": ["meter reading not yet supplied"]
+}

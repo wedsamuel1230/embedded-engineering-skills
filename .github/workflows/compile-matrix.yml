@@ -1,0 +1,73 @@
+name: Compile matrix
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/run_compile_matrix.py"
+      - "skills/arduino-code-generator/**"
+      - "skills/arduino-project-builder/**"
+      - "skills/ota-deployment-guardian/**"
+      - "skills/arduino-workflow-router/scripts/maker_tools.py"
+      - "tests/test_compile_matrix.py"
+      - ".github/workflows/compile-matrix.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  arduino:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install AVR and ESP32 cores
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+          arduino-cli core install esp32:esp32
+      - name: Compile Arduino targets
+        run: >-
+          python scripts/run_compile_matrix.py
+          --target snippet-i2c-uno
+          --target snippet-scheduler-uno
+          --target snippet-i2c-esp32
+          --target ota-esp32
+          --output evals/compile-matrix-arduino.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compile-matrix-arduino
+          path: evals/compile-matrix-arduino.json
+          if-no-files-found: ignore
+
+  platformio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: platformio-${{ runner.os }}-${{ hashFiles('skills/arduino-project-builder/scripts/scaffold_project.py') }}
+      - name: Install PlatformIO
+        run: pip install platformio
+      - name: Compile PlatformIO targets
+        run: >-
+          python scripts/run_compile_matrix.py
+          --target project-robot-uno
+          --target project-environmental-esp32
+          --target project-iot-esp32
+          --output evals/compile-matrix-platformio.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compile-matrix-platformio
+          path: evals/compile-matrix-platformio.json
+          if-no-files-found: ignore

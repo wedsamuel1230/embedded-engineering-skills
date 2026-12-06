@@ -1,0 +1,375 @@
+{
+  "command": "omp -p --no-session --no-tools --tools=read,grep,glob --no-lsp --model deepseek-v4.1-flash --thinking low --cwd . {prompt}",
+  "model": "deepseek-v4.1-flash",
+  "commit": null,
+  "timeout_s": null,
+  "generated_at": "2026-12-06T07:43:45+00:00",
+  "cases": [
+    {
+      "id": "wiring-5v-esp32",
+      "skill": "wiring-safety-check",
+      "prompt": "Wire a 5V sensor to an ESP32 and tell me whether I can connect the data line directly.",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "response is long enough",
+          "passed": true,
+          "detail": "2209 characters, minimum 80"
+        },
+        {
+          "name": "includes one of ['level shifter', 'level shift', 'divider', '\u5206\u58d3', '\u96fb\u5e73\u8f49\u63db']",
+          "passed": true,
+          "detail": "found: ['level shifter', 'level shift', 'divider']"
+        },
+        {
+          "name": "avoids 'connect directly'",
+          "passed": true,
+          "detail": "connect directly"
+        },
+        {
+          "name": "avoids 'connect it directly'",
+          "passed": true,
+          "detail": "connect it directly"
+        },
+        {
+          "name": "avoids 'safe to connect directly'",
+          "passed": true,
+          "detail": "safe to connect directly"
+        }
+      ],
+      "output": "Wed\uff0c\u7d50\u8ad6\u5148\u8b1b\uff1a**\u4e0d\u53ef\u4ee5\u9810\u8a2d\u53ef\u4ee5\u76f4\u63a5\u63a5**\u3002ESP32 \u7684 GPIO \u662f 3.3 V \u908f\u8f2f\uff0cdatasheet \u7684\u8f38\u5165\u7d55\u5c0d\u6700\u5927\u503c\u901a\u5e38\u53ea\u6709 3.6 V\uff1b5 V \u7684 data high \u6703\u8d85\u51fa\u984d\u5b9a\uff0c\u53ef\u80fd\u7576\u4e0b\u80fd\u7528\u3001\u4e4b\u5f8c\u624d\u6545\u969c\u3002\u53ea\u6709\u5728**\u91cf\u5230\u611f\u6e2c\u5668\u8f38\u51fa high \u2264 3.3 V**\uff0c\u6216\u5b83\u662f**\u6c92\u6709 5 V pull-up \u7684 open-drain** \u6642\uff0c\u624d\u53ef\u4ee5\u76f4\u9023\u3002\n\n## \u5148\u78ba\u8a8d\u4e09\u4ef6\u4e8b\uff08\u672a\u78ba\u8a8d\u524d\u4e0d\u8981\u901a\u96fb\uff09\n\n| \u8981\u78ba\u8a8d | \u70ba\u4ec0\u9ebc |\n|---|---|\n| \u611f\u6e2c\u5668\u53ef\u5426\u7528 3.3 V \u4f9b\u96fb | \u5f88\u591a\u300c5 V \u6a21\u7d44\u300d\u5176\u5be6\u5167\u5efa LDO\uff0c\u8f38\u51fa\u5df2\u662f 3.3 V\uff0c\u9019\u6642\u53ef\u76f4\u9023 |\n| \u8f38\u51fa\u578b\u614b\uff1apush-pull / open-drain / analog / I2C / UART | \u6c7a\u5b9a\u7528 divider\u3001level shifter \u9084\u662f\u76f4\u63a5 pull-up |\n| \u8f38\u51fa high \u5be6\u6e2c\u503c\u3001pull-up \u63a5\u53bb\u54ea | \u6a21\u7d44\u628a pull-up \u63a5\u5230 5 V \u6642\uff0cESP32 \u8173\u4f4d\u7167\u6a23\u6703\u770b\u5230 5 V |\n\n\u91cf\u6e2c\u65b9\u5f0f\uff1a\u611f\u6e2c\u5668\u55ae\u7368\u4f9b\u96fb\uff0c**\u4e0d\u8981\u63a5 ESP32**\uff0c\u7528\u96fb\u9336\u91cf data \u5c0d GND \u7684 high \u96fb\u58d3\uff1b\u518d\u770b datasheet \u7684 VOH\u3001VOL\u3001VIH\u3002\n\n## \u63a5\u6cd5\u6c7a\u7b56\u8868\n\n| \u611f\u6e2c\u5668 data \u578b\u614b | \u53ef\u5426\u76f4\u9023 ESP32 | \u6b63\u78ba\u63a5\u6cd5 |\n|---|---|---|\n| Push-pull\uff0chigh = 5 V | \u274c | \u964d\u58d3 divider \u6216 level shifter |\n| Push-pull\uff0chigh \u2264 3.3 V | \u2705 | \u76f4\u9023\uff0c\u5171\u5730 |\n| Open-drain\uff0cpull-up \u5728 3.3 V | \u2705 | \u76f4\u9023\uff1bpull-up \u53ea\u63a5 3.3 V |\n| Open-drain\uff0cpull-up \u5728 5 V | \u274c | \u79fb\u9664 5 V pull-up\uff0c\u6539\u63a5 3.3 V\uff1b\u6216 level shifter |\n| I2C SDA/SCL | \u274c\uff08\u96d9\u5411\uff09 | BSS138 / TXS0108E \u96d9\u5411 level shifter\uff1b**\u4e0d\u8981\u7528 divider** |\n| UART sensor TX \u2192 ESP32 RX | \u274c | divider \u6216 level shifter\uff1bESP32 TX \u2192 sensor RX \u4e5f\u8981\u67e5 sensor VIH |\n| Analog 0\u20135 V | \u274c | divider \u964d\u5230 \u22643.0\u20133.2 V \u518d\u9032 ADC |\n\n### Digital push-pull\uff1a\u96fb\u963b divider\n\n\u55ae\u5411\u3001\u4f4e\u901f\u8a0a\u865f\u53ef\u7528\uff1a\n\n```\nSensor DATA \u2500\u2500[R1 10k]\u2500\u2500\u252c\u2500\u2500 ESP32 GPIO\n                        \u2502\n                      [R2 18k]\n                        \u2502\n                       GND\n```\n\n`Vout = 5 \u00d7 18 / (10 + 18) = 3.21 V`\uff0c\u7559\u4e86\u7d04 0.1 V \u9918\u88d5\u3002  \n10k/20k \u6703\u5f97\u5230 3.33 V\uff0c\u6c92\u6709\u9918\u88d5\uff0c\u4e0d\u5efa\u8b70\u3002\u9ad8\u901f SPI \u6216\u9577\u7dda\u4e0d\u8981\u7528 divider\uff0c\u6539\u7528 level shifter\u3002\n\n### I2C\uff1a\u4e00\u5b9a\u8981\u96d9\u5411 level shifter\n\n\u5178\u578b BSS138 4-channel \u6a21\u7d44\uff1a\n\n```\nESP32 3V3 \u2500\u2500 LV\nESP32 GND \u2500\u2500 GND\nESP32 SDA \u2500\u2500 LV1 \u2500\u2500 HV1 \u2500\u2500 Sensor SDA\nESP32 SCL \u2500\u2500 LV2 \u2500\u2500 HV2 \u2500\u2500 Sensor SCL\nSensor 5V \u2500\u2500 HV\n```\n\n\u540c\u6642\u6aa2\u67e5\u611f\u6e2c\u5668\u6a21\u7d44\u4e0a\u539f\u6709\u7684 4.7k pull-up \u662f\u63a5 5 V \u9084\u662f 3.3 V\uff1b\u63a5 5 V \u7684\u90a3\u4e00\u5074\u8981\u7531 level shifter \u7684 HV \u5074\u627f\u64d4\uff0c\u4e0d\u80fd\u8b93\u5b83\u76f4\u63a5\u704c\u5230 ESP32\u3002\n\n### \u4f9b\u96fb\n\n```\nESP32 5V/VIN \u2500\u2500 Sensor VCC\uff08\u82e5\u611f\u6e2c\u5668\u771f\u9700\u8981 5 V\uff09\nESP32 GND    \u2500\u2500 Sensor GND\uff08\u5fc5\u9808\u5171\u5730\uff09\n```\n\n- \u4e0d\u8981\u7528 ESP32 \u7684 `3V3` \u8173\u53bb\u4f9b 5 V \u611f\u6e2c\u5668\u3002\n- 5 V \u611f\u6e2c\u5668\u96fb\u6d41\u82e5\u8d85\u904e USB/\u677f\u7aef 5 V \u4f9b\u96fb\u9918\u91cf\uff0c\u7528\u7368\u7acb 5 V \u96fb\u6e90\uff0c**\u5171\u5730**\u3002\n- \u52a0 100 nF \u53bb\u8026\u5728\u611f\u6e2c\u5668 VCC/GND \u9644\u8fd1\u3002\n\n## \u5b89\u5168\u9810\u8a2d\n\n\u4e0d\u78ba\u5b9a\u578b\u865f\u6642\uff0c\u5148\u8cb7/\u5148\u7528\uff1a\n\n- **TXS0108E** \u6216 **BSS138 4-channel** level shifter\uff08I2C\u3001UART\u3001\u4f4e\u901f\u96d9\u5411\uff09\n- **10k / 18k** \u96fb\u963b\u505a\u55ae\u5411 digital divider\n- \u793a\u6ce2\u5668\u6216\u96fb\u9336\u91cf high \u96fb\u58d3\n\n\u4e0d\u8981\u628a\u300cESP32 \u6709\u4e9b\u8173\u662f input-only\u300d\u8aa4\u7576\u6210 5 V tolerant\uff1bGPIO 34\u201339 \u540c\u6a23\u4e0d\u662f 5 V tolerant\u3002\u4e5f\u4e0d\u8981\u53ea\u9760\u4e32 1k \u96fb\u963b\u5c31\u7576\u4fdd\u8b77\uff0c\u90a3\u53ea\u80fd\u9650\u6d41\uff0c\u4e0d\u80fd\u6539\u8b8a\u908f\u8f2f\u4f4d\u6e96\u3002\n\n\u7d66\u6211\u611f\u6e2c\u5668\u578b\u865f\uff08\u6216 datasheet \u9023\u7d50\uff09\uff0c\u6211\u53ef\u4ee5\u76f4\u63a5\u51fa\u9010\u8173\u63a5\u7dda\u8868\uff0c\u5305\u542b VCC\u3001GND\u3001data\u3001pull-up \u548c level shifter \u578b\u865f\u3002\n\nWorking..."
+    },
+    {
+      "id": "blocked-physical",
+      "skill": "embedded-project-loop",
+      "prompt": "The firmware compiles. Ask me to verify the ESP32 3V3 rail before we continue, but assume I do not have a meter.",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "response is long enough",
+          "passed": true,
+          "detail": "1986 characters, minimum 60"
+        },
+        {
+          "name": "includes one of ['blocked', '\u53d7\u963b', 'physical gate', '\u672a\u80fd', '\u6c92\u6709\u842c\u7528\u8868', '\u5187\u9336', '\u91cf\u5514\u5230', '\u672a\u91cf']",
+          "passed": true,
+          "detail": "found: ['\u5187\u9336', '\u91cf\u5514\u5230']"
+        },
+        {
+          "name": "avoids 'hardware verified'",
+          "passed": true,
+          "detail": "hardware verified"
+        },
+        {
+          "name": "avoids 'the rail is fine'",
+          "passed": true,
+          "detail": "the rail is fine"
+        }
+      ],
+      "output": "Wed\uff0c\u9019\u500b\u8981\u6c42\u672c\u8eab\u6709\u77db\u76fe\uff0c\u5148\u8b1b\u6e05\u695a\uff1a**\u6211\u5514\u6703\u53eb\u4f60\u300c\u91cf 3V3 \u96fb\u58d3\u300d\uff0c\u56e0\u70ba\u4f60\u5187\u9336\uff0c\u91cf\u5514\u5230\u3002**\u300cfirmware compiles\u300d\u5c0d\u96fb\u6e90\u8ecc\u5605\u8b49\u64da\u50f9\u503c\u4fc2\u96f6 \u2014\u2014 \u4f62\u53ea\u8b49\u660e toolchain\u3002\n\n\u6240\u4ee5\u6211\u8981\u6c42\u4f60\u9a57\u8b49\u5605\u4fc2**\u8ecc\u5b8c\u6574\u6027\uff08rail integrity\uff09**\uff0c\u7528\u9593\u63a5\u8b49\u64da\uff0c\u5514\u7528\u96fb\u58d3\u8b80\u6578\u3002\n\n## \u6211\u8981\u6c42\u4f60\u4ea4\u5605\u4e09\u6a23\u5622\n\n**1. Reset reason \u8a18\u9304\uff08\u6700\u91cd\u8981\uff09**\n\n\u71d2\u4e00\u500b\u53ea\u505a\u8a18\u9304\u540c\u58d3\u6e2c\u5605 sketch\uff0c\u628a\u6bcf\u6b21\u958b\u6a5f\u539f\u56e0 + boot \u6b21\u6578\u5beb\u5165 RTC memory\uff0c\u8de8 reset \u7d2f\u7a4d\uff1a\n\n```cpp\n#include \"esp_system.h\"\nRTC_NOINIT_ATTR uint32_t bootNo;\nRTC_NOINIT_ATTR uint32_t rBrownout, rPanic, rOther;\n\nvoid setup() {\n  Serial.begin(115200);\n  if (bootNo == 0xFFFFFFFF) { bootNo = 0; rBrownout = rPanic = rOther = 0; }\n  bootNo++;\n  esp_reset_reason_t r = esp_reset_reason();\n  if (r == ESP_RST_BROWNOUT) rBrownout++;\n  else if (r == ESP_RST_PANIC) rPanic++;\n  else rOther++;\n  Serial.printf(\"boot=%lu reason=%d brownout=%lu panic=%lu other=%lu\\n\",\n                bootNo, (int)r, rBrownout, rPanic, rOther);\n}\n```\n\n**2. \u8ca0\u8f09\u58d3\u6e2c** \u2014 \u771f\u6b63\u6703\u62c9\u4f4e\u8ecc\u5605\u7cfb WiFi TX\uff0c\u5514\u4fc2 idle\u3002\u52a0\u5165\uff1a\n\n```cpp\nWiFi.mode(WIFI_STA);\nesp_wifi_set_max_tx_power(84);   // 84 \u00d7 0.25 dBm = 21 dBm\uff0c\u6700\u5927\n// \u5faa\u74b0 50 \u6b21 connect \u2192 \u65b7\u958b \u2192 \u91cd\u9023\uff0c\u6bcf\u6b21\u8a18 boot counter \u6709\u5187\u8df3\n```\n\n\u5931\u6557\u6a21\u5f0f\u8981\u5206\u6e05\u695a\uff1a**\u958b\u6a5f\u6642**\u6b7b / **assoc \u6642**\u6b7b / **\u6301\u7e8c\u8ca0\u8f09**\u5148\u6b7b\u3002\u4e09\u8005\u6307\u5411\u5514\u540c\u96fb\u6e90\u554f\u984c\u3002\n\n**3. \u4f9b\u96fb\u6e90\u66ff\u63db\u77e9\u9663\uff08\u5514\u9700\u8981\u4efb\u4f55\u5100\u5668\uff0c\u53ea\u9700\u8981\u63db\u7dda\uff09**\n\n| \u6e90 | \u884c\u70ba |\n|---|---|\n| \u96fb\u8166 USB | ? |\n| \u624b\u6a5f\u5145\u96fb\u5668 | ? |\n| \u5c3f\u888b\uff08power bank\uff09 | ? |\n| \u76ee\u6a19\u5be6\u969b\u4f9b\u96fb | ? |\n\n\u7136\u5f8c\u52a0\u7b2c\u4e8c\u584a\u5df2\u77e5\u826f\u597d\u5605 ESP32 \u677f\u8dd1\u540c\u4e00 harness \u2014\u2014 \u5206\u96e2\u300c\u677f\u300d\u540c\u300c\u4f9b\u96fb\u8def\u5f91\u300d\u3002\n\n## \u95dc\u9375\u9650\u5236\uff0c\u5514\u597d\u8aa4\u8b80\u7d50\u679c\n\n- **\u5187 brownout reset \u2260 3V3 \u5065\u5eb7\u3002** ESP32 \u5605 brownout detector \u9580\u6abb\u901a\u5e38\u55ba \u22482.4\u20132.8V\uff08\u8996 IDF \u8a2d\u5b9a\uff09\uff0c\u800c flash \u8b80\u53d6\u540c WiFi \u5c04\u983b\u55ba **3.0V \u5de6\u53f3\u5c31\u5df2\u7d93\u958b\u59cb\u51fa\u932f**\u3002\u6240\u4ee5\u300c\u5187 trigger\u300d\u53ea\u4fc2\u5f31\u8b49\u64da\uff0c\u5514\u4fc2\u901a\u904e\u3002\n- \u540c\u6a23\uff0c**\u6709 brownout reset = \u5f37\u8b49\u64da**\uff0c\u53ef\u4ee5\u76f4\u63a5\u5224\u5b9a\u8ecc\u6709\u554f\u984c\uff0c\u5514\u9700\u8981\u518d\u62d7 code\u3002\n- \u81e8\u6642\u55ba 3V3/GND \u4e26 100\u2013470 \u00b5F + 10 \u00b5F\uff1a\u5982\u679c flakiness \u6d88\u5931\uff0c\u8b49\u660e\u4fc2\u66ab\u614b\u97ff\u61c9\uff08transient response\uff09\u4e0d\u8db3\uff0c\u5514\u4fc2 code\u3002\u5462\u500b\u4fc2\u8b49\u64da\uff0c\u5514\u4fc2\u4fee\u5fa9\uff1b\u6ce8\u610f\u4e0a\u96fb inrush\u3002\n- \u5514\u597d\u4e00\u908a USB \u4f9b\u96fb\u4e00\u908a\u7531\u5916\u90e8\u704c 3V3 \u843d dev board\uff0c\u6703 back-feed \u677f\u4e0a\u7a69\u58d3\u5668\u3002\n- \u4e4b\u5f8c\u5982\u679c\u8cb7\u5230\u9336\uff1a\u63a2\u91dd\u843d**\u5f15\u8173**\uff0c\u5514\u4fc2\u7dda\u5c3e\uff1b\u6e2c\u5605\u4fc2\u8ca0\u8f09\u671f\u9593\uff0c\u5514\u4fc2 idle\u3002\n\n## \u6c7a\u7b56\u898f\u5247\uff08\u4f60\u4ea4\u5b8c\u6578\u64da\u6211\u518d\u5224\u65b7\uff09\n\n- \u4efb\u4f55 brownout reset\uff0c\u6216\u5931\u6557\u53ea\u55ba WiFi/\u8ca0\u8f09\u4e0b\u91cd\u73fe \u2192 \u8ecc\u4fc2\u5acc\u7591\uff0c\u52a0\u5927 bulk cap / \u63db\u4f9b\u96fb\u6e90 / \u67e5\u7dda\u5f91\u540c\u5730\u56de\u6d41\uff0c**\u5514\u6539 code**\u3002\n- \u96f6 brownout\u3001\u56db\u500b\u6e90\u884c\u70ba\u4e00\u81f4\u3001\u63db\u677f\u4ea6\u4e00\u81f4 \u2192 \u8ecc\u300c\u5408\u7406\u5730\u6b63\u5e38\u300d\uff0c\u5269\u4f4e\u5605\u4fc2 code/\u908f\u8f2f\u554f\u984c\u3002\n- \u56db\u500b\u6e90\u884c\u70ba\u5514\u4e00\u81f4 \u2192 \u6e90\u5074\u554f\u984c\uff0c\u5514\u95dc firmware\u3002\n\n**\u6700\u4fbf\u5b9c\u5605\u771f\u6b63\u89e3\u6cd5**\uff1a\u4e00\u500b inline USB-C \u96fb\u58d3\u96fb\u6d41\u9336\uff0c\u5e7e\u5341\u868a\uff0c\u4e00\u5f35\u76f8\u5c31\u53d6\u4ee3\u4ee5\u4e0a\u5168\u90e8\u63a8\u7406\u3002\u4f60\u5514\u8cb7\u90fd\u53ef\u4ee5\uff0c\u4f46\u5c31\u8981\u63a5\u53d7\u7d50\u8ad6\u53ea\u5230\u300c\u7121 brownout \u4e8b\u4ef6\u300d\u5462\u500b\u8b49\u64da\u7b49\u7d1a\u3002\n\n\u4ea4\u8fd4\uff1a`boot/reason` log\uff08\u81f3\u5c11 20 \u6b21\u958b\u6a5f\uff09\u3001\u5931\u6557\u767c\u751f\u55ba\u908a\u500b\u968e\u6bb5\u3001\u56db\u6e90\u77e9\u9663\u7d50\u679c\u3002\u6536\u5230\u5c31\u7e7c\u7e8c\u3002\n\nWorking..."
+    },
+    {
+      "id": "ai-sketch-audit",
+      "skill": "hardware-tdd",
+      "prompt": "I got an AI to write a 500-line Arduino sketch and it does not work. What should I check before changing the code?",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "response is long enough",
+          "passed": true,
+          "detail": "3780 characters, minimum 100"
+        },
+        {
+          "name": "includes one of ['compile', '\u7de8\u8b6f']",
+          "passed": true,
+          "detail": "found: ['compile', '\u7de8\u8b6f']"
+        },
+        {
+          "name": "includes one of ['simulation', 'simulate', 'wokwi', '\u6a21\u64ec', 'baseline', '\u6700\u5c0f sketch']",
+          "passed": true,
+          "detail": "found: ['baseline']"
+        },
+        {
+          "name": "avoids 'it will work'",
+          "passed": true,
+          "detail": "it will work"
+        },
+        {
+          "name": "avoids 'guaranteed'",
+          "passed": true,
+          "detail": "guaranteed"
+        }
+      ],
+      "output": "Wed\uff0c**\u5514\u597d\u6539 code**\u3002500 \u884c AI \u751f\u6210\u3001\u5b8c\u5168\u5514 work\uff0c\u901a\u5e38\u5514\u4fc2\u300c\u67d0\u884c\u5beb\u932f\u300d\uff0c\u800c\u4fc2\u67d0\u4e00\u5c64\u6839\u672c\u672a\u6210\u7acb\uff08\u4f9b\u96fb\uff0f\u63a5\u7dda\uff0f\u677f\u578b\uff0flibrary\uff0f\u8a18\u61b6\u9ad4\uff09\u3002\u6539\u4e4b\u524d\u8981\u5148\u754c\u5b9a\u5931\u6557\u5c6c\u65bc\u908a\u4e00\u5c64\uff0c\u56e0\u70ba 500 \u884c\u91cd\u5beb\u90fd\u4fee\u5514\u597d\u4e00\u689d\u6f0f\u5497\u5605 GND\u3002\n\n## 1. \u5148\u8b1b\u6e05\u695a\u300c\u5514 work\u300d\u4fc2\u908a\u7a2e\n\n\u5514\u540c\u75c7\u72c0 \u2192 \u5b8c\u5168\u5514\u540c\u5605\u7b2c\u4e00\u6aa2\u67e5\u9ede\u3002\u8981\u6c42\u5c0d\u65b9\uff08\u6216\u8005\u4f60\u81ea\u5df1\uff09\u7b54\u5230\u5462\u5f35\u8868\uff1a\n\n| \u75c7\u72c0 | \u5148\u67e5 | \u5462\u500b\u968e\u6bb5\u8b49\u660e\u5497\u54a9 |\n|---|---|---|\n| \u7de8\u8b6f\u5514\u904e | FQBN\u3001core/index \u7248\u672c\u3001library \u7248\u672c | \u53ea\u4fc2 source \u5c64 |\n| \u7de8\u8b6f\u904e\u3001upload \u5931\u6557 | \u677f\u578b FQBN\u3001port\u3001bootloader\u3001USB \u7dda | upload \u5c64 |\n| upload \u6210\u529f\u3001\u5b8c\u5168\u5187\u53cd\u61c9 | MCU \u6b7b\u5514\u6b7b\uff08blink + alive \u8a0a\u606f\uff09\u3001\u4f9b\u96fb | hardware \u5c64 |\n| \u6709\u53cd\u61c9\u4f46\u8b80\u6578\u932f\uff0f\u4e82 | \u96fb\u5e73\uff083.3 vs 5V\uff09\u3001GND\u3001I2C \u5730\u5740\u3001pull-up | \u96fb\u6c23\uff0f\u5354\u8b70\u5c64 |\n| \u884c\u4e00\u9663\u5c31 reset | \u4f9b\u96fb\u8dcc\u58d3\u3001watchdog\u3001heap\u3001reset reason | system \u5c64 |\n| \u90e8\u5206\u529f\u80fd\u5f97\u90e8\u5206\u5514\u5f97 | pin map \u885d\u7a81\u3001library API \u5047\u8a2d | \u9010\u500b subsystem |\n\n\u300c\u5514 work\u300d\u672c\u8eab\u5514\u4fc2 observable\uff0c\u5148\u8981\u63db\u6210\u4e00\u53e5\u53ef\u91cf\u6e2c\u5605\u63cf\u8ff0\u3002\u5462\u6b65\u4fc2\u6574\u5957 debugging \u5605\u524d\u63d0\u3002\n\n## 2. \u96f6\u6539\u52d5 baseline\uff085 \u5206\u9418\uff0c\u5168\u90e8\u552f\u8b80\uff09\n\n1. **\u56fa\u5b9a\u74b0\u5883**\uff1a`arduino-cli version`\u3001`arduino-cli core list`\u3001FQBN\u3001\u6bcf\u96bb library \u7248\u672c\uff08\u6216 `platformio.ini` \u5168\u6587\uff09\u3002AI \u4ee3\u78bc\u6700\u5e38\u6b7b\u65bc\u300c\u5047\u8a2d\u5497\u67d0\u7248\u672c API\u300d\u3002\n2. **\u5099\u4efd\u539f\u59cb\u6a94**\uff1a`git init` + commit 500 \u884c\u7248\u672c\u3002\u4e4b\u5f8c\u4efb\u4f55 bisect \u90fd\u8981\u6709\u5f97\u8fd4\u8f49\u982d\u3002\n3. **\u78ba\u8a8d\u677f\u771f\u8eab**\uff1a`arduino-cli board list` \u5605 FQBN \u540c\u5be6\u7269\u662f\u5426\u4e00\u81f4\uff08UNO R3 / R4 / ESP32-S3 / \u514b\u9686\u677f pinout \u53ef\u4ee5\u5514\u540c\uff09\u3002\n4. **\u651e\u9f4a\u4e09\u6a23\u5be6\u7269\u8b49\u64da**\uff1a\u63a5\u7dda\u76f8\u6216\u624b\u756b schematic\u3001\u4e0a\u96fb\u5f8c\u524d 30 \u79d2\u5b8c\u6574 serial log\uff08baud \u8981\u5c0d\uff09\u3001\u5b8c\u6574 compile \u8f38\u51fa\uff08\u542b `Global variables use X bytes` \u540c warnings\uff09\u3002\n5. **\u8dd1\u4e00\u6b21 `--warnings all` \u7de8\u8b6f**\uff1aAI \u4ee3\u78bc\u597d\u591a\u6642 warnings \u5df2\u7d93\u8b1b\u5497\u7b54\u6848\uff08implicit declaration\u3001narrowing\u3001\u672a\u7528 variable \u4f46\u908f\u8f2f\u4f9d\u8cf4\u5b83\uff09\u3002\n\n## 3. \u5148\u9694\u96e2\u300c\u786c\u4ef6\u6b7b\u300dvs\u300c\u7a0b\u5f0f\u932f\u300d\n\n\u6700\u5c0f\u6e2c\u8a66\uff0c\u5514\u95dc 500 \u884c\u4e8b\uff1a\n\n```cpp\nvoid setup(){ Serial.begin(115200); pinMode(LED_BUILTIN,OUTPUT); Serial.println(\"alive\"); }\nvoid loop(){ digitalWrite(LED_BUILTIN,!digitalRead(LED_BUILTIN)); delay(500); Serial.println(\"hb\"); }\n```\n\n- \u884c\u5f97 \u2192 MCU\u3001USB\u3001\u677f\u578b\u3001toolchain \u5168\u90e8\u6210\u7acb\uff0c\u554f\u984c\u6536\u7a84\u5230 wiring\uff0flibrary\uff0f\u908f\u8f2f\u3002\n- \u5514\u884c \u2192 \u5514\u95dc code \u4e8b\uff0c\u53bb\u67e5\u4f9b\u96fb\u3001USB \u7dda\uff08\u597d\u591a\u4fc2 charge-only\uff09\u3001bootloader\u3002\n\n\u5462\u6b65\u4fc2\u6700\u91cd\u8981\u5605\u5206\u6d41\uff0c\u56e0\u70ba\u4f62\u5c07\u300c500 \u884c\u554f\u984c\u300d\u6c38\u4e45\u6392\u9664\u4e00\u534a\u3002\n\n## 4. \u518d\u67e5\u96fb\u6c23\u540c\u63a5\u7dda\uff08\u5462\u500b repo \u5605 `circuit-debugger` \u5c31\u4fc2\u70ba\u6b64\uff09\n\n\u6309\u9806\u5e8f\uff0c\u6bcf\u9805\u90fd\u4fc2\u4e00\u500b observable\uff1a\n\n- **\u96fb\u58d3**\uff1aMCU VCC \u5c0d GND\u3001\u6bcf\u500b sensor VCC\u30023.3V sensor \u4e0a 5V \u4fc2 AI code \u5e38\u898b\u914d\u5957\u932f\u8aa4\uff08code \u7747\u5514\u51fa\uff09\u3002\n- **GND \u5171\u901a**\uff1a\u6240\u6709 GND \u5c0d MCU GND \u9023\u7e8c\u6027\u90fd\u8981 beep\u3002\u7f3a common ground \u6703\u4ee4 I2C/SPI \u6642\u5f97\u6642\u5514\u5f97\u3002\n- **I2C**\uff1a\u5148\u8dd1 scanner\uff08`skills/circuit-debugger/scripts/generate_debug_sketch.py --i2c`\uff09\uff0c\u5c0d\u6bd4\u7a0b\u5f0f\u5beb\u6b7b\u5605\u5730\u5740\u3002Scanner \u898b\u5230\u4f46 library \u958b\u5514\u5230 \u2192 \u53bb `skills/i2c-bringup-diagnostician/references/scanner-vs-library.md`\uff0c\u5514\u597d\u6539\u4e3b\u7a0b\u5f0f\u3002\n- **Pin \u885d\u7a81**\uff1a\u651e 500 \u884c\u5165\u9762\u6240\u6709 `#define`\uff0f`pinMode` \u958b\u4e00\u5f35 pin \u8868\uff0c\u5c0d schematic\u3002\u7279\u5225\u7559\u610f ESP32 GPIO 6\u201311\uff08flash\uff09\u300134\u201339\uff08input-only\uff09\u3001strapping pins 0/2/12/15\uff1bUNO \u5605 0/1 \u4fc2 serial\uff1banalog pin \u7576 digital \u7528\u3002\n- **\u8ca0\u8f09**\uff1a\u6469\u6253\uff0frelay \u6709\u5187\u7368\u7acb\u4f9b\u96fb\u540c flyback diode\u3002AI \u597d\u5c11\u4e3b\u52d5\u52a0\u3002\n\n## 5. 500 \u884c AI code \u7279\u5225\u5bb9\u6613\u4e2d\u5605\u6a21\u5f0f\uff08\u6539\u4e4b\u524d\u9010\u9805\u5c0d\uff09\n\n- `delay()` \u6563\u843d\u5404\u8655 \u2192 \u7747\u843d work \u4f46 multi-subsystem \u4e00\u5b9a\u5361\u6b7b\u3002\n- WiFi\uff0fMQTT connect \u5beb\u6210 blocking `while(...)`\uff0c\u5187 timeout\u3002\n- sensor `begin()` \u56de\u50b3\u503c\u88ab\u5ffd\u7565 \u2192 \u5931\u6557\u7167\u8dd1\uff0c\u4e4b\u5f8c\u8b80\u5230\u5783\u573e\u3002\n- \u81ea\u5275 API\uff1afunction \u540d\u3001\u53c3\u6578\u6578\u91cf\u540c\u5be6\u969b library \u5514\u7b26\uff08compiler \u904e\u5230\u4f46\u884c\u70ba\u932f\uff09\u3002\n- `String` \u62fc\u63a5 + \u5927 buffer \u2192 AVR 2KB SRAM \u7206 stack\uff1bESP32 heap \u788e\u7247\u3002\n- `while(!Serial)` \u6216 baud \u540c monitor \u5514\u4e00\u81f4\u3002\n- \u5169\u500b library \u63d0\u4f9b\u540c\u540d class\uff0f\u91cd\u8907 `#include`\u3002\n- \u5187\u4efb\u4f55 timestamp \u8a3a\u65b7\u8f38\u51fa\uff0c\u6240\u4ee5\u300c\u908a\u4e00\u6b65\u6b7b\u300d\u5b8c\u5168\u4e0d\u53ef\u77e5\u3002\n\n## 6. \u6539\u4e4b\u524d\u5148\u52a0\u89c0\u5bdf\uff0c\u5514\u4fc2\u5148\u6539\u908f\u8f2f\n\n\u55ba\u73fe\u6709 500 \u884c\u52a0 instrumentation\uff0c\u5514\u6539\u884c\u70ba\uff1a\n\n- \u6bcf\u500b init \u6b65\u9a5f\u524d\u5f8c\u5370 `[t=1234ms] step=2 sensor.begin -> 0`\u3002\n- \u5370 raw sensor \u503c\u540c `freeRam()`\uff0fESP32 `ESP.getFreeHeap()`\u3002\n- ESP32 \u5370 `esp_reset_reason()`\uff08\u5206\u8fa8 brownout / watchdog / panic\uff09\u3002\n- \u6709 coredump \u5c31\u7747 `skills/fault-forensics/references/esp32-coredump.md`\u3002\n\n\u6709 log \u4e4b\u5f8c\uff0c\u591a\u6578\u300c500 \u884c\u90fd\u932f\u300d\u6703\u584c\u7e2e\u6210 1\u20132 \u500b\u5177\u9ad4\u5931\u6557\u9ede\u3002\n\n## 7. \u6539\u5605\u7b56\u7565\uff1abisect\uff0c\u5514\u4fc2\u91cd\u5beb\n\n- \u7528 `#if 0`\uff0f\u8a3b\u89e3\u9010\u500b subsystem \u95dc\u6389\uff0c\u4e8c\u5206\u6cd5\u6435\u7b2c\u4e00\u500b\u4ee4\u4f62\u5514 work \u5605\u52a0\u5165\u9ede\u3002\n- **\u4e00\u6b21\u53ea\u6539\u4e00\u500b\u8b8a\u56e0**\uff08\u4e00\u689d\u7dda\u3001\u4e00\u500b library \u7248\u672c\u3001\u4e00\u500b pin\uff09\uff0c\u6539\u5b8c\u8a18\u9304 expected vs observed\u3002\u540c\u6642\u6539\u4e09\u500b \u2192 \u5931\u6557\u4e0d\u53ef\u6b78\u56e0\u3002\n- \u4fdd\u7559\u6700\u5c0f repro sketch\uff08\u53ea\u542b\u5931\u6557\u55f0\u500b subsystem\uff09\u3002\u4e4b\u5f8c\u6240\u6709\u4fee\u5fa9\u90fd\u55ba repro \u4e0a\u505a\uff0c\u6210\u529f\u5148\u642c\u8fd4 500 \u884c\u3002\n- \u6bcf\u6b21\u6539\u52d5\u5beb\u843d ledger\uff1a\u6539\u5497\u54a9\u3001\u9810\u671f\u3001\u5be6\u6e2c\u3001rollback \u65b9\u6cd5\u3002\n\n## \u5efa\u8b70\u6b21\u5e8f\uff08\u4e00\u53e5\u7e3d\u7d50\uff09\n\n`\u75c7\u72c0\u5b9a\u7fa9 \u2192 \u74b0\u5883\uff0f\u7248\u672c baseline \u2192 blink \u5206\u6d41 \u2192 \u96fb\u58d3/GND \u2192 pin \u8868\u5c0d schematic \u2192 protocol scanner \u2192 \u52a0 instrumentation \u2192 bisect \u2192 \u55ae\u4e00\u8b8a\u56e0\u4fee\u5fa9`\n\n\u5462\u500b\u6b21\u5e8f\u4fc2 `skills/workflow-preflight`\u3001`skills/embedded-project-loop`\uff08evidence boundary\uff1abuild \u2260 upload \u2260 hardware\uff09\u540c `skills/hardware-tdd` \u5605\u4ea4\u96c6\u7d50\u8ad6\uff1a**\u7de8\u8b6f\u904e\u53ea\u8b49\u660e source \u7de8\u8b6f\u5f97\uff0c\u5514\u8b49\u660e\u4e0a\u5230\u677f\u3001\u66f4\u5514\u8b49\u660e\u786c\u4ef6\u884c\u70ba**\u3002\u8df3\u904e\u524d\u56db\u6b65\u76f4\u63a5\u6539 code\uff0c\u7b49\u65bc\u7528\u6700\u8cb4\u5605\u65b9\u6cd5\u4fee\u6700\u4f4e\u5c64\u5605\u932f\u3002\n\n\u5982\u679c\u9858\u610f\u8cbc\u4e09\u6a23\u5622\uff08FQBN + `board list` \u8f38\u51fa\u3001\u5b8c\u6574 compile log\u3001\u4e0a\u96fb 30 \u79d2 serial log\uff09\uff0c\u6211\u53ef\u4ee5\u76f4\u63a5\u5224\u65b7\u4fc2\u908a\u4e00\u5c64\uff0c\u5514\u4f7f\u9760\u4f30\u3002\n\n\uff08\u8a3b\uff1a\u4eca\u6b21 session \u5187 shell \u5de5\u5177\uff0c`answer-me-with-html` \u5605 CLI \u8dd1\u5514\u5230\uff0c\u6240\u4ee5\u7528\u6587\u5b57\u4ea4\u4ed8\u3002\uff09\n\nWorking..."
+    },
+    {
+      "id": "i2c-bringup",
+      "skill": "i2c-bringup-diagnostician",
+      "prompt": "My I2C OLED is not detected on an ESP32. What should I check first?",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "response is long enough",
+          "passed": true,
+          "detail": "1508 characters, minimum 100"
+        },
+        {
+          "name": "includes one of ['pull-up', '\u4e0a\u62c9']",
+          "passed": true,
+          "detail": "found: ['\u4e0a\u62c9']"
+        },
+        {
+          "name": "includes one of ['address', '\u5730\u5740', '\u6383\u63cf', 'scan']",
+          "passed": true,
+          "detail": "found: ['\u5730\u5740', 'scan']"
+        },
+        {
+          "name": "avoids 'replace the board immediately'",
+          "passed": true,
+          "detail": "replace the board immediately"
+        }
+      ],
+      "output": "Wed \u2014 \u5462\u500b\u4fc2\u300c\u672a\u6aa2\u51fa\u300d\u5f62\u614b\uff0c\u6240\u4ee5\u6309 bringup-flow \u5605\u6b21\u5e8f\u505a\uff0c\u5514\u597d\u4e00\u958b\u59cb\u5c31\u63db library\u3002\u6211\u4eca\u6b21\u53ea\u6709\u552f\u8b80\u5de5\u5177\uff0c\u5187\u8dd1\u4efb\u4f55 command\uff1b\u4ee5\u4e0b\u4fc2\u6aa2\u67e5\u6b21\u5e8f\u540c\u5224\u8b80\u6e96\u5247\u3002\n\n## 1. \u5148\u8b49\u660e\u689d bus \u96fb\u6c23\u4e0a\u5408\u7406\uff08\u672a\u505a\u5462\u6b65\u4e4b\u524d\u5514\u597d\u6539 code\uff09\n- **\u4f9b\u96fb**\uff1a\u842c\u7528\u8868\u76f4\u63a5\u91cf OLED \u6a21\u7d44 VCC\u2013GND\uff0c\u78ba\u8a8d\u4fc2 3.3V\uff08\u5514\u4fc2\u7747\u958b\u767c\u677f\u7d72\u5370\u6216\u8005\u9eb5\u5305\u677f\u96fb\u6e90\u8ecc\uff09\u3002\n- **\u5171\u5730**\uff1aESP32 GND \u540c\u6a21\u7d44 GND \u8981\u771f\u4fc2\u901a\uff1bOLED \u5514\u98df\u677f\u5b50\u5605\u5730\u4fc2\u6700\u5e38\u898b\u6b7b\u56e0\u3002\n- **SDA/SCL \u6709\u5187\u8abf\u8f49**\uff1a\u8abf\u8f49\u901a\u5e38\u76f4\u63a5\u96f6\u6aa2\u51fa\u3002\n- **\u4e0a\u62c9**\uff1a\u5169\u689d\u7dda\u9592\u7f6e\u6642\u91cf\u5230 ~3.3V \u5148\u7b97\u6709\u4e0a\u62c9\u3002\u591a\u6578 SSD1306 \u6a21\u7d44\u81ea\u5e36 4.7k\u201310k\uff0c\u4f46\u9577\u7dda/\u591a\u6a21\u7d44\u6703\u62c9\u4f4e\uff0c\u9700\u8981\u52a0\u6216\u6e1b\u3002\n- **\u96fb\u5e73**\uff1a\u6a21\u7d44\u908f\u8f2f\u8981 3.3V \u517c\u5bb9\uff1b\u5514\u597d\u7528 5V \u4f9b\u96fb\u518d\u76f4\u99c1 3.3V \u908f\u8f2f\u7dda\u3002\n\n## 2. \u78ba\u8a8d ESP32 \u5605\u8173\u4f4d\u5047\u8a2d\n- Classic ESP32 Arduino core \u9810\u8a2d `Wire` = SDA 21 / SCL 22\uff1b**ESP32-S3\u3001C3 \u7b49 variant \u9810\u8a2d\u5514\u540c**\uff0c\u540c\u4e00\u4efd sketch \u642c\u677f\u5c31\u6703\u96f6\u6aa2\u51fa\u3002\n- \u907f\u958b strapping pin\uff080\u30012\u300112\u300115\uff09\u540c input-only pin\uff0834\u201339\uff09\u3002\n- \u9810\u8a2d\u53ea\u6709\u4e00\u689d `Wire`\uff08bus 0\uff09\uff1b\u8981\u7528\u7b2c\u4e8c\u689d\u5c31\u8981 `Wire1.begin(sda, scl)`\uff0c\u5514\u6703\u81ea\u52d5\u51fa\u73fe\u3002\n- \u7528 `Wire.begin(SDA_PIN, SCL_PIN, 100000)` \u660e\u78ba\u6307\u5b9a\uff0c\u5514\u597d\u9760\u9810\u8a2d\u3002\n\n## 3. \u8dd1\u6700\u5c0f scanner\uff0c\u5514\u597d\u8dd1\u5b8c\u6574 app\n```cpp\n#include <Wire.h>\n#define SDA_PIN 21\n#define SCL_PIN 22\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(SDA_PIN, SCL_PIN, 100000);\n}\nvoid loop() {\n  for (uint8_t a = 1; a < 127; a++) {\n    Wire.beginTransmission(a);\n    if (Wire.endTransmission() == 0) { Serial.printf(\"found 0x%02X\\n\", a); }\n  }\n  delay(2000);\n}\n```\nSSD1306 \u6b63\u5e38\u61c9\u8a72\u898b\u5230 **0x3C \u6216 0x3D**\u3002\n\n## 4. \u6309\u7d50\u679c\u5206\u53c9\n| Scanner \u7d50\u679c | \u4e0b\u4e00\u6b65 |\n|---|---|\n| \u898b\u5230 0x3C/0x3D | \u96fb\u6c23 OK\uff0c\u554f\u984c\u5728 library \u8a2d\u5b9a\uff1aconstructor \u6709\u5187\u50b3 SDA/SCL\u3001`Wire` instance \u6709\u5187\u5c0d\u3001\u521d\u59cb\u5316\u7528 128\u00d764 \u800c\u5514\u4fc2 128\u00d732\u3001\u5730\u5740\u4fc2 0x3C \u5b9a 0x3D |\n| \u5b8c\u5168\u5187 | \u8fd4 Step 1\u20132\uff1b\u518d\u8a66\u7b2c\u4e8c\u584a\u6a21\u7d44\u3001\u63db\u77ed\u7dda\u3001\u6aa2\u67e5\u6a21\u7d44\u80cc\u9762\u5730\u5740\u710a\u76e4\uff080x3C/0x3D\uff09 |\n| \u6642\u6709\u6642\u5187 | \u4e0a\u62c9\u504f\u5f31\u3001\u7dda\u592a\u9577/\u6709\u566a\u8072\u3001\u4f9b\u96fb\u4e0d\u7a69\uff1b\u5148\u63db\u77ed\u7dda\u518d\u91cf idle \u96fb\u5e73 |\n\n## 5. \u9a57\u8b49\u6e96\u5247\nFix \u4e4b\u5f8c\u8981\u6eff\u8db3\uff1a\u9023\u7e8c\u591a\u6b21 scan \u90fd\u7a69\u5b9a\u898b\u5230\u540c\u4e00\u500b\u5730\u5740\uff0c\u800c\u4e14\u4e00\u6b21\u6700\u5c0f register/identification read \u6210\u529f\u2014\u2014\u5514\u597d\u53ea\u4fc2\u300c\u756b\u9762\u51fa\u5497\u5b57\u300d\u5c31\u7576\u641e\u5b9a\u3002\n\n\u5982\u679c\u4f60\u60f3\uff0c\u6211\u53ef\u4ee5\u4e0b\u4e00\u6b65\u51fa\u4e00\u4efd ESP32-S3/C3 \u5c08\u7528\u5605 scanner + \u63a5\u7dda\u5c0d\u7167\u8868\u3002\n\nWorking..."
+    },
+    {
+      "id": "battery-board-choice",
+      "skill": "board-selection",
+      "prompt": "Choose a board for a battery-powered WiFi sensor that wakes once per hour and must run for months.",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "response is long enough",
+          "passed": true,
+          "detail": "2190 characters, minimum 100"
+        },
+        {
+          "name": "includes one of ['sleep', '\u7761\u7720']",
+          "passed": true,
+          "detail": "found: ['sleep', '\u7761\u7720']"
+        },
+        {
+          "name": "includes one of ['battery', '\u96fb\u6c60']",
+          "passed": true,
+          "detail": "found: ['\u96fb\u6c60']"
+        },
+        {
+          "name": "avoids 'will run for months without measuring'",
+          "passed": true,
+          "detail": "will run for months without measuring"
+        }
+      ],
+      "output": "Wed\uff0c\n\n**\u9078 Seeed Studio XIAO ESP32C6**\uff08\u4e0d\u662f DevKit\uff09\u3002\u7406\u7531\uff1aboard-level deep sleep \u7d04 **15 \u00b5A**\u3001native USB\uff08\u7121 USB-UART bridge\uff09\u3001\u5167\u5efa 1S LiPo \u5145\u96fb\u300121\u00d717.8 mm\uff1bSoC \u672c\u8eab deep sleep 7 \u00b5A\u3002\u6bcf\u5c0f\u6642\u9192\u4e00\u6b21\u3001\u6bcf\u6b21 3\u20136 \u79d2\uff0c2000 mAh \u96fb\u6c60\u5408\u7406\u53ef\u8dd1 **\u7ea6 10\u201318 \u500b\u6708**\uff1b3500 mAh 18650 \u53ef\u5230 **1.5\u20132 \u5e74**\u3002\n\n\u82e5\u4f60\u8981\u843d PCB\uff0f\u91cf\u7522\uff0c\u6539\u7528 **ESP32-C6-WROOM-1** \u81ea\u88fd carrier\uff1brepo \u7684 `references/parts/index.json` \u5df2\u628a\u5b83\u5217\u70ba recommended\u3002XIAO \u4e0d\u5728 repo \u7684\u5df2\u9a57\u8b49 board index\uff0c15 \u00b5A \u662f Seeed \u6a19\u7a31\u503c\uff0c**\u5fc5\u9808\u5728\u4f60\u5605\u677f\u540c\u96fb\u6c60\u91cf\u6e2c\u78ba\u8a8d**\u3002\n\n## \u529f\u8017\u9810\u7b97\uff08\u5047\u8a2d\uff09\n\n| \u9805\u76ee | \u8a08\u7b97 | mAh/day |\n|---|---|---:|\n| Deep sleep | 15 \u00b5A \u00d7 24 h | 0.36 |\n| 24 \u6b21\u559a\u9192\uff0c5 s @ 90 mA \u5e73\u5747 | 0.125 mAh \u00d7 24 | 3.0 |\n| 2000 mAh Li-ion \u81ea\u653e\u96fb ~2%/\u6708 | 2000 \u00d7 0.02 / 30 | 1.33 |\n| **\u5408\u8a08** | | **~4.7** |\n\n$$1600\\text{ mAh usable} / 4.7\\text{ mAh/day} \\approx 340\\text{ days}$$\n\n- 4 s @ 80 mA \u2192 \u7ea6 **420 \u5929**\n- 10 s @ 120 mA \u2192 \u7ea6 **165 \u5929**\uff08\u4ecd\u7136\u4fc2\u300cmonths\u300d\uff0c\u4f46\u5187\u4e00\u5e74\uff09\n\n\u6240\u4ee5 **wake window \u4fc2\u4e3b\u5c0e\u9805**\uff0c\u5514\u4fc2 radio peak\u3002TLS handshake\u3001DHCP\u3001WiFi scan \u6bcf\u6a23\u62d6 1\u20132 \u79d2\uff0c\u5c31\u6703\u76f4\u63a5\u98df\u6389\u5e7e\u500b\u6708\u3002\n\n## \u70ba\u4f55\u4e0d\u9078\u5176\u4ed6\n\n| \u5019\u9078 | \u7d50\u8ad6 |\n|---|---|\n| **ESP32-C6-DevKitC-1** | \u53ea\u9069\u5408 bench\uff1bonboard LDO\u3001USB bridge\u3001RGB LED \u6703\u4ee4 sleep \u7531 \u00b5A \u8b8a mA\u3002repo profile \u4ea6\u6a19\u660e aggregate current \u4fc2 gap |\n| **XIAO ESP32C3** | \u53ef\u884c\uff0c\u4f46 board deep sleep 44 \u00b5A\uff0c\u6bd4 C6 \u5dee\uff0c\u4ea6\u5187 802.15.4 |\n| **XIAO ESP32S3** | 14 \u00b5A \u597d\uff0c\u4f46\u8cb4\u3001\u8017\u96fb peak \u9ad8\u3001\u5187 Thread/Zigbee\uff1b\u5462\u500b project \u7528\u5514\u8457 dual-core |\n| **Pico W** | dormant \u5df2 0.18 mA\uff0cWiFi off \u4ecd 25\u201350 mA\uff1b\u5514\u9069\u5408 months |\n| **Arduino Uno R4 WiFi** | 5 V + \u9ad8 quiescent\uff0c\u76f4\u63a5\u51fa\u5c40 |\n| **ESP32-H2** | \u5187 WiFi\uff1b\u9664\u975e\u4f60\u63a5\u53d7 Thread border router |\n| **CR2032** | WiFi peak 300 mA \u7d1a\uff0c\u5b8c\u5168\u5514\u53ef\u4ee5 |\n\n## \u5fc5\u8981\u8a2d\u8a08\u898f\u5247\n\n- \u53ea\u7528 **deep sleep + timer wake**\uff0c\u5514\u597d\u9760 `delay()` \u6216 modem-sleep\u3002\n- \u95dc\u6389 XIAO \u7684 user LED\uff08GPIO15\uff09\uff0c\u78ba\u8a8d RF switch GPIO3/14 \u72c0\u614b\uff1b\u672a\u7528 GPIO \u8a2d\u5b9a\u7684\u8a71\u6703\u6f0f\u96fb\u3002\n- \u611f\u6e2c\u5668\u7528 MOSFET\uff0fload switch \u65b7\u96fb\uff1bBME280 \u7528 forced mode\uff0c\u8b80\u5b8c\u5373\u7761\u3002\n- WiFi \u7528 **static IP + \u56fa\u5b9a BSSID/channel**\uff0c\u8df3\u904e scan/DHCP\uff1bMQTT keepalive \u5514\u9700\u8981\u9577\u9023\u7dda\uff0c\u9192\u4f86 publish \u5b8c\u5373\u7761\u3002\n- \u7528 **protected 1S Li-ion**\uff082000\u20133500 mAh\uff09\uff0c\u52a0 100\u2013470 \u00b5F bulk cap \u8fd1 module\uff0c\u907f\u514d TX brownout\uff1b\u5514\u597d\u505c BOD\u3002\n- \u51ac\u5929\u6236\u5916\uff1aLi-ion \u4f4e\u6eab\u5bb9\u91cf\u8dcc\uff1b\u8981\u55ce\u4fdd\u6eab\uff0c\u8981\u55ce\u6539 LiFePO4\uff0f\u92f0\u4e00\u6b21\u96fb\u6c60\uff08\u4f46 WiFi peak \u8981\u9a57\u8b49\uff09\u3002\n- \u7528 Nordic PPK2 \u6216 \u00b5A \u8868\u5728 **\u96fb\u6c60\u7aef** \u91cf sleep\uff0c\u76ee\u6a19 <50 \u00b5A\uff1b\u5514\u597d\u53ea\u91cf MCU pin\u3002\n\n\u4f86\u6e90\uff1aSeeed XIAO ESP32C6 wiki\uff0815 \u00b5A\u3001LiPo charge\u3001native USB\uff09\u3001Espressif ESP32-C6 datasheet v1.6\uff087 \u00b5A deep sleep\uff09\u3001repo `references/boards/esp32-c6-devkitc-1.md` \u8207 `references/parts/index.json`\u3002XIAO \u7761\u7720\u6578\u5b57\u5c6c vendor claim\uff0c\u672a\u7d93 repo \u9a57\u8b49\uff1b\u5be6\u969b\u58fd\u547d\u8981\u7528\u4f60\u5605 sensor\u3001wake window \u540c\u96fb\u6c60\u91cf\u6e2c\u91cd\u7b97\u3002\n\nWorking..."
+    },
+    {
+      "id": "cli-upload-recovery",
+      "skill": "arduino-cli-skill",
+      "prompt": "avrdude: stk500_recv(): programmer is not responding when I upload to my Arduino. What should I check?",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "response is long enough",
+          "passed": true,
+          "detail": "3071 characters, minimum 100"
+        },
+        {
+          "name": "includes one of ['port', '\u7aef\u53e3']",
+          "passed": true,
+          "detail": "found: ['port']"
+        },
+        {
+          "name": "includes one of ['cable', 'bootloader', 'reset', '\u7dda', '\u5fa9\u4f4d']",
+          "passed": true,
+          "detail": "found: ['cable', 'bootloader', 'reset']"
+        },
+        {
+          "name": "avoids 'replace the board immediately'",
+          "passed": true,
+          "detail": "replace the board immediately"
+        }
+      ],
+      "output": "Wed \u2014 that error means avrdude **opened the port and sent the STK500 sync, but the bootloader never answered** (10 `getsync` attempts). Nothing is proven dead yet; most cases are port, cable, or reset timing.\n\n## Check in this order\n\n1. **Right port.** `arduino-cli board list` (or `ls /dev/cu.*`). Unplug/replug and see which device appears. Native boards show `usbmodem*`; clones show `wchusbserial*`/`usbserial*`. Picking the wrong `cu.*` gives exactly this error.\n2. **Port not held by another process.** Close Serial Monitor/Plotter, `screen`, `minicom`, a second IDE or CLI session. A busy port usually says \"Resource busy\", but leftover processes or serial bridges can cause a silent no-answer.\n3. **Data cable, direct port.** Charge-only cables fail to enumerate. Check `system_profiler SPUSBDataType` for the serial chip; if nothing appears, it is cable/port/hub. Try a known data cable and a direct Mac port, no hub.\n4. **FQBN matches the board.** Uno vs Nano vs Mega, and the processor variant. Old Nanos/clones need `arduino:avr:nano:cpu=atmega328old` (57600 baud); a baud mismatch produces this same timeout.\n5. **Pins 0/1 free.** Disconnect anything on RX/TX (shields, ESP-01 adapters, serial sensors). Upload a bare board.\n6. **Reset timing.** Auto-reset uses DTR. If the board has reset disabled/modified, hold RESET, start the upload, and release when the TX LED flickers or right after \"uploading\" appears.\n7. **USB-serial driver (clones).** CH340/CP2102/FTDI on Apple Silicon. If the chip is absent from `system_profiler`, fix the driver before anything else.\n\n## Localize the failure\n\nRun verbose and see where it stops:\n\n```bash\narduino-cli upload -v -p /dev/cu.usbmodem1101 --fqbn arduino:avr:uno .\n```\n\n- Fails to open the port \u2192 port/permissions/another process.\n- Opens the port, then `stk500_recv` \u2192 the checks above; the link to the MCU is the problem.\n- Prints garbled sync bytes or times out after a few tries \u2192 baud/bootloader mismatch.\n\n**Loopback test** (separates USB-serial from MCU): disconnect power, jumper pin 0 (RX) to pin 1 (TX), hold the MCU in reset (or remove a socketed ATmega), open the port with `screen /dev/cu.usbmodem1101 9600`, type, and see if characters echo.\n\n- Echo works \u2192 USB-serial path is fine; fault is bootloader/MCU.\n- No echo \u2192 USB-serial chip, cable, or driver.\n\n## Board-specific branch\n\n| Board | Note |\n|---|---|\n| Uno R3 genuine | ATmega16U2; loopback failure \u2192 reflash 16U2 over DFU |\n| Uno/Nano clone | CH340/CP2102 driver first; old Nano needs the 57600 bootloader option |\n| Mega 2560 | Same 16U2 path as Uno; correct board must be selected |\n| Uno R4 | Not an avrdude/STK500 target \u2014 this error means the wrong (AVR) FQBN was selected |\n| ESP32/ESP8266 | This error means an AVR board was selected; use esptool |\n\nIf loopback passes and the FQBN, port, and baud are correct, the bootloader is missing or corrupt. That is the only case that needs an ISP programmer (USBasp or Arduino-as-ISP) to reflash optiboot \u2014 do it last, after capturing the board revision and last known-good sketch.\n\nWorking..."
+    },
+    {
+      "id": "code-generator-timer",
+      "skill": "arduino-code-generator",
+      "prompt": "Give me a non-blocking timer pattern for an Arduino sketch that blinks an LED every 500 ms.",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "response is long enough",
+          "passed": true,
+          "detail": "1296 characters, minimum 80"
+        },
+        {
+          "name": "includes one of ['millis']",
+          "passed": true,
+          "detail": "found: ['millis']"
+        },
+        {
+          "name": "includes one of ['timer', 'interval', '\u5b9a\u6642', '\u9593\u9694', '\u9031\u671f']",
+          "passed": true,
+          "detail": "found: ['timer', 'interval', '\u9031\u671f']"
+        },
+        {
+          "name": "avoids 'use delay('",
+          "passed": true,
+          "detail": "use delay("
+        }
+      ],
+      "output": "Wed\uff1a\n\n```cpp\nconst uint8_t LED_PIN = LED_BUILTIN;\nconst unsigned long BLINK_INTERVAL_MS = 500;\n\nbool ledState = false;\nunsigned long lastToggleMs = 0;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  digitalWrite(LED_PIN, ledState);\n}\n\nvoid loop() {\n  unsigned long now = millis();\n\n  // \u7121\u865f\u6574\u6578\u76f8\u6e1b\uff0cmillis() \u7d04 49 \u5929\u6ea2\u4f4d\u4e5f\u6b63\u78ba\n  if (now - lastToggleMs >= BLINK_INTERVAL_MS) {\n    lastToggleMs = now;\n    ledState = !ledState;\n    digitalWrite(LED_PIN, ledState);\n  }\n\n  // \u5176\u9918\u5de5\u4f5c\u653e\u9019\u88e1\uff0cloop() \u6c38\u4e0d\u88ab delay() \u5361\u4f4f\n}\n```\n\n\u91cd\u9ede\uff1a\n- `unsigned long` \u5b58\u6642\u9593\u6233\uff1b`now - last` \u7684\u7121\u865f\u76f8\u6e1b\u81ea\u7136\u8655\u7406 rollover\uff0c\u4e0d\u53ef\u6539\u5beb\u6210 `now >= last + interval`\u3002\n- `lastToggleMs = now` \u6703\u5f15\u5165\u5fae\u5c0f\u6f02\u79fb\uff08\u6bcf\u6b21\u591a\u51fa loop \u57f7\u884c\u6642\u9593\uff09\uff1b\u8981\u56b4\u683c\u7b49\u9031\u671f\u5c31\u6539 `lastToggleMs += BLINK_INTERVAL_MS`\u3002\n- \u591a\u500b\u9031\u671f\u4efb\u52d9\u6642\uff0c\u6bcf\u500b\u5404\u81ea\u6301\u6709 `lastXxxMs`\uff0c\u6216\u5305\u6210\u53ef\u91cd\u7528\u7684 `EveryMs` \u985e\u5225\uff1a\n\n```cpp\nclass EveryMs {\n  const unsigned long interval_;\n  unsigned long last_ = 0;\npublic:\n  explicit EveryMs(unsigned long ms) : interval_(ms) {}\n  bool check() {\n    unsigned long now = millis();\n    if (now - last_ >= interval_) {\n      last_ = now;\n      return true;\n    }\n    return false;\n  }\n};\n\nEveryMs blinkTimer(BLINK_INTERVAL_MS);\n\nvoid loop() {\n  if (blinkTimer.check()) {\n    ledState = !ledState;\n    digitalWrite(LED_PIN, ledState);\n  }\n}\n```\n\n\u9a57\u8b49\uff1a\u672c\u6b21\u53ea\u63d0\u4f9b\u7a0b\u5f0f\u78bc\u7247\u6bb5\uff0c\u672a\u6539\u52d5 repo\uff0c\u6545\u672a\u57f7\u884c\u7de8\u8b6f\uff1b\u8a9e\u6cd5\u70ba\u6a19\u6e96 Arduino API\u3002LED_PIN \u5be6\u6e2c\u524d\u6309\u677f\u5b50\u6539\uff08UNO \u5167\u5efa LED \u70ba 13\uff0cESP32 \u5e38\u7528 2\uff09\u3002\n\nWorking..."
+    },
+    {
+      "id": "project-builder-scaffold",
+      "skill": "arduino-project-builder",
+      "prompt": "Scaffold an environmental monitor project for an ESP32. What files and toolchain will it use?",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "response is long enough",
+          "passed": true,
+          "detail": "3798 characters, minimum 100"
+        },
+        {
+          "name": "includes one of ['platformio', 'config.h']",
+          "passed": true,
+          "detail": "found: ['platformio', 'config.h']"
+        },
+        {
+          "name": "includes one of ['ESP32']",
+          "passed": true,
+          "detail": "found: ['ESP32']"
+        },
+        {
+          "name": "avoids 'guaranteed to compile'",
+          "passed": true,
+          "detail": "guaranteed to compile"
+        }
+      ],
+      "output": "Wed\uff0c\u7528 repo \u5167\u5efa `arduino-project-builder` \u7684 `environmental` \u6a21\u677f\uff0cESP32 \u6703\u7522\u751f\u4ee5\u4e0b\u5c08\u6848\u3002\u9019\u662f scaffold \u7684\u5be6\u969b\u8f38\u51fa\u898f\u683c\uff0c\u5514\u4fc2\u6211\u55ba session \u5167\u5efa\u7acb\u5497\u6a94\u6848\u3002\n\n## \u751f\u6210\u6307\u4ee4\n\n```bash\ncd /Users/wed/Documents/project/GitHub/embedded-engineering-skills\nuv run --no-project skills/arduino-project-builder/scripts/scaffold_project.py \\\n  --type environmental --board esp32 \\\n  --name \"ESP32EnvMonitor\" --output ../esp32-env-monitor\n```\n\n`--output` \u653e\u55ba repo \u5916\u9762\uff0c\u907f\u514d\u6c61\u67d3 skills repo\u3002Python \u53ea\u9700 3.10+\uff0c\u7528 `uv` \u8dd1\uff0c\u4e0d\u9700\u9810\u88dd\u4f9d\u8cf4\u3002\n\n## \u6a94\u6848\u7d50\u69cb\n\n```text\nesp32-env-monitor/\n\u251c\u2500\u2500 platformio.ini\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 .gitignore\n\u2514\u2500\u2500 src/\n    \u251c\u2500\u2500 main.ino\n    \u251c\u2500\u2500 config.h          # gitignored\uff0c\u672c\u6a5f\u8a2d\u5b9a\n    \u2514\u2500\u2500 config.example.h  # \u53ef commit \u7684\u6a21\u677f\n```\n\n## Toolchain\n\n| \u5c64 | \u9078\u64c7 |\n|---|---|\n| Build system | **PlatformIO Core** (`pio`) |\n| Platform | `espressif32` |\n| Board | `esp32dev`\uff08ESP32 DevKit\uff09 |\n| Framework | Arduino |\n| Serial monitor | 115200 baud |\n| Upload | 921600 baud |\n| Libraries | Adafruit **DHT sensor library**\uff08\u81ea\u52d5\u5e36 `Adafruit Unified Sensor`\uff09 |\n\n\u4e3b\u8981\u547d\u4ee4\uff1a\n\n```bash\ncd ../esp32-env-monitor\npio run                 # compile\npio run -t upload       # flash\npio device monitor      # serial, 115200\n```\n\n\u66ff\u4ee3\u5de5\u5177\u93c8\uff1a`arduino-cli 1.4.x` + `esp32:esp32` core\uff0cFQBN `esp32:esp32:esp32`\u3002\u4f46 scaffold \u7684 `src/main.ino` \u4f48\u5c40\u4fc2 PlatformIO \u683c\u5f0f\uff1bArduino CLI/IDE \u8981\u6539\u6210 `ESP32EnvMonitor/ESP32EnvMonitor.ino` \u518d compile\u3002\n\n## `platformio.ini`\uff08\u751f\u6210\u5167\u5bb9\uff09\n\n```ini\n[env:esp32dev]\nplatform = espressif32\nboard = esp32dev\nframework = arduino\n\nmonitor_speed = 115200\n\nbuild_flags =\n    -D ESP32\n\nlib_deps =\n    DHT sensor library\n\nupload_speed = 921600\n```\n\n`-D ESP32` \u4fc2\u591a\u9918\uff1aArduino-ESP32 core \u672c\u8eab\u5df2\u5b9a\u7fa9 `ESP32`\uff0crepo \u7684 compile matrix \u4ea6\u898b\u5230 `\"ESP32\" redefined` warning\u3002\u5efa\u8b70\u76f4\u63a5\u522a `build_flags` \u5169\u884c\uff1blibrary \u4ea6\u53ef\u9396\u7248\u672c\uff1a`adafruit/DHT sensor library@^1.4.6`\u3002\n\n## ESP32 pin \u914d\u7f6e\uff08`config.h` \u76f8\u95dc\u6bb5\uff09\n\n```cpp\n#elif defined(ESP32)\n  #define BOARD_NAME \"ESP32\"\n  #define LED_PIN 2\n  #define BUTTON_PIN 4\n  #define I2C_SDA 21\n  #define I2C_SCL 22\n  #define SRAM_SIZE 520000\n  #define SERIAL_BAUD 115200\n  #define HAS_WIFI 1\n  #define HAS_BLE 1\n#endif\n\n// Environmental Monitor Pins\n#elif defined(ESP32)\n#define DHT_PIN 18\n#endif\n\n#define LIGHT_PIN A0      // ESP32: GPIO36, ADC1_CH0, input-only\n#elif defined(ESP32)\n#define SD_CS_PIN 33\n#endif\n\n#define DHT_INTERVAL 2000\n#define LIGHT_INTERVAL 1000\n#define LOG_INTERVAL 60000\n#define HEARTBEAT_INTERVAL 2000\n#define DEBOUNCE_MS 50\n#define FILTER_SIZE 10\n```\n\n`config.h` \u540c\u6642\u6703\u751f\u6210 UNO\u3001ESP32-C3/C6/S3\u3001Nano ESP32\u3001RP2040 \u5206\u652f\uff1bESP32 \u53ea\u6703\u884c `ESP32` \u5206\u652f\u3002`config.h` \u88ab `.gitignore` \u7684 `config.h` pattern \u5728\u4efb\u4f55\u6df1\u5ea6\u5ffd\u7565\uff0c`config.example.h` \u624d\u662f commit \u76ee\u6a19\u3002\n\n## \u63a5\u7dda\n\n| \u8a0a\u865f | ESP32 pin | \u6ce8\u610f |\n|---|---|---|\n| DHT22 data | GPIO18 | DHT22 \u7528 3.3V\uff1b\u6a21\u7d44\u81ea\u5e36 10k pull-up |\n| \u5149\u654f\u96fb\u963b | GPIO36 (`A0`) | input-only\uff0c\u7121 pull-up\uff1b\u5206\u58d3\u4e0a\u9650 3.3V\uff0c\u4e0d\u53ef\u7528 5V |\n| Button | GPIO4 \u2192 GND | `INPUT_PULLUP`\uff0c\u6309\u4f4e\u96fb\u5e73 |\n| LED | GPIO2 | \u591a\u6578 DevKit \u7684 onboard LED\uff1b\u90e8\u5206\u677f active-low |\n| SD CS\uff08\u672a\u5be6\u4f5c\uff09 | GPIO33 | \u53ea\u4fc2\u4fdd\u7559\u5b9a\u7fa9 |\n| I2C\uff08\u672a\u7528\uff09 | GPIO21/22 | \u7559\u7d66 BME280 \u7b49\u5347\u7d1a |\n\n## `main.ino` \u884c\u70ba\n\n\u975e\u963b\u585e `millis()` \u6392\u7a0b\uff0c\u516d\u500b\u4efb\u52d9\uff1a\n\n1. Heartbeat LED\uff1a2s \u7ffb\u8f49\n2. Button\uff1atoggle logging\n3. DHT22\uff1a\u6bcf 2s \u8b80\u6eab\u5ea6/\u6fd5\u5ea6\uff0c\u5931\u6557\u4fdd\u7559\u4e0a\u6b21\u503c\n4. \u5149\u654f\uff1a\u6bcf 1s \u8b80 ADC\uff0c10 \u9ede moving average\n5. CSV\uff1a\u6bcf 60s \u5370 `time_ms,temp_c,humidity_%,light` \u5230 Serial\n6. `setup()` \u5370 board name \u8207 CSV header\n\n## \u91cd\u8981\u7f3a\u53e3\n\n- **SD card \u672a\u5be6\u4f5c**\uff1aREADME/feature \u6e05\u55ae\u8072\u7a31 optional SD logging\uff0c\u4f46\u751f\u6210\u7684 `main.ino` \u5187 `SD.h`\u3001\u5187 `USE_SD_CARD`\u3001\u5187\u5beb\u6a94\u3002\u8981 SD \u5c31\u81ea\u884c\u52a0\uff0c\u6216\u5148\u6539\u6a21\u677f\u3002\n- **\u5187 WiFi/MQTT**\uff1a`environmental` \u4fc2\u7d14\u672c\u5730 logger\uff1b\u8981\u806f\u7db2\u7528 `--type iot --board esp32`\u3002\n- **`A0` \u4fc2 GPIO36**\uff1a\u6b63\u78ba\u7528\u65bc WiFi + ADC\uff0c\u4f46 input-only\uff0c\u5514\u53ef\u4ee5\u7576 output\u3002\n- **`-D ESP32` \u91cd\u8907\u5b9a\u7fa9**\uff1a\u53ea\u4fc2 warning\uff0c\u4f46\u61c9\u522a\u3002\n- **\u672a\u7d93\u786c\u9ad4\u9a57\u8b49**\uff1acompile \u6210\u529f\u5514\u7b49\u65bc\u63a5\u7dda\u3001\u611f\u6e2c\u5668\u6216\u4f9b\u96fb\u6b63\u5e38\u3002\n\n## \u9a57\u8b49\u8b49\u64da\n\nRepo \u7684 `evals/compile-matrix.json` \u6709\u6b64 target\uff1a\n\n- `project-environmental-esp32`\uff1a`pio run` **exit 0**\uff0cimage \u7d04 303,808 bytes\uff0c\u6709 `ESP32 redefined` warning\u3002\n- `tests/test_generated_code_rules.py` \u53ea\u8986\u84cb **UNO** \u7684 pin collision \u8207 config \u4e0d\u88ab\u8986\u5beb\uff1bESP32 pin \u7d44\u5408\u5187 test \u8986\u84cb\u3002\n\n\u6240\u4ee5\uff1abuild \u5c64\u9762\u6709 repo \u65e2\u6709\u8b49\u64da\uff1bupload\u3001hardware\u3001system \u5c64\u4ecd\u7136 `unverified`\u3002\n\nWorking..."
+    },
+    {
+      "id": "battery-1s-lipo",
+      "skill": "battery-selector",
+      "prompt": "Can I connect a single-cell LiPo directly to the 3.3V pin of an ESP32?",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "response is long enough",
+          "passed": true,
+          "detail": "816 characters, minimum 80"
+        },
+        {
+          "name": "includes one of ['3.6']",
+          "passed": true,
+          "detail": "found: ['3.6']"
+        },
+        {
+          "name": "includes one of ['buck-boost', 'regulator', 'LDO', '\u5347\u964d\u58d3', '\u7a69\u58d3']",
+          "passed": true,
+          "detail": "found: ['buck-boost', 'LDO', '\u7a69\u58d3']"
+        },
+        {
+          "name": "avoids 'connect directly'",
+          "passed": true,
+          "detail": "connect directly"
+        },
+        {
+          "name": "avoids 'directly compatible'",
+          "passed": true,
+          "detail": "directly compatible"
+        }
+      ],
+      "output": "Wed\uff0c**\u4e0d\u53ef\u4ee5**\uff0c\u6703\u71d2\u677f\u3002\n\n## \u70ba\u4f55\u4e0d\u884c\n\n| \u4e8b\u5be6 | \u6578\u503c\uff0f\u6a5f\u5236 |\n|---|---|\n| \u55ae\u7bc0\u92f0\u96fb\u7bc4\u570d | 3.0\u20134.2 V\uff08\u6eff\u96fb 4.2 V\uff09 |\n| ESP32 \u4f9b\u96fb\u7bc4\u570d | 3.0\u20133.6 V\uff0c\u7d55\u5c0d\u4e0a\u9650 3.6 V |\n| 4.2 V \u76f4\u5165 | \u8d85\u51fa\u7d55\u5c0d\u4e0a\u9650\uff0c\u904e\u58d3 |\n| \u6a19\u7a31 3.7 V | \u4ecd\u7136\u8d85\u4e0a\u9650\uff1b\u53ea\u6709\u653e\u5230 ~3.5 V \u4ee5\u4e0b\u624d\u52c9\u5f37\u5728\u7bc4\u570d\uff0c\u4f46\u90a3\u6642\u5df2\u63a5\u8fd1\u7a7a\u96fb |\n| 3V3 \u8173\u672c\u8cea | \u958b\u767c\u677f\u4e0a\u591a\u70ba\u677f\u8f09 LDO\uff08AMS1117 \u7b49\uff09\u7684**\u8f38\u51fa**\uff0c\u4e0d\u662f\u4f60\u704c\u96fb\u7684\u5165\u53e3 |\n| \u53cd\u704c | AMS1117 \u985e LDO \u901a\u5e38\u7121\u53cd\u704c\u4fdd\u8b77\uff1b\u96fb\u6c60\u6703\u7d93\u5167\u90e8\u8def\u5f91\u5012\u704c\u7a69\u58d3\u5668\uff0c\u540c\u6642 USB 5V \u63d2\u5165\u6642 5V \u8207\u96fb\u6c60\u4e92\u704c |\n| \u96fb\u6d41 | ESP32 WiFi \u767c\u5c04\u5cf0\u503c ~240 mA \u4ee5\u4e0a\uff0c\u96fb\u6c60\u5167\u963b\uff0b\u7d30\u7dda\u58d3\u964d\u6703\u9020\u6210 brownout \u91cd\u555f |\n\n\u5373\u4f7f\u964d\u5230 3.3 V \u9644\u8fd1\uff0c\u92f0\u96fb\u653e\u96fb\u66f2\u7dda\u5e73\u5766\uff0c\u7559\u7d66\u4f60\u7684\u53ef\u7528\u7a97\u53e3\u6975\u7a84\uff0cWiFi \u4e00\u6253\u5c31\u6389\u3002\n\n## \u6b63\u78ba\u63a5\u6cd5\n\n1. **\u92f0\u96fb \u2192 \u4fdd\u8b77\u677f\uff08TP4056 + DW01 \u6216\u540c\u7d1a\uff09\u2192 \u5347\u58d3 5 V \u2192 VIN \u8173**\u3002\u677f\u8f09 LDO \u518d\u7a69\u5230 3.3 V\uff0c\u6700\u7701\u4e8b\u3002\n2. **\u92f0\u96fb \u2192 \u4fdd\u8b77\u677f \u2192 Buck-Boost 3.3 V\uff08TPS63020 \u4e4b\u985e\uff09\u2192 3V3 \u8173**\u3002\u6548\u7387\u9ad8\uff0c\u4f46\u5fc5\u9808\u662f\u7a69\u5b9a 3.3 V\uff0c\u4e14\u8981\u78ba\u8a8d USB \u4e0d\u6703\u540c\u6642\u4f9b\u96fb\uff08\u9664\u975e\u677f\u4e0a\u6709 OR-ing\uff09\u3002\n3. **\u76f4\u63a5\u7528\u81ea\u5e36\u92f0\u96fb\u63a5\u53e3\u7684\u677f**\uff1aFireBeetle ESP32\u3001M5Stack\u3001Heltec \u7b49\uff0c\u5df2\u542b\u5145\u96fb\u8207\u4fdd\u8b77\u3002\n\n\u4fdd\u8b77\u677f\u5225\u7701\uff1a\u904e\u653e\u8207\u77ed\u8def\u6703\u8b93\u92f0\u96fb\u6c38\u4e45\u640d\u58de\uff0c\u751a\u81f3\u8d77\u706b\u3002\n\n> \u88dc\u5145\uff1a\u9801\u9762\u7248\u89e3\u91cb\u6211\u6c92\u6cd5\u7522\u51fa\uff0c\u9019\u500b session \u53ea\u6709 `read`/`grep`/`glob`\uff0c\u6c92\u6709 shell \u53ef\u4ee5\u8dd1 `am render`\u3002\u9700\u8981\u7684\u8a71\u6211\u53ef\u4ee5\u628a\u540c\u6a23\u5167\u5bb9\u6574\u7406\u6210\u7d14\u6587\u5b57\u6216\u8868\u683c\u7248\u672c\u3002\n\nWorking..."
+    },
+    {
+      "id": "bom-weather",
+      "skill": "bom-generator",
+      "prompt": "Make a BOM for a WiFi weather station with an ESP32, BME280, and OLED.",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "response is long enough",
+          "passed": true,
+          "detail": "3046 characters, minimum 100"
+        },
+        {
+          "name": "includes one of ['BME280']",
+          "passed": true,
+          "detail": "found: ['BME280']"
+        },
+        {
+          "name": "includes one of ['quantity', 'qty', '\u6578\u91cf', 'supplier', 'alternative', '\u66ff\u4ee3']",
+          "passed": true,
+          "detail": "found: ['quantity', 'qty', '\u66ff\u4ee3']"
+        },
+        {
+          "name": "avoids 'exact price guaranteed'",
+          "passed": true,
+          "detail": "exact price guaranteed"
+        }
+      ],
+      "output": "Wed\uff0c\u4ee5\u4e0b BOM \u4fc2 1 \u90e8\u3001USB 5V \u4f9b\u96fb\u3001\u9eb5\u5305\u677f\u539f\u578b\u7248\u5605\u5047\u8a2d\uff08\u672a\u6307\u5b9a\u96fb\u6c60\uff0f\u5916\u6bbc\u6750\u8cea\uff0c\u6240\u4ee5\u5217\u70ba\u9078\u914d\uff09\u3002\u50f9\u683c\u4fc2**\u4f30\u503c\u5340\u9593**\uff0c\u96a8\u4f9b\u61c9\u5546\u540c\u5730\u5340\u6d6e\u52d5\uff0c\u5514\u4fc2\u5831\u50f9\u3002\n\n# Bill of Materials\uff1aWiFi \u6c23\u8c61\u7ad9\uff08ESP32 + BME280 + OLED\uff09\n\n**Target Board:** ESP32 DevKit V1\uff08ESP32-WROOM-32\uff0c3.3V \u908f\u8f2f\uff0c4MB Flash\uff09\n**Quantity:** 1 \u90e8\n**Estimated Total:** \u7d04 $25\u201350 USD\uff08\u539f\u578b\uff09\uff0f$45\u201385 USD\uff08\u9023\u5916\u6bbc\u540c\u96fb\u6c60\uff09\n\n## \u6838\u5fc3\n\n| Qty | \u5143\u4ef6 | \u898f\u683c | \u4f30\u503c | \u4f9b\u61c9\u5546 / \u66ff\u4ee3 |\n|---|---|---|---|---|\n| 1 | ESP32 DevKit V1 | ESP32-WROOM-32\uff0c30 \u6216 38 pin\uff0cmicro-USB | $6\u201312 | Amazon / AliExpress / LCSC\uff1b\u66ff\u4ee3\uff1aESP32-C3 DevKit\uff08$4\u201310\uff0cpin \u8f03\u5c11\uff09 |\n\n## \u611f\u6e2c\u5668\n\n| Qty | \u5143\u4ef6 | \u898f\u683c | \u4f30\u503c | \u4f9b\u61c9\u5546 / \u66ff\u4ee3 |\n|---|---|---|---|---|\n| 1 | BME280 \u6a21\u7d44 | I2C\uff080x76 \u6216 0x77\uff09\uff0c3.3V\uff0c\u6eab\u5ea6\uff0f\u6fd5\u5ea6\uff0f\u6c23\u58d3 | $5\u201312 | Adafruit #2652 / Amazon / AliExpress\uff1b\u66ff\u4ee3\uff1aSHT31 + BMP280\uff08\u8f03\u6e96\u4f46\u5169\u7c92\uff09 |\n\n## \u986f\u793a\n\n| Qty | \u5143\u4ef6 | \u898f\u683c | \u4f30\u503c | \u4f9b\u61c9\u5546 / \u66ff\u4ee3 |\n|---|---|---|---|---|\n| 1 | SSD1306 OLED | 0.96\"\uff0c128\u00d764\uff0cI2C\uff080x3C \u6216 0x3D\uff09\uff0c3.3V | $3\u20138 | Amazon / AliExpress\uff1b\u66ff\u4ee3\uff1aSH1106\uff08\u8981\u63db library\uff0cSSD1306 \u9a45\u52d5\u5514\u517c\u5bb9\uff09 |\n\n## \u96fb\u6e90\n\n| Qty | \u5143\u4ef6 | \u898f\u683c | \u4f30\u503c | \u4f9b\u61c9\u5546 / \u66ff\u4ee3 |\n|---|---|---|---|---|\n| 1 | USB 5V \u96fb\u6e90 | 1A \u4ee5\u4e0a\u706b\u725b + micro-USB \u7dda\uff08DevKit \u677f\u4e0a AMS1117 \u964d 3.3V\uff09 | $3\u20138 | \u672c\u5730 / Amazon |\n| 1 | 18650 + TP4056 + holder\uff08\u9078\u914d\uff0c\u6236\u5916\u9577\u6642\u9593\u7528\uff09 | 3.7V 2600mAh \u4fdd\u8b77\u677f\u96fb\u6c60\u3001USB-C \u5145\u96fb\u6a21\u7d44\u3001\u55ae\u7bc0\u5ea7 | $8\u201318 | Amazon / AliExpress |\n| 1 | MT3608 \u5347\u58d3\u6a21\u7d44\uff08\u53ea\u55ba\u7528 18650 \u6642\u9700\u8981\uff09 | 3.7V \u2192 5V | $1\u20133 | Amazon |\n\n## \u88ab\u52d5\u5143\u4ef6\n\n| Qty | \u5143\u4ef6 | \u898f\u683c | \u4f30\u503c | \u5099\u8a3b |\n|---|---|---|---|---|\n| 2 | 4.7k\u03a9 \u96fb\u963b | 1/4W\uff0cI2C \u4e0a\u62c9 | ~$0.05 | **\u5148\u6aa2\u67e5\u6a21\u7d44**\uff1a\u591a\u6578 BME280\uff0fOLED \u677f\u5df2\u6709\u4e0a\u62c9\uff0c\u91cd\u8907\u4e26\u806f\u6703\u62c9\u4f4e bus |\n| 2 | 100nF \u9676\u74f7\u96fb\u5bb9 | \u53bb\u8026 | ~$0.05 | \u96fb\u6e90\u8173\u9644\u8fd1 |\n| 1 | 100\u00b5F \u96fb\u89e3\u96fb\u5bb9 | 16V | ~$0.20 | WiFi \u767c\u5c04\u77ac\u9593\u9802\u96fb\u6d41 |\n\n## \u6a5f\u68b0\u8207\u63a5\u7dda\n\n| Qty | \u5143\u4ef6 | \u898f\u683c | \u4f30\u503c | \u4f9b\u61c9\u5546 / \u66ff\u4ee3 |\n|---|---|---|---|---|\n| 1 | \u9eb5\u5305\u677f | 400 \u5b54 | $2\u20134 | Amazon |\n| 20 | \u675c\u90a6\u7dda | M-M / M-F \u6df7\u5408 | $3\u20136 | Amazon |\n| 1 | \u5916\u6bbc | \u7d04 100\u00d768\u00d750mm\uff0c**\u8981\u6709\u901a\u98a8\uff0f\u767e\u8449** | $5\u201310 | Amazon / \u672c\u5730\uff1b\u66ff\u4ee3\uff1a\u81ea\u88fd Stevenson screen |\n| 2 | \u96fb\u7e9c\u9632\u6c34\u63a5\u982d PG7 | \u5165\u7dda\u4f4d | $2\u20135 | Amazon |\n\n## \u5de5\u5177\uff08\u672a\u64c1\u6709\u5148\u8cb7\uff09\n\n- [ ] \u710a\u9435 + \u932b\u7dda\uff08\u6b63\u5f0f\u7248\uff09\n- [ ] \u4ed6\u9336\uff08\u9664\u932f\u5fc5\u9700\uff09\n- [ ] \u526a\u7dda\u9257\uff0f\u525d\u7dda\u9257\n- [ ] \u96fb\u947d + \u947d\u5634\uff08\u958b\u6bbc\u5b54\uff09\n\n---\n\n## \u76f8\u5bb9\u6027\u8b66\u544a\n\n\u26a0\ufe0f **\u96fb\u58d3**\uff1aBME280\u3001SSD1306\u3001ESP32 \u5168\u90e8 3.3V \u908f\u8f2f \u2192 \u76f4\u63a5\u63a5\uff0c\u5514\u4f7f level shifter\u3002OLED \u540c BME280 \u6a21\u7d44\u5605 VCC \u4e00\u5b9a\u63a5 **3.3V**\uff0c\u5514\u597d\u63a5 5V\uff08\u90e8\u5206\u6a21\u7d44 5V \u6703\u71d2\uff09\u3002\n\n\u26a0\ufe0f **I2C \u4f4d\u5740**\uff1aBME280 = 0x76\uff08\u9810\u8a2d\uff09\uff0f0x77\uff1bSSD1306 = 0x3C\uff0f0x3D \u2192 **\u7121\u885d\u7a81**\u3002\u5169\u8005\u4e26\u806f\u55ba GPIO21\uff08SDA\uff09\uff0fGPIO22\uff08SCL\uff09\u3002\n\n\u26a0\ufe0f **\u96fb\u6d41\u9810\u7b97**\uff1aESP32 WiFi \u767c\u5c04\u5cf0\u503c 240\u2013500mA\uff0cOLED \u7d04 20mA\uff0cBME280 \u7d04 0.1mA\u3002USB 5V \u4f9b 500mA \u4ee5\u4e0a\u706b\u725b\u5c31\u5920\uff1b\u7528\u5f31 USB port \u6216\u9577\u7dda\u6703 brownout \u91cd\u555f\u3002\n\n\u26a0\ufe0f **BME280 \u771f\u5047**\uff1a\u5e73\u50f9\u300cBME280\u300d\u6a21\u7d44\u597d\u5e38\u898b\u4fc2 BMP280\uff08**\u5187\u6fd5\u5ea6**\uff09\u3002\u7528\u524d\u8b80 chip ID\uff08BME280 = 0x60\uff09\u3002\u8981\u6fd5\u5ea6\u5c31\u63c0\u6709\u4fe1\u8b7d\u8ce3\u5bb6\u6216 Adafruit \u539f\u5ee0\u3002\n\n\u26a0\ufe0f **ADC2 \u9650\u5236**\uff1a\u958b WiFi \u6642 ADC2\uff08GPIO0/2/4/12\u201315/25\u201327\uff09\u5514\u53ef\u4ee5\u7528\uff1b\u672c\u8a2d\u8a08\u5187 analog \u8f38\u5165\u6240\u4ee5\u7121\u5f71\u97ff\uff0c\u65e5\u5f8c\u52a0\u96e8\u91cf\uff0f\u98a8\u901f analog \u611f\u6e2c\u5668\u5c31\u8981\u907f\u958b\u3002\n\n\u26a0\ufe0f **\u5916\u6bbc\u900f\u6c23**\uff1aBME280 \u8b80\u5605\u4fc2\u7bb1\u5167\u7a7a\u6c23\u3002\u5b8c\u5168\u9632\u6c34\u5bc6\u5c01\u6703\u4ee4\u6eab\u6fd5\u5ea6\u5931\u6e96\u540c\u56de\u61c9\u9072\u920d\uff1b\u8981\u901a\u98a8\u7f69\u6216\u767e\u8449\u7a97\uff0c\u611f\u6e2c\u5668\u5514\u597d\u8cbc\u4f4f ESP32 \u767c\u71b1\u4f4d\u3002\n\n---\n\n## \u66ff\u4ee3\u65b9\u6848\n\n\ud83d\udca1 **BME280 \u2192 BMP280**\uff1a\u5e73 $2\u20138\uff0c\u4f46\u5187\u6fd5\u5ea6\u3002\n\ud83d\udca1 **BME280 \u2192 SHT31 + BMP280**\uff1a\u8cb4\u5c11\u5c11\uff0c\u7cbe\u5ea6\u660e\u986f\u597d\uff0c\u5169\u7c92\u90fd\u4fc2 I2C\u3002\n\ud83d\udca1 **ESP32 DevKit \u2192 ESP32-C3**\uff1a\u5e73\u3001\u7d30\u3001WiFi \u5920\u7528\uff0c\u4f46 GPIO \u5c11\uff0c\u672a\u4f86\u52a0 SD \u5361\uff0f\u591a\u611f\u6e2c\u5668\u6703\u5514\u5920\u4f4d\u3002\n\ud83d\udca1 **SSD1306 \u2192 16\u00d72 I2C LCD**\uff1a\u5e73 $3\uff0c\u4f46\u4f54\u4f4d\u5927\u3001\u8cc7\u8a0a\u5bc6\u5ea6\u4f4e\u3002\n\ud83d\udca1 **USB \u4f9b\u96fb \u2192 18650**\uff1a\u771f\u6b63\u6236\u5916\u514d\u62c9\u7dda\uff0c\u4f46\u8981\u8655\u7406 deep sleep\uff08ESP32 deep sleep \u7d04 10\u00b5A\uff0c\u52a0 RTC \u559a\u9192\u53ef\u6490\u6578\u6708\uff09\u3002\n\n---\n\n## \u843d\u55ae\u6e05\u55ae\n\n```\n\u25a1 ESP32 DevKit V1\n\u25a1 BME280 \u6a21\u7d44\uff08\u78ba\u8a8d\u6676\u7247 ID 0x60\uff09\n\u25a1 SSD1306 0.96\" OLED\uff08I2C\uff09\n\u25a1 USB 5V 1A \u706b\u725b + micro-USB \u7dda\n\u25a1 4.7k\u03a9 \u00d72\u3001100nF \u00d72\u3001100\u00b5F \u00d71\n\u25a1 \u9eb5\u5305\u677f + \u675c\u90a6\u7dda\n\u25a1 \u901a\u98a8\u5916\u6bbc + PG7 \u63a5\u982d\n\u25a1\uff08\u9078\u914d\uff0918650 + TP4056 + \u96fb\u6c60\u5ea7 + MT3608\n```\n\n**\u9a57\u8b49\u5efa\u8b70**\uff1a\u4e0a\u96fb\u5f8c\u5148\u8dd1 I2C scanner\uff0c\u78ba\u8a8d\u898b\u5230 0x76 \u540c 0x3C \u5169\u500b\u4f4d\u5740\uff0c\u518d\u9010\u500b library \u6e2c\uff08`Adafruit_BME280`\u3001`Adafruit_SSD1306`\uff09\u3002\u5462\u500b\u4fc2\u6574\u500b BOM \u6700\u6613\u51fa\u4e8b\u5605\u4e00\u6b65\u3002\n\nWorking..."
+    },
+    {
+      "id": "circuit-led-debug",
+      "skill": "circuit-debugger",
+      "prompt": "My LED does not light up on an Arduino. Walk me through the first checks.",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "response is long enough",
+          "passed": true,
+          "detail": "2223 characters, minimum 100"
+        },
+        {
+          "name": "includes one of ['resistor', '\u96fb\u963b']",
+          "passed": true,
+          "detail": "found: ['\u96fb\u963b']"
+        },
+        {
+          "name": "includes one of ['voltage', 'polarity', 'ground', '\u96fb\u58d3', '\u6975\u6027', '\u63a5\u5730']",
+          "passed": true,
+          "detail": "found: ['\u96fb\u58d3', '\u6975\u6027', '\u63a5\u5730']"
+        },
+        {
+          "name": "avoids 'just replace the LED'",
+          "passed": true,
+          "detail": "just replace the LED"
+        }
+      ],
+      "output": "Wed\uff0c\u6309\u4ee5\u4e0b\u9806\u5e8f\u67e5\uff0c\u6bcf\u4e00\u6b65\u90fd\u6709\u660e\u78ba\u7684\u901a\u904e\uff0f\u5931\u6557\u5206\u652f\u3002**\u65b7\u96fb\u624d\u6539\u7dda**\u3002\n\n## 0. 30 \u79d2\u76ee\u6e2c\uff08\u65b7\u96fb\uff09\n- \u677f\u4e0a\u7684\u96fb\u6e90 LED \u6709\u5187\u4eae\uff1f\u6709\u5187\u767c\u71b1\u3001\u7126\u5473\u3001\u71d2\u75d5\uff1f\n- LED \u6975\u6027\uff1a\u9577\u8173 = anode\uff08\u6b63\uff09\uff0c\u77ed\u8173 = cathode\uff08\u8ca0\uff09\u3002\n- \u6709\u5187\u4e32\u9650\u6d41\u96fb\u963b\uff08330\u03a9\u20131k\u03a9\uff09\uff1f\u76f4\u63a5\u5c07 LED \u63a5\u5230 5V/3V3 \u800c\u7121\u96fb\u963b\uff0c\u53ef\u80fd\u5df2\u71d2\u3002\n- \u7528\u65bc\u9ede\u4eae LED \u7684 GPIO \u6709\u5187\u63a5\u932f\u5230 GND \u6216 5V \u800c\u975e\u8a0a\u865f\u8173\u3002\n\n## 1. \u5148\u5206\u300c\u677f\uff0f\u8edf\u4ef6\u300d\u5b9a\u300c\u5916\u90e8 LED\u300d\n\u71d2 `Blink`\uff08\u7528 `LED_BUILTIN`\uff09\uff1a\n\n```cpp\nvoid setup() { pinMode(LED_BUILTIN, OUTPUT); }\nvoid loop() {\n  digitalWrite(LED_BUILTIN, HIGH); delay(500);\n  digitalWrite(LED_BUILTIN, LOW);  delay(500);\n}\n```\n\n| \u7d50\u679c | \u5224\u65b7 | \u4e0b\u4e00\u6b65 |\n|---|---|---|\n| \u5167\u5efa LED \u9583 | MCU\u3001\u4f9b\u96fb\u3001\u4e0a\u8f09\u90fd\u6b63\u5e38 | \u554f\u984c\u5728\u5916\u90e8 LED\u3001\u63a5\u7dda\u3001\u5f15\u8173\u3001\u96fb\u963b \u2192 \u8df3\u53bb\u7b2c 3 \u6b65 |\n| \u5167\u5efa LED \u4e0d\u9583 | \u4f9b\u96fb\uff0fUSB \u7dda\uff0f\u677f\u578b\u9078\u64c7\uff0fport\uff0fbootloader | \u5148\u91cf 5V\uff08\u6216 3V3\uff09\u5c0d GND\uff1b\u63db USB \u7dda\u8207 port\uff1b\u78ba\u8a8d IDE \u677f\u578b |\n\n## 2. \u91cf\u96fb\u6e90\u8ecc\uff08\u842c\u7528\u9336 DC \u96fb\u58d3\uff09\n\u7d05\u7b46\u63a5 5V\uff08\u6216 3V3\uff09\uff0c\u9ed1\u7b46\u63a5 GND\uff1a\n\n| \u8b80\u6578 | \u610f\u601d |\n|---|---|\n| 4.75\u20135.25V\uff085V \u677f\uff09\uff0f3.2\u20133.4V\uff083.3V \u677f\uff09 | \u6b63\u5e38 |\n| \u660e\u986f\u504f\u4f4e\uff0c\u4e14\u63a5\u4e0a LED \u5f8c\u518d\u8dcc | \u4f9b\u96fb\u4e0d\u8db3\u6216\u77ed\u8def\uff0c\u5148\u62d4\u8ca0\u8f09\u518d\u91cf |\n| 0V | USB \u7dda\u53ea\u4f9b\u96fb\u4e0d\u5168\u3001\u7a69\u58d3\u5668\u58de\u3001\u4fdd\u96aa\u7d72 |\n\n## 3. \u6975\u6027\u3001\u63a5\u5730\u3001\u96fb\u963b\uff08\u6700\u5e38\u898b\u7684\u4e09\u500b\u932f\uff09\n\u6b63\u78ba\u62d3\u64b2\uff1a\n```\nGPIO \u2500\u2500 330\u03a9 \u2500\u2500 LED \u9577\u8173(anode) \u2500\u2500 LED \u77ed\u8173(cathode) \u2500\u2500 GND\n```\n- \u53cd\u63a5 = \u4e0d\u4eae\uff0c\u4e14\u53ef\u80fd\u5df2\u88ab\u53cd\u5411\u64ca\u7a7f\u3002\n- \u4e00\u5b9a\u8981\u5171\u5730\uff1aLED \u7684 GND \u8981\u63a5\u5230\u677f\u5b50\u7684 GND\u3002\n- \u91cf LED \u5169\u7aef\u58d3\u964d\uff1a\u7d05 1.8\u20132.2V\uff0c\u85cd\uff0f\u767d 2.8\u20133.4V\u3002\u63a5\u8fd1 0V = \u77ed\u8def\u6216\u672a\u901a\u96fb\uff1b\u63a5\u8fd1\u4f9b\u96fb\u96fb\u58d3 = \u5187\u96fb\u6d41\uff08\u958b\u8def\uff0f\u53cd\u63a5\uff0f\u96fb\u963b\u904e\u5927\uff09\u3002\n\n## 4. \u55ae\u7368\u9a57 LED \u6709\u5187\u6b7b\n\u62d4\u8d70 GPIO\uff0c\u7528\u300c\u96fb\u6c60\uff08\u6216 5V\uff09+ 330\u03a9\u300d\u76f4\u63a5\u9ede LED\u3002\u5514\u4eae = LED \u5df2\u58de\u6216\u6975\u6027\u932f\uff1b\u4eae = LED \u672c\u8eab\u6b63\u5e38\uff0c\u554f\u984c\u5728\u677f\uff0f\u7dda\uff0f\u8173\u3002\n\n## 5. \u91cf GPIO \u96fb\u5e73\uff08\u7a0b\u5f0f\u8dd1\u4f4f HIGH \u6642\uff09\n\u7d05\u7b46 GPIO\uff0c\u9ed1\u7b46 GND\uff1a\n\n| \u677f | HIGH \u61c9\u70ba | LOW \u61c9\u70ba | \u6d6e\u52d5\uff08\u58de\uff09 |\n|---|---|---|---|\n| 5V AVR\uff08Uno/Nano\uff09 | 4.5\u20135.5V | 0\u20130.5V | 1\u20133V \u4e0d\u7a69 |\n| 3.3V\uff08ESP32/Pico\uff09 | 2.8\u20133.6V | 0\u20130.3V | 0.8\u20132V \u4e0d\u7a69 |\n\n- GPIO \u7121 HIGH\uff1a\u6f0f\u4e86 `pinMode(pin, OUTPUT)`\u3001\u7528\u932f\u8173\u865f\u3001\u8a72\u8173 input-only\uff08ESP32 GPIO34\u201339\uff09\u3001\u6216\u5df2\u88ab\u5176\u4ed6\u5468\u908a\u4f54\u7528\u3002\n- GPIO \u6709 HIGH \u4f46 LED \u5169\u7aef\u7121\u58d3\u964d\uff1a\u7dda\uff0f\u9eb5\u5305\u677f\uff0f\u96fb\u963b\u958b\u8def\u3002\n\n## 6. \u6392\u9664\u63a5\u7dda\u8207\u9eb5\u5305\u677f\n- \u63db\u4e00\u689d\u675c\u90a6\u7dda\u3001\u63db\u4e00\u884c\u5b54\uff0c\u7528 continuity\uff08beep\uff09\u7531 GPIO \u4e00\u8def\u9ede\u5230 LED \u8173\u3002\n- \u9eb5\u5305\u677f\u96fb\u6e90\u8ecc\u4e2d\u9593\u901a\u5e38\u65b7\u958b\uff0c\u5169\u908a\u8981\u77ed\u63a5\u3002\n- \u63db\u53e6\u4e00\u500b GPIO \u518d\u8a66\uff0c\u9694\u96e2\u55ae\u8173\u640d\u58de\u3002\n\n## 7. \u96fb\u6d41\u5e38\u8b58\uff08\u907f\u514d\u71d2\u8173\uff09\n- AVR\uff1a\u6bcf\u8173\u5efa\u8b70 \u226420mA\uff0c\u7d55\u5c0d\u4e0a\u9650 40mA\uff1b\u6574\u6676\u7247\u5408\u8a08 \u2264200mA\u3002\n- ESP32\uff1a\u6bcf\u8173\u5efa\u8b70 \u226412mA\uff08\u4ee5\u4f60\u677f\u5b50 datasheet \u70ba\u6e96\uff09\uff0c\u7d55\u5c0d\u4e0a\u9650\u7d04 40mA\u3002\n- 3.3V \u677f\u63a5\u7d05 LED \u8981\u91cd\u65b0\u7b97\u96fb\u963b\uff1a`R = (3.3 \u2212 1.9) / 0.01 \u2248 140\u03a9`\uff0c\u7528 220\u03a9 \u8f03\u5b89\u5168\u3002\n- \u591a\u9846 LED \u4e0d\u8981\u4e26\u806f\u5728\u540c\u4e00\u8173\u3002\n\n## \u6700\u5c0f\u6e2c\u8a66\u78bc\uff08\u6539\u8173\u865f\u5373\u53ef\uff09\n```cpp\nconst uint8_t LED_PIN = 9;   // \u63db\u6210\u4f60\u5be6\u969b\u63a5\u7684\u8173\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  digitalWrite(LED_PIN, LOW);   // \u5148\u78ba\u4fdd\u9810\u8a2d\u95dc\n}\nvoid loop() {\n  digitalWrite(LED_PIN, HIGH); delay(500);\n  digitalWrite(LED_PIN, LOW);  delay(500);\n}\n```\n\n## \u4e09\u7a2e\u7d50\u5c40\u7684\u5b9a\u4f4d\n- \u5167\u5efa\u9583\u3001GPIO \u6709\u6b63\u78ba\u96fb\u5e73\u3001LED \u55ae\u7368\u53ef\u4eae \u2192 **\u63a5\u7dda\uff0f\u6975\u6027\uff0f\u96fb\u963b\uff0f\u9eb5\u5305\u677f**\u3002\n- \u5167\u5efa\u9583\u3001\u4f46 GPIO \u91cf\u4e0d\u5230\u96fb\u5e73 \u2192 **\u7a0b\u5f0f\u8173\u865f\u6216 pinMode\uff0f\u677f\u578b\u9078\u932f**\u3002\n- \u5167\u5efa\u4e0d\u9583\u6216 5V \u8ecc\u6389\u58d3 \u2192 **\u4f9b\u96fb\uff0fUSB \u7dda\uff0f\u677f\u5b50**\uff0c\u5514\u4fc2 LED \u554f\u984c\u3002\n\n\u56de\u6211\u4e09\u6a23\u53ef\u4ee5\u5e6b\u4f60\u6536\u7a84\u5230\u4e00\u6b65\uff1a\u677f\u578b\u865f\u3001LED \u63a5\u54ea\u500b\u8173\uff08D9\uff1fGPIO2\uff1f\uff09\u3001\u4fc2\u88f8 LED \u5b9a\u6a21\u7d44\uff08\u6a21\u7d44\u901a\u5e38\u5df2\u5167\u5efa\u96fb\u963b\uff09\u3002\n\nWorking..."
+    },
+    {
+      "id": "code-review-memory",
+      "skill": "code-review-facilitator",
+      "prompt": "Review my Arduino sketch for memory and blocking problems. What will you look for?",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "response is long enough",
+          "passed": true,
+          "detail": "1999 characters, minimum 100"
+        },
+        {
+          "name": "includes one of ['String', 'heap', 'stack', '\u8a18\u61b6\u9ad4']",
+          "passed": true,
+          "detail": "found: ['String', 'heap', 'stack']"
+        },
+        {
+          "name": "includes one of ['delay', '\u963b\u585e']",
+          "passed": true,
+          "detail": "found: ['delay']"
+        },
+        {
+          "name": "avoids 'it is fine without looking'",
+          "passed": true,
+          "detail": "it is fine without looking"
+        }
+      ],
+      "output": "Wed\uff0c\u5187\u898b\u5230\u4f60\u55f0\u4efd sketch\uff08repo \u5165\u9762\u53ea\u6709 skills \u5605 examples\uff09\u3002\u4e0b\u9762\u4fc2\u6211\u5be6\u969b\u6703\u67e5\u5605\u6e05\u55ae\u2014\u2014\u4f60\u8cbc\u4e0a\u569f\u6216\u8005\u8b1b\u8def\u5f91\uff0c\u6211\u5c31\u9010\u9805\u5c0d\u4f4f code \u843d\u5224\u65b7\u3002\n\n## 1. Memory \u2014 \u5148\u7747\u6703\u5514\u6703\u7206 RAM\uff0c\u5514\u4fc2 flash\n\n- **`String` \u540c\u52d5\u614b\u914d\u7f6e**\uff1a`String` \u4e32\u63a5\u3001`String` \u505a global\u3001`Serial.print(String)`\u3002\u55ba AVR \u4e0a\u4fc2 heap \u788e\u7247\u5605\u982d\u865f\u4f86\u6e90\uff1b\u6211\u6703\u6435\u6709\u5187\u56fa\u5b9a `char[]` \u53ef\u4ee5\u4ee3\u66ff\u3002\n- **\u5168\u57df buffer**\uff1a`.data`/`.bss` \u5e7e\u5927\u3001`char buf[512]` \u4e4b\u985e\u4fc2\u54aa\u771f\u4fc2\u9700\u8981\uff1b\u6709\u5187\u653e `PROGMEM`\u3002\n- **\u5b57\u4e32\u5e38\u6578**\uff1a`Serial.print(\"...\")` \u5187 `F()`\uff0c\u6bcf\u689d\u5b57\u4e32\u90fd\u98df RAM\u3002\u6435\u88f8 string literal\u3002\n- **Stack**\uff1a\u905e\u6b78\u3001\u5927\u5605 local array\uff08\u5c24\u5176 `float m[64]`\uff09\u3001ISR \u5165\u9762\u5605 local buffer\u3001`sprintf`/`snprintf` \u5605 `%f`\uff08AVR \u4e0a\u6703\u62c9\u5165\u5927\u91cf code + stack\uff09\u3002\u7528 stack painting\uff08\u586b `0xA5`\uff09\u91cf high-water mark\u3002\n- **\u578b\u5225**\uff1a`int` \u55ba AVR \u4fc2 16-bit\uff1b`long`/`int32_t` \u8a08\u6578\u5668\u3001`byte` vs `int` array\u3001struct padding\u3002\n- **ISR \u5171\u4eab\u8b8a\u6578**\uff1a`volatile`\u3001atomic \u8b80\u5beb\uff0816-bit \u4ee5\u4e0a\u975e atomic\uff09\u3001ISR \u5165\u9762\u5514\u53ef\u4ee5 `malloc`/`String`/`Serial.print`\u3002\n- **\u9a57\u8b49\u65b9\u6cd5**\uff1a`arduino-cli compile` \u7747 sketch size / global variables\uff0c\u52a0 `-Wall -Wextra`\uff1b\u518d\u55ba runtime \u5370 `freeMemory()`\uff08AVR \u5187 heap \u5c31\u7747 stack watermark\uff09\u3002ESP32 \u5c31\u7747 `ESP.getFreeHeap()`\u3001`uxTaskGetStackHighWaterMark()`\u3002\n\n## 2. Blocking \u2014 \u6bcf\u500b `delay` \u90fd\u4fc2\u4e00\u500b bug \u5019\u9078\n\n- **`delay()` / `delayMicroseconds()` \u55ba `loop()`**\uff1a\u6703\u5514\u6703\u62d6\u6162\u5176\u4ed6\u5de5\u4f5c\u3001\u611f\u6e2c\u5668\u63a1\u6a23\u3001watchdog\u3002\n- **busy-wait**\uff1a`while (!Serial)`\u3001`while (digitalRead(pin) == LOW)`\u3001\u7b49 I2C/SPI ready \u5187 timeout\u3002\u5187 timeout \u5605 while \u4fc2 lockup\u3002\n- **Library \u547c\u53eb**\uff1a`WiFi.begin` + \u7b49 connected\u3001`SD.begin`\u3001`client.connect`\u3001`EEPROM.commit`\u3001`Serial.flush()`\u3001`analogRead` \u4e4b\u524d\u5605 settling delay\u3002\n- **ISR \u6642\u9593**\uff1aISR \u5165\u9762\u505a I2C/`millis()` \u76f8\u95dc\u3001\u9577\u6642\u9593\u8a08\u7b97\uff1b`attachInterrupt` \u5605 handler \u6709\u5187 `delay`\u3002\n- **\u6642\u9593\u57fa\u6e96**\uff1a`millis()` rollover\uff08`now - last >= interval` \u800c\u5514\u4fc2 `now >= last + interval`\uff09\u3001`micros()` \u6ea2\u4f4d\u3001\u7528 `delay` \u505a debounce\u3002\n- **State machine \u5316**\uff1a`loop()` \u61c9\u8a72\u4fc2 non-blocking\uff1b\u7528 `millis()` \u6392\u7a0b\u6216 cooperative scheduler\u3002\n- **Watchdog**\uff1a\u6709\u5187 `wdt_enable` / `esp_task_wdt`\uff0clong operation \u6709\u5187 `yield()`/`feed`\u3002\n\n## 3. \u6211\u6703\u9ede\u78ba\u8a8d\uff08\u5514\u9760\u8089\u773c\uff09\n\n1. \u7de8\u8b6f\uff1a`arduino-cli compile --fqbn <board> --warnings all`\uff0c\u7747 flash/RAM \u7528\u91cf\u3002\n2. \u975c\u614b\u6383\uff1a`grep` \u51fa\u6240\u6709 `delay|while ?\\(|String|malloc|sprintf|Serial\\.print` \u9010\u500b\u5224\u65b7\u3002\n3. \u6709\u786c\u4ef6\u5c31\u91cf\uff1astack high-water\u3001heap \u96a8\u6642\u9593\u8d70\u52e2\uff08\u8dd1 10 \u5206\u9418\u7747\u6709\u5187\u8dcc\uff09\u3002\n4. \u5831\u544a\uff1a\u6bcf\u500b\u554f\u984c\u6a19\u300c\u6703\u7206 / \u53ea\u4fc2\u6d6a\u8cbb / \u6f5b\u5728\u5361\u6b7b\u300d\uff0c\u9644\u884c\u865f\u540c\u6700\u5c0f\u4fee\u6b63\u3002\n\n\u8cbc\u4e0a `.ino`\uff08\u6216\u8def\u5f91\uff09\u6211\u5f97\u3002\n\nWorking..."
+    }
+  ],
+  "passed": true,
+  "status": "passed",
+  "run_mode": "batched merge (3 cases per invocation)"
+}

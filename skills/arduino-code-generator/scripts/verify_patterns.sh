@@ -28,6 +28,8 @@ EXAMPLES=(
 )
 
 FAILED=()
+TMP_ROOT="$(mktemp -d)"
+trap 'rm -rf "${TMP_ROOT}"' EXIT
 
 for fqbn in "${FQBNS[@]}"; do
   echo ""
@@ -35,7 +37,11 @@ for fqbn in "${FQBNS[@]}"; do
 
   for example in "${EXAMPLES[@]}"; do
     echo "Compiling ${example}"
-    if ! arduino-cli compile --fqbn "${fqbn}" "${EXAMPLES_DIR}/${example}"; then
+    base="${example%.ino}"
+    sketch_dir="${TMP_ROOT}/${fqbn//:/_}/${base}"
+    mkdir -p "${sketch_dir}"
+    cp "${EXAMPLES_DIR}/${example}" "${sketch_dir}/${base}.ino"
+    if ! arduino-cli compile --fqbn "${fqbn}" "${sketch_dir}"; then
       FAILED+=("${fqbn} :: ${example}")
     fi
   done

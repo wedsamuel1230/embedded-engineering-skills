@@ -31,6 +31,29 @@ the relevant exact profile. If the board is not covered, use the vendor product
 page, MCU/module datasheet, board schematic, and selected framework variant
 source. Label inferred values.
 
+## Executable filter
+
+Use the source-backed index and parts catalog before writing a comparison by
+hand:
+
+```bash
+python3 scripts/select_hardware.py requirements.json
+python3 scripts/select_board.py board-requirements.json
+```
+
+`select-hardware` accepts `target_type`: `board`, `mcu`, `dev-board`, `sbc`,
+`sensor`, `power`, `interface`, `motor`, `wireless-module`, or `part`. Board
+types route to the board index; part types route to `references/parts/index.json`.
+`select_board.py` remains the board-only alias.
+
+Requirements support `logic_level`, `voltage`, `wireless`, `buses`,
+`interfaces`, `adc`, `toolchain`, `framework`, and `recommended_only`. The
+output is a candidate table with a score, sources, and fields that still need
+verification. An empty result means no indexed candidate matches every hard
+constraint.
+
+Schema: `../../docs/maker-project-schema.md`; parts: `../../references/parts/README.md`.
+
 ## Process
 
 1. Turn requirements into hard constraints and preferences.

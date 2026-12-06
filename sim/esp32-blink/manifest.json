@@ -1,0 +1,24 @@
+{
+  "id": "esp32-blink-button",
+  "board": "ESP32 DevKit V1 (Wokwi model wokwi-esp32-devkit-v1)",
+  "fqbn": "esp32:esp32:esp32",
+  "sketch": "esp32_blink",
+  "scenario": "button.test.yaml",
+  "timeout_ms": 15000,
+  "serial_expect": [
+    "event=boot",
+    "READY",
+    "event=button state=pressed"
+  ],
+  "proves": [
+    "firmware boots on the modeled ESP32",
+    "modeled GPIO input reaches the sketch",
+    "modeled LED output and serial output change after the press"
+  ],
+  "does_not_prove": [
+    "supply voltage or current",
+    "regulator, clone board, or USB behavior",
+    "real button bounce",
+    "RF, thermal, EMI, or enclosure behavior"
+  ]
+}

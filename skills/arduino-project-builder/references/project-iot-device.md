@@ -195,7 +195,7 @@ void publishSensorData() {
   if (!data.valid || !mqttClient.connected()) return;
   
   // Create JSON payload
-  StaticJsonDocument<200> doc;
+  JsonDocument doc;  // ArduinoJson 7; for v6 use StaticJsonDocument<200>
   doc["temperature"] = data.temperature;
   doc["humidity"] = data.humidity;
   doc["uptime"] = millis() / 1000;
@@ -341,7 +341,7 @@ sensor:
 - **WiFi won't connect:** Check SSID/password, ensure 2.4GHz network (ESP32 doesn't support 5GHz)
 - **MQTT connection failed:** Verify broker IP, ensure port 1883 is open, check firewall
 - **DHT22 read error:** Use 3.3V (not 5V), check DATA pin connection
-- **JSON publish failed:** Increase document size in StaticJsonDocument<200>
+- **JSON publish failed:** Increase JsonDocument capacity or use ArduinoJson 7
 - **Memory issues:** ESP32 has 327KB SRAM, no worries about overflow
 
 **Power Consumption:**

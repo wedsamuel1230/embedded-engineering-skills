@@ -22,6 +22,12 @@ rollback path, and physical gate. The router then selects board, wiring, code,
 toolchain, test, and deployment specialists without closing this loop on its
 behalf.
 
+## Resources
+
+- `assets/loop-state.template.json` - state shape with required keys
+- `assets/experiment-log.template.jsonl` - append-only ledger row shape
+- `scripts/validate_loop.py` - repository-contract validator for a state + ledger
+
 ## State
 
 Use `.arduino/` in the project, or a user-selected external evidence directory:
@@ -102,8 +108,9 @@ Read the router recovery reference before erase, bootloader repair, or reflash.
 - Every completed physical step links to evidence with a proof-stage label.
 - The ledger records decision, rollback, and next candidate append-only.
 - Stop conditions and repair caps are explicit.
-- In this repository, run `python3 scripts/run_arduino_evals.py`; the
-  `loop-engine-evidence-contract` case checks valid and invalid durable loop
+- In this repository, run
+  `python3 scripts/validate_loop.py --state .arduino/loop-state.json --ledger .arduino/experiment-log.jsonl`;
+  the `loop-engine-evidence-contract` case checks valid and invalid durable loop
   artifacts and fails closed when required state or ledger fields are missing.
 
 ## Shared output contract

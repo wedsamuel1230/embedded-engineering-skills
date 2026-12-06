@@ -57,8 +57,8 @@ What voltage does MCU need?
   ├── 5V ──► LiPo + Boost converter
   │          OR 3x/4x NiMH
   │
-  ├── 3.3V ──► Single LiPo (3.0-4.2V)
-  │            Directly compatible!
+  ├── 3.3V ──► Single LiPo + buck-boost or LDO
+  │            (3.0-4.2V is NOT directly safe)
   │
   └── 12V+ ──► Multi-cell LiPo pack
                OR Lead-acid
@@ -221,6 +221,7 @@ Cells   Voltage    Use With
 - Very low capacity (220mAh)
 - Poor high-current performance
 - Not rechargeable
+- Cannot supply ESP32 Wi-Fi/radio peaks; use only for microamp-class MCUs
 - ⚠️ Danger if swallowed
 
 **Best For:**
@@ -243,21 +244,27 @@ DON'T use for: WiFi, Bluetooth, motors, LEDs
 
 ### 3.3V Systems (ESP32, RP2040)
 
-**Single LiPo → 3.3V:**
-```
-LiPo outputs 3.0-4.2V
-Most 3.3V MCUs tolerate this range directly!
+**A 1S LiPo is 3.0-4.2 V. Do not connect it directly to a 3.3 V rail.**
 
-Option 1: Direct connection (if MCU allows)
-   LiPo(+) → 3.3V/VIN pin
-   
-Option 2: LDO for clean 3.3V
-   LiPo(+) → [AMS1117-3.3] → 3.3V pin
-   (Need 4V min input for AMS1117)
+ESP32 VDD/IO absolute maximum is 3.6 V; RP2040 IOVDD is 3.63 V. A full LiPo
+exceeds both. Use a buck-boost regulator, or a 2S pack with a proper regulator.
 
-Better: Use HT7333 LDO (low dropout, low quiescent)
-   Works from 3.3V input!
 ```
+Option 1: Buck-boost (recommended for 1S)
+   LiPo(+) -> [TPS63020 / 3.3V buck-boost module] -> 3.3V rail
+
+Option 2: LDO (only when input stays above Vout + dropout)
+   LiPo(+) -> [low-dropout regulator] -> 3.3V rail
+   Check dropout at the real load current, not the headline number.
+
+Do not use AMS1117 for a 1S LiPo:
+   dropout is ~1.1 V typical at 1 A, so it needs ~4.4 V input
+   and falls out of regulation for most of the discharge curve.
+```
+
+Verify the regulator's quiescent current. A 5 mA LDO dominates a sleep budget
+that should be microamps. Measure the sleep current at the battery, not only at
+the MCU.
 
 ### 5V Systems (Arduino UNO/Nano)
 
@@ -302,6 +309,10 @@ Wiring:
 ```
 
 **⚠️ Get module WITH protection (6 pins, not 4 pins)**
+
+**⚠️ Set the charge current for the pack.** The common 1 A default is above 1C
+for packs under 1000 mAh. Change the TP4056 resistor so the charge current is
+about 0.5C, and verify the cell's datasheet.
 
 ### Adafruit PowerBoost 500C/1000C
 
@@ -421,10 +432,12 @@ Runtime: Minutes to hours
 
 ### Ultra-Low Power Beacon
 ```
-Battery: CR2032 or 2x AA
-MCU: ESP32-C3 or ATtiny with deep sleep
+Battery: 2x AA (3V) or 1S LiFePO4 AA
+MCU: ATtiny or nRF52 with deep sleep; ESP32-C3 only with a bulk capacitor,
+     measured radio peaks, and a duty cycle that the cell can support
 No charger needed
 Runtime: Months to years
+Do not use CR2032 with an ESP32: radio peaks collapse the cell voltage.
 ```
 
 ## Quick Selection Table
@@ -435,7 +448,7 @@ Runtime: Months to years
 | ESP32 portable | 18650 | 2600mAh | TP4056 |
 | Wearable | Small LiPo | 500mAh | TP4056 |
 | Robot | 2S LiPo | 2200mAh | Balance |
-| Ultra-low power | CR2032 | 220mAh | None |
+| Ultra-low power | CR2032 | 220mAh | None (ATtiny/nRF52 only, not ESP32) |
 | Solar project | LiFePO4 | 3200mAh | MPPT |
 
 ## Shared Output Contract
