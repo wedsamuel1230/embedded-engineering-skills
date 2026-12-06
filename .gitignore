@@ -25,7 +25,9 @@ sim/**/build/
 !.github/workflows/compile-matrix.yml
 
 # Local Arduino build output inside loop fixtures.
-**/.arduino/
+**/.arduino/*
+!**/.arduino/evidence/
+!**/.arduino/evidence/**
 
 !.github/workflows/embedded-workflows.yml
 
