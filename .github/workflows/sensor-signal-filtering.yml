@@ -63,7 +63,7 @@ jobs:
             git diff --check "${{ github.event.pull_request.base.sha }}...${{ github.sha }}"
           elif [ "${{ github.event_name }}" = "push" ]; then
             before="${{ github.event.before }}"
-            if [ "$before" = "0000000000000000000000000000000000000000" ]; then
+            if [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${before}^{commit}" 2>/dev/null; then
               git diff-tree --check --root --no-commit-id -r "${{ github.sha }}"
             else
               git diff --check "$before" "${{ github.sha }}"
