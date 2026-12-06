@@ -437,7 +437,7 @@ def interactive_mode():
     with open(filename, 'w', encoding='utf-8') as f:
         f.write(readme)
     
-    print(f"\n✓ Generated: {filename}")
+    print(f"\n[ok] Generated: {filename}")
     print(f"  Project: {project.name}")
     print(f"  Board: {project.board}")
 

@@ -1095,7 +1095,7 @@ config.h
         (base_path / ".gitignore").write_text(gitignore, encoding="utf-8")
         files_created.append(".gitignore")
         
-        result = f"✓ Created project: {project_name}\n"
+        result = f"[ok] Created project: {project_name}\n"
         result += f"  Location: {base_path.absolute()}\n"
         result += f"  Type: {proj['name']}\n"
         result += f"  Board: {BOARD_CONFIGS[board]['name']}\n"
