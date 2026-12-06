@@ -1,5 +1,9 @@
 __pycache__/
 *.pyc
+.venv/
+**/.pio/
+**/sdkconfig
+**/sdkconfig.old
 .vscode/
 *.tmp
 .DS_Store
@@ -22,3 +26,12 @@ sim/**/build/
 
 # Local Arduino build output inside loop fixtures.
 **/.arduino/
+
+!.github/workflows/embedded-workflows.yml
+
+.external/
+.build/
+
+# ESP-IDF per-environment generated configurations; keep authored defaults.
+**/sdkconfig.*
+!**/sdkconfig.defaults

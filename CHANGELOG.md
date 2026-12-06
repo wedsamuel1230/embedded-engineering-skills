@@ -1,10 +1,6 @@
-# Changelog
-
 All notable changes to the **embedded-engineering-skills** project are documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-## [1.9.0] - 2026-12-06
+## [2.1.0] - 2026-12-06
 
 ### Added
 
@@ -13,8 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   board, SBC, module, and part.
 - Variant-aware scaffold boards (`esp32c6`, `esp32c3`, `esp32s3`,
   `nano_esp32`) and per-variant environmental/SD pins.
-- Behavioral eval cases, a bilingual check mode, and a full-suite runner.
-- Compile-matrix evidence for UNO and classic ESP32 snippets/projects.
+- Behavioral eval cases, a bilingual check mode, and a batched runner.
+- Compile-matrix evidence for UNO, classic ESP32, and ESP32-C6.
+- Wokwi Tier 3 fixture and refreshed simulation evidence.
 
 ### Changed
 
@@ -23,8 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   existing local config.
 - Soak audit ignores expected `POWERON_RESET`/`SW_RESET` events and reports
   unexpected resets.
-- Battery guidance rejects CR2032 for ESP32 radio loads and flags reverse
-  level-shift risk.
+- Battery guidance rejects CR2032 for ESP32 radio loads, checks C-rate,
+  converter topology, LDO headroom, and reverse level-shift risk.
 
 ### Fixed
 
@@ -32,44 +29,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - TP4056 and AMS1117 part sources.
 - Portable evidence paths and stale board/review counts.
 
-## [Unreleased]
+## 2.0.0 — 2026-10-15
 
-### Added
+- Rename package/provider identities to `embedded-engineering-skills`; preserve
+  existing Arduino-specific skill names and old-repository compatibility notes.
+- Add Zephyr, STM32Cube, Pico SDK and MicroPython workflows and compile fixtures;
+  defer Rust from active routing and metadata.
+- Add six debugging skills and offline ARMv7-M fault-register interpretation.
+- Add seven catalogue folder indexes while preserving portable flat skill discovery.
+- Use portable root manifest presentation plus synchronized provider adapters.
 
-- `scripts/maker_tools.py` with seven executable helpers: project
-  feasibility, pin/wiring export, soak-log audit, self-hosted OTA scaffold,
-  enclosure generation, claim audit, and board selection.
-- `fault-forensics` skill for reset reasons, panic decode, brownout, watchdog,
-  and long-run soak evidence.
-- Wokwi Tier 3 fixture (`sim/esp32-blink`), tiered simulation runner, contract
-  tests, and a token-gated CI workflow.
-- `docs/maker-project-schema.md`, a two-round review synthesis, and example
-  project, claims, and board requirement assets.
+## 1.9.0 — 2026-10-15
 
-### Changed
+- Broader **Embedded Engineering Skills** display name and generated bundled
+  PNG logo; stable repository, plugin and marketplace IDs remain unchanged.
+- Three focused skills for mixed/native build workflows, control deadline
+  design and wireless telemetry; 33 total skills with the original 30 retained.
+- Offline intake and generated-config provenance checks; explicit telemetry
+  trace analysis and host-tested bench-lease teaching fixture.
+- Native ESP-IDF OTA/persistent-schema and desktop-console references under
+  existing owners; source-backed Zephyr, Pico SDK, STM32Cube and Rust routes.
+- Research, BottleSumo lesson capture, three-round Poe Astra grilling,
+  evidence-scoped support/migration docs, negative tests and pinned compile
+  fixtures. Validation results live in the evolution record; no hardware,
+  Windows execution, RF guarantee or release publication is implied.
 
-- The shared evidence contract now names simulation as its own proof stage.
-- `hardware-tdd`, `pin-assignment`, `board-selection`, `enclosure-designer`,
-  `ota-deployment-guardian`, and `arduino-workflow-router` point at the
-  executable helpers.
-- Static simulation checks write `evals/simulation-check.json` so they do not
-  overwrite richer `evals/simulation-results.json` evidence.
 
-### Verification
-
-- 31 skills, 8/8 contract themes, 9 board profiles, 20/20 forward cases, and
-  52 host tests pass.
-- Wokwi T3 passed three times consecutively: static, ESP32 compile, and
-  button scenario.
-- The generated OTA scaffold compiles for ESP32 with
-  `PartitionScheme=min_spiffs` (1,031,892 bytes program, 49,184 bytes RAM).
-- Enclosure SCAD rendering and physical hardware validation remain unverified.
-
-### Fixed
-
-- The sensor-signal-filtering workflow now handles initial branch pushes,
-  where GitHub supplies an all-zero `before` SHA, without passing an invalid
-  symmetric-difference expression to Git.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.8.0] - 2026-08-17
 

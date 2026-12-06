@@ -1,5 +1,5 @@
 {
-  "suite": "arduino-skills",
+  "suite": "embedded-engineering-skills",
   "evaluation_mode": "forward-contract",
   "prompt_count": 20,
   "cases": [

@@ -1,31 +1,39 @@
 ---
 name: fault-forensics
-description: Use when an Arduino, ESP32, Pico, or other embedded device resets, hangs, browns out, panics, or fails after hours or days. Decode reset reasons and backtraces, reproduce with a simulator, audit a soak log, and separate a plausible cause from measured evidence.
+description: Analyze embedded panic logs, Cortex-M fault registers, core dumps, reset reasons and long-run soak failures against the matching firmware ELF. Use when requests involve HardFault, BusFault, UsageFault, panic, brownout, watchdog, hang, or a device that dies after hours; no unsupported CPU decoding.
 metadata:
-  triggers: "reset reason, panic, Guru Meditation, brownout, watchdog, soak test, device dies after a day"
+  triggers: "Fault Forensics, embedded diagnosis, reset reason, panic, Guru Meditation, brownout, watchdog, soak test, device dies after a day"
 ---
 
 # Fault Forensics
 
-Diagnose a device that fails after boot, not a sketch that fails to compile.
-Compile success, a plausible log line, and a photo are separate evidence.
+Read [the shared embedded contract](../../docs/arduino-skill-contract.md) and
+keep source/build, device and physical evidence separate.
 
-## Boundary
+Read [capture and architecture](references/workflow.md). Preserve the original
+log/register dump, reset reason, exact ELF/map, revision, build options and
+architecture before rebooting or rebuilding. Never symbolize against a newer
+binary merely because its filename matches.
 
-Use `arduino-serial-monitor` for ordinary log capture and structured serial
-output. Use this skill when the log contains a reset, panic, watchdog, brownout,
-hang, or a failure that only appears after hours. Use
-`field-power-and-connectivity-triager` when the failure follows the power or
-network path.
+For ARMv7-M Cortex-M3/M4/M7, run the offline
+`uv run scripts/decode_cortex_fault.py CAPTURE.json` on the documented schema. It
+reports set bits, valid fault addresses and unresolved cause. It does not read
+hardware or establish that a stacked PC identifies the initiating instruction.
+Cortex-M0/M0+ and ARMv8-M have different fault facilities; ESP32 Xtensa/RISC-V
+panic formats use the matching vendor decoder instead.
 
-## Intake
+Correlate CFSR/HFSR, stack-frame integrity, EXC_RETURN and the matching ELF.
+Check precise versus imprecise bus errors, failed stack/unstack, and valid
+MMFAR/BFAR bits before treating an address as evidence. A HardFault escalation
+is not a root cause. Use the selected toolchain `addr2line` offline and retain
+its version and unknown-address output.
 
-Record the exact board and revision, framework/core, power source, boot path,
-firmware version, reset reason, panic text, heap samples, watchdog lines, and
-how long the device ran. Keep the build artifact, not only the source, because
-addresses move after a rebuild.
+## Reset and soak failures
 
-## Process
+Use `arduino-serial-monitor` for ordinary capture. Use this path when the log
+contains a reset, panic, watchdog, brownout, hang, or a failure that appears
+only after hours. Use `field-power-and-connectivity-triager` when the failure
+follows the power or network path.
 
 1. Capture a boot-to-failure log with boot identity, reset reason, heap floor,
    brownout, and watchdog lines.
@@ -35,31 +43,28 @@ addresses move after a rebuild.
    python3 scripts/soak_report.py serial.log --min-heap 60000
    ```
 
-   The report fails on unexpected resets, brownouts, panics, watchdog resets, a
-   heap floor, or a missing boot identity.
+   A cold-boot `POWERON_RESET` is not a fault. The report fails on unexpected
+   resets, brownouts, panics, watchdog resets, a heap floor, or a missing boot
+   identity.
 3. Decode a panic with the ELF of the exact build:
    `addr2line -pfiaC -e build/app.elf <pc> ...`. For a flash coredump, use
    `references/esp32-coredump.md` and keep the matching ELF.
-4. Reproduce with a Wokwi scenario before changing code. The public Wokwi
-   recipes cover panic decode, scripted inputs, VCD bus capture, and GDB
-   without a probe: <https://docs.wokwi.com/wokwi-ci/agent-skills>.
-5. Make the failure bite: the failing build must fail the scenario, and the
-   fixed build must pass it. A soak that never failed is not known to detect the
-   bug.
-6. Ask a physical gate for the measurement that only the board can provide:
+4. Reproduce with a Wokwi scenario before changing code. The failing build must
+   fail the scenario, and the fixed build must pass it.
+5. Ask a physical gate for the measurement that only the board can provide:
    rail voltage at boot, reset line, or current peak.
 
-## Evidence
+### Evidence
 
 - boot ID and firmware identity
-- reset reason counts
+- reset reason counts, excluding expected power-on/sw reset
 - minimum heap and sample count
 - brownout and watchdog counts
 - panic text plus decoded source line
 - failing scenario and passing regression scenario
 - physical measurement or explicit `blocked: <reason>`
 
-## Anti-rationalization
+### Anti-rationalization
 
 | Shortcut | Response |
 |---|---|
@@ -76,8 +81,5 @@ addresses move after a rebuild.
 - Heap, brownout, and watchdog claims have log lines.
 - Physical-only claims remain open until measured.
 
-## Shared output contract
-
-Use [the shared Arduino skill contract](../../docs/arduino-skill-contract.md):
-state assumptions, required tools and versions, implementation steps,
-tests/evidence by proof stage, known limitations, and recovery/security notes.
+See [platform coverage](../../docs/platform-support.md) for the exact tested
+combination. A source procedure is not a claim that every target was tested.
