@@ -24,28 +24,28 @@ current checks.
 
 ### Composable Guardrails
 
-Use `board-support` for named-board profile lookup, capabilities, source status,
-identity-contract checks, and exact pin-risk intake. Use `board-selection` before choosing an exact target,
-`pin-assignment` and
-`wiring-safety-check` before wiring, `library-selection` and `memory-budgeting`
-before adding dependencies, `non-blocking-patterns` for timing, and
-`hardware-tdd` plus `embedded-project-loop` when physical evidence is needed.
+Use `hardware-selection-and-layout` for named-board profile lookup, capabilities, source status,
+identity-contract checks, and exact pin-risk intake. Use `hardware-selection-and-layout` before choosing an exact target,
+`hardware-selection-and-layout` and
+`hardware-selection-and-layout` before wiring, `build-and-project-workflow` and `runtime-and-error-diagnostics`
+before adding dependencies, `runtime-and-control` for timing, and
+`quality-and-testing` plus `embedded-project-router` when physical evidence is needed.
 
 ### Recommended Lifecycle Entry
 
-Use `embedded-project-loop` first for any physical, recovery, measurement, or
+Use `embedded-project-router` first for any physical, recovery, measurement, or
 multi-session request. It owns the durable goal, one next todo, append-only
 experiment evidence, rollback boundary, and user-owned physical gate. Continue
-through `arduino-workflow-router` for board, toolchain, wiring, firmware, test,
+through `embedded-project-router` for board, toolchain, wiring, firmware, test,
 and deployment specialists. A heartbeat or compile result never closes a later
 proof stage.
 
 ### 0. Universal Intake And Routing
 
-Before board-dependent advice, resolve a named board through `board-support` or
+Before board-dependent advice, resolve a named board through `hardware-selection-and-layout` or
 record the exact board/revision, MCU, pins,
 memory, peripherals, voltage/current, protocols, framework, toolchain, and
-versions. Use `arduino-workflow-router` when the request crosses firmware,
+versions. Use `embedded-project-router` when the request crosses firmware,
 electronics, power, networking, enclosure, deployment, or maintenance.
 The supported toolchain branches are Arduino IDE, Arduino CLI, PlatformIO, and
 vendor-specific tools; do not merge their commands or compatibility claims.
@@ -262,14 +262,14 @@ All Python automation scripts use **uv** for dependency management:
 
 ```bash
 # List available patterns
-uv run skills/arduino-code-generator/scripts/generate_snippet.py --list
+uv run skills/runtime-and-control/scripts/generate_snippet.py --list
 
 # Generate code
-uv run skills/arduino-code-generator/scripts/generate_snippet.py \
+uv run skills/runtime-and-control/scripts/generate_snippet.py \
     --pattern i2c --board esp32
 
 # Scaffold project
-uv run skills/arduino-project-builder/scripts/scaffold_project.py \
+uv run skills/build-and-project-workflow/scripts/scaffold_project.py \
     --type environmental --board esp32 --name "WeatherStation"
 ```
 

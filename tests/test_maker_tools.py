@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills" / "arduino-workflow-router" / "scripts"))
+sys.path.insert(0, str(ROOT / "skills" / "embedded-project-router" / "scripts"))
 
 import maker_tools as mt  # noqa: E402
 

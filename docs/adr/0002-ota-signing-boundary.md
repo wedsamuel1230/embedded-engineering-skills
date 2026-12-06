@@ -3,7 +3,7 @@
 - Status: accepted
 - Date: 2026-12-06
 - Deciders: Wed, 阿福
-- Related: `skills/ota-deployment-guardian/scripts/scaffold_ota.py`,
+- Related: `skills/connectivity-and-deployment/scripts/scaffold_ota.py`,
   `docs/research/skill-review-2026-12-06.md`
 
 ## Context

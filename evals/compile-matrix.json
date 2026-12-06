@@ -1,86 +1,36 @@
 {
   "suite": "arduino-skills-compile-matrix",
-  "generated_at": "2026-12-06T07:53:52+00:00",
+  "generated_at": "2026-12-06T17:09:22+00:00",
   "targets": [
     {
-      "id": "snippet-i2c-uno",
+      "id": "snippet-i2c-unor4",
       "kind": "snippet",
-      "path": "snippet-i2c-uno",
-      "command": "arduino-cli compile --fqbn arduino:avr:uno --output-dir /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-kjvh3yg4/snippet-i2c-uno-build /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-kjvh3yg4/snippet-i2c-uno",
+      "path": "snippet-i2c-unor4",
+      "command": "arduino-cli compile --fqbn arduino:renesas_uno:minima --output-dir /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-e0a6g52a/snippet-i2c-unor4-build /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-e0a6g52a/snippet-i2c-unor4",
       "exit": 0,
-      "duration_s": 2.9,
+      "duration_s": 6.1,
       "passed": true,
-      "tail": "Sketch uses 4764 bytes (14%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 698 bytes (34%) of dynamic memory, leaving 1350 bytes for local variables. Maximum is 2048 bytes."
+      "tail": "Sketch uses 45848 bytes (17%) of program storage space. Maximum is 262144 bytes.\nGlobal variables use 5096 bytes (15%) of dynamic memory, leaving 27672 bytes for local variables. Maximum is 32768 bytes."
     },
     {
-      "id": "snippet-i2c-esp32",
-      "kind": "snippet",
-      "path": "snippet-i2c-esp32",
-      "command": "arduino-cli compile --fqbn esp32:esp32:esp32 --output-dir /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-kjvh3yg4/snippet-i2c-esp32-build /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-kjvh3yg4/snippet-i2c-esp32",
-      "exit": 0,
-      "duration_s": 28.8,
-      "passed": true,
-      "tail": "Sketch uses 294684 bytes (22%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 23500 bytes (7%) of dynamic memory, leaving 304180 bytes for local variables. Maximum is 327680 bytes."
-    },
-    {
-      "id": "snippet-scheduler-uno",
-      "kind": "snippet",
-      "path": "snippet-scheduler-uno",
-      "command": "arduino-cli compile --fqbn arduino:avr:uno --output-dir /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-kjvh3yg4/snippet-scheduler-uno-build /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-kjvh3yg4/snippet-scheduler-uno",
-      "exit": 0,
-      "duration_s": 2.0,
-      "passed": true,
-      "tail": "Sketch uses 2496 bytes (7%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 213 bytes (10%) of dynamic memory, leaving 1835 bytes for local variables. Maximum is 2048 bytes."
-    },
-    {
-      "id": "project-robot-uno",
+      "id": "project-robot-rp2040",
       "kind": "project",
-      "path": "project-robot-uno",
-      "command": "pio run -d /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-kjvh3yg4/project-robot-uno",
+      "path": "project-robot-rp2040",
+      "command": "pio run -d /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-e0a6g52a/project-robot-rp2040",
       "exit": 0,
-      "duration_s": 7.6,
+      "duration_s": 15.0,
       "passed": true,
-      "tail": "io/build/uno/FrameworkArduino/WInterrupts.c.o\nCompiling .pio/build/uno/FrameworkArduino/WMath.cpp.o\nCompiling .pio/build/uno/FrameworkArduino/WString.cpp.o\nCompiling .pio/build/uno/FrameworkArduino/abi.cpp.o\nCompiling .pio/build/uno/FrameworkArduino/hooks.c.o\nCompiling .pio/build/uno/FrameworkArduino/main.cpp.o\nCompiling .pio/build/uno/FrameworkArduino/new.cpp.o\nCompiling .pio/build/uno/FrameworkArduino/wiring.c.o\nCompiling .pio/build/uno/FrameworkArduino/wiring_analog.c.o\nCompiling .pio/build/uno/FrameworkArduino/wiring_digital.c.o\nCompiling .pio/build/uno/FrameworkArduino/wiring_pulse.S.o\nCompiling .pio/build/uno/FrameworkArduino/wiring_pulse.c.o\nCompiling .pio/build/uno/FrameworkArduino/wiring_shift.c.o\nArchiving .pio/build/uno/libFrameworkArduino.a\nIndexing .pio/build/uno/libFrameworkArduino.a\nLinking .pio/build/uno/firmware.elf\nChecking size .pio/build/uno/firmware.elf\nAdvanced Memory Usage is available via \"PlatformIO Home > Project Inspect\"\nRAM:   [==        ]  16.2% (used 331 bytes from 2048 bytes)\nFlash: [==        ]  17.4% (used 5618 bytes from 32256 bytes)\nBuilding .pio/build/uno/firmware.hex\n========================= [SUCCESS] Took 7.21 seconds ========================="
+      "tail": "-arduino-mbed/cores/arduino/mbed/drivers/include/drivers/Ticker.h:92:10: note: declared here\n   92 |     void attach(F &&func, float t)\n      |          ^~~~~~\n.pio/libdeps/pico/Servo/src/mbed/Servo.cpp: In member function 'void ServoImpl::call()':\n.pio/libdeps/pico/Servo/src/mbed/Servo.cpp:35:80: warning: 'void mbed::TickerBase::attach(F&&, float) [with F = mbed::Callback<void()>]' is deprecated: Pass a chrono duration, not a float second count. For example use `10ms` rather than `0.01f`. [since mbed-os-6.0.0] [-Wdeprecated-declarations]\n   35 |         timeout.attach(mbed::callback(this, &ServoImpl::toggle), duration / 1e6);\n      |                                                                                ^\nIn file included from /Users/wed/.platformio/packages/framework-arduino-mbed/cores/arduino/mbed/mbed.h:84,\n                 from /Users/wed/.platformio/packages/framework-arduino-mbed/cores/arduino/mbed.h:8,\n                 from .pio/libdeps/pico/Servo/src/mbed/Servo.cpp:5:\n/Users/wed/.platformio/packages/framework-arduino-mbed/cores/arduino/mbed/drivers/include/drivers/Ticker.h:92:10: note: declared here\n   92 |     void attach(F &&func, float t)\n      |          ^~~~~~"
     },
     {
-      "id": "project-environmental-esp32",
+      "id": "project-iot-esp32c3",
       "kind": "project",
-      "path": "project-environmental-esp32",
-      "command": "pio run -d /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-kjvh3yg4/project-environmental-esp32",
+      "path": "project-iot-esp32c3",
+      "command": "pio run -d /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-e0a6g52a/project-iot-esp32c3",
       "exit": 0,
-      "duration_s": 22.0,
+      "duration_s": 22.3,
       "passed": true,
-      "tail": "e>: note: this is the location of the previous definition\n<command-line>: warning: \"ESP32\" redefined\n<command-line>: note: this is the location of the previous definition\n<command-line>: warning: \"ESP32\" redefined\n<command-line>: note: this is the location of the previous definition\n<command-line>: warning: \"ESP32\" redefined\n<command-line>: note: this is the location of the previous definition\n<command-line>: warning: \"ESP32\" redefined\n<command-line>: note: this is the location of the previous definition\n<command-line>: warning: \"ESP32\" redefined\n<command-line>: note: this is the location of the previous definition\nTotal image size: 303808 bytes (.bin may be padded larger)\nNote: The reported total sizes may be smaller than those in the technical reference manual due to reserved memory and application configuration. The total flash size available for the application is not included by default, as it cannot be reliably determined due to the presence of other data like the bootloader, partition table, and application partition size. The total external RAM size is not included either, because the amount of RAM connected to the chip is detected at boot and is not known during the build."
-    },
-    {
-      "id": "project-iot-esp32",
-      "kind": "project",
-      "path": "project-iot-esp32",
-      "command": "pio run -d /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-kjvh3yg4/project-iot-esp32",
-      "exit": 0,
-      "duration_s": 30.6,
-      "passed": true,
-      "tail": "e>: note: this is the location of the previous definition\n<command-line>: warning: \"ESP32\" redefined\n<command-line>: note: this is the location of the previous definition\n<command-line>: warning: \"ESP32\" redefined\n<command-line>: note: this is the location of the previous definition\n<command-line>: warning: \"ESP32\" redefined\n<command-line>: note: this is the location of the previous definition\n<command-line>: warning: \"ESP32\" redefined\n<command-line>: note: this is the location of the previous definition\n<command-line>: warning: \"ESP32\" redefined\n<command-line>: note: this is the location of the previous definition\nTotal image size: 938371 bytes (.bin may be padded larger)\nNote: The reported total sizes may be smaller than those in the technical reference manual due to reserved memory and application configuration. The total flash size available for the application is not included by default, as it cannot be reliably determined due to the presence of other data like the bootloader, partition table, and application partition size. The total external RAM size is not included either, because the amount of RAM connected to the chip is detected at boot and is not known during the build."
-    },
-    {
-      "id": "ota-esp32",
-      "kind": "ota",
-      "path": "ota-esp32/ota_github",
-      "command": "arduino-cli compile --fqbn esp32:esp32:esp32:PartitionScheme=min_spiffs --output-dir /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-kjvh3yg4/ota-esp32-build /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-kjvh3yg4/ota-esp32/ota_github",
-      "exit": 0,
-      "duration_s": 48.9,
-      "passed": true,
-      "tail": "Sketch uses 1031908 bytes (52%) of program storage space. Maximum is 1966080 bytes.\nGlobal variables use 49184 bytes (15%) of dynamic memory, leaving 278496 bytes for local variables. Maximum is 327680 bytes."
-    },
-    {
-      "id": "project-iot-esp32c6",
-      "kind": "project",
-      "path": "project-iot-esp32c6",
-      "command": "pio run -d /var/folders/sl/0sb_72c12c9f0x8kkvkjwp5h0000gp/T/compile-matrix-r5wmjpkz/project-iot-esp32c6",
-      "exit": 0,
-      "duration_s": 13.5,
-      "passed": true,
-      "tail": " --flash-mode ${__get_board_flash_mode(__env__)} --flash-freq ${__get_board_f_image(__env__)} --flash-size 8MB --elf-sha256-offset 0xb0 -o \"$TARGET\" \"$SOURCES\"\nBuilding .pio/build/esp32-c6-devkitc-1/firmware.bin\nesptool v5.2.0\nCreating ESP32-C6 image...\nMerged 2 ELF sections.\nSuccessfully created ESP32-C6 image.\nCreating binary \"firmware.factory.bin\" with:\n    Offset   | File\n -  0x0000   | bootloader.bin\n -  0x8000   | partitions.bin\n -  0xe000   | boot_app0.bin\n -  0x10000  | firmware.bin\nSuccessfully created combined binary image.\n========================= [SUCCESS] Took 13.36 seconds =========================\n\nTotal image size: 1023648 bytes (.bin may be padded larger)\nNote: The reported total sizes may be smaller than those in the technical reference manual due to reserved memory and application configuration. The total flash size available for the application is not included by default, as it cannot be reliably determined due to the presence of other data like the bootloader, partition table, and application partition size. The total external RAM size is not included either, because the amount of RAM connected to the chip is detected at boot and is not known during the build."
+      "tail": "--flash-mode ${__get_board_flash_mode(__env__)} --flash-freq ${__get_board_f_image(__env__)} --flash-size 4MB --elf-sha256-offset 0xb0 -o \"$TARGET\" \"$SOURCES\"\nBuilding .pio/build/esp32-c3-devkitc-02/firmware.bin\nesptool v5.2.0\nCreating ESP32-C3 image...\nMerged 2 ELF sections.\nSuccessfully created ESP32-C3 image.\nCreating binary \"firmware.factory.bin\" with:\n    Offset   | File\n -  0x0000   | bootloader.bin\n -  0x8000   | partitions.bin\n -  0xe000   | boot_app0.bin\n -  0x10000  | firmware.bin\nSuccessfully created combined binary image.\n========================= [SUCCESS] Took 22.04 seconds =========================\n\nTotal image size: 1000317 bytes (.bin may be padded larger)\nNote: The reported total sizes may be smaller than those in the technical reference manual due to reserved memory and application configuration. The total flash size available for the application is not included by default, as it cannot be reliably determined due to the presence of other data like the bootloader, partition table, and application partition size. The total external RAM size is not included either, because the amount of RAM connected to the chip is detected at boot and is not known during the build."
     }
   ],
   "passed": true

@@ -1,7 +1,7 @@
 # Maker project schema and tools
 
 One project JSON feeds feasibility, wiring, battery, enclosure, OTA, and claim
-checks. The shared implementation is `skills/arduino-workflow-router/scripts/maker_tools.py`;
+checks. The shared implementation is `skills/embedded-project-router/scripts/maker_tools.py`;
 the other skills carry thin wrappers. They use only the Python standard library.
 
 ## Project JSON
@@ -69,27 +69,27 @@ Rules:
 
 ```bash
 # Planning packet: risks, questions, buy list, next three experiments
-python3 skills/arduino-workflow-router/scripts/feasibility_check.py project.json
+python3 skills/embedded-project-router/scripts/feasibility_check.py project.json
 
 # Pin map, Mermaid netlist, and BOM
-python3 skills/pin-assignment/scripts/plan_wiring.py project.json --format mermaid
-python3 skills/pin-assignment/scripts/plan_wiring.py project.json --output wiring.md
+python3 skills/hardware-selection-and-layout/scripts/plan_wiring.py project.json --format mermaid
+python3 skills/hardware-selection-and-layout/scripts/plan_wiring.py project.json --output wiring.md
 
 # Reliability: reset reasons, heap floor, brownout, watchdog, boot identity
-python3 skills/fault-forensics/scripts/soak_report.py serial.log --min-heap 60000
+python3 skills/fault-and-boot-recovery/scripts/soak_report.py serial.log --min-heap 60000
 
 # Self-hosted OTA scaffold (GitHub Releases, validation callback, rollback)
-python3 skills/ota-deployment-guardian/scripts/scaffold_ota.py \
+python3 skills/connectivity-and-deployment/scripts/scaffold_ota.py \
   --output build/ota --owner OWNER --repo REPO --version 0.1.0
 
 # Enclosure base plus connector cutouts (OpenSCAD)
-python3 skills/enclosure-designer/scripts/enclosure_from_project.py project.json --output build/case
+python3 skills/bom-and-enclosure/scripts/enclosure_from_project.py project.json --output build/case
 
 # Evidence ledger
-python3 skills/hardware-tdd/scripts/claim_audit.py claims.json
+python3 skills/quality-and-testing/scripts/claim_audit.py claims.json
 
 # Source-backed board candidates
-python3 skills/board-selection/scripts/select_board.py requirements.json
+python3 skills/hardware-selection-and-layout/scripts/select_board.py requirements.json
 ```
 
 Exit codes: `0` when the check passes, `1` when it finds a blocker or invalid

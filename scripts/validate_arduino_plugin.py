@@ -20,7 +20,37 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 TRIGGER_QUERIES = ROOT / "evals" / "board-support-trigger-queries.json"
 BASELINE_SKILLS = {
+    "embedded-project-router",
+    "build-and-project-workflow",
+    "quality-and-testing",
+    "runtime-and-control",
+    "connectivity-and-deployment",
+    "power-and-battery-systems",
+    "hardware-selection-and-layout",
+    "bom-and-enclosure",
+    "sensing-and-measurement",
+    "runtime-and-error-diagnostics",
+    "interface-and-bus-debugging",
+    "fault-and-boot-recovery",
+    "documentation-and-diagrams",
     "arduino-cli-skill",
+}
+NEW_SKILLS = {
+    "zephyr-development",
+    "stm32-development",
+    "pico-sdk-development",
+    "micropython-development",
+    "analog-front-end-design",
+    "power-rail-design",
+    "signal-integrity-review",
+    "emc-precompliance",
+    "board-bringup-and-production-test",
+    "safety-hazard-analysis",
+    "secure-update-and-keys",
+    "industrial-fieldbus",
+    "linux-sbc-runtime",
+}
+REMOVED_SKILLS = {
     "arduino-code-generator",
     "arduino-project-builder",
     "arduino-serial-monitor",
@@ -40,19 +70,12 @@ BASELINE_SKILLS = {
     "power-budget-calculator",
     "readme-generator",
     "sensor-calibration-workbench",
-}
-NEW_SKILLS = {
-    "zephyr-development",
-    "stm32-development",
-    "pico-sdk-development",
-    "micropython-development",
     "probe-debugging",
     "fault-forensics",
     "bus-debugging",
     "boot-flash-recovery",
     "memory-timing-debugging",
     "usb-debugging",
-
     "embedded-build-workflow",
     "realtime-control-design",
     "wireless-telemetry",
@@ -67,6 +90,9 @@ NEW_SKILLS = {
     "embedded-project-loop",
     "sensor-signal-filtering",
 }
+SKILL_COUNT = 27
+CONTRACT_EXEMPT = {"embedded-project-router"}
+
 BOARD_FILES = {
     "arduino-uno-r3.md": ("docs.arduino.cc", "microchip.com"),
     "arduino-uno-r4.md": ("docs.arduino.cc",),
@@ -77,6 +103,10 @@ BOARD_FILES = {
     "raspberry-pi-pico-2.md": ("raspberrypi.com", "datasheets.raspberrypi.com"),
     "raspberry-pi-5.md": ("raspberrypi.com", "datasheets.raspberrypi.com"),
     "arduino-uno-q.md": ("docs.arduino.cc",),
+    "esp32-c5-devkitc-1.md": ("docs.espressif.com", "espressif.com"),
+    "esp32-h2-devkitm-1.md": ("docs.espressif.com", "espressif.com"),
+    "esp32-p4x-function-ev-board.md": ("docs.espressif.com", "espressif.com"),
+    "raspberry-pi-cm5.md": ("raspberrypi.com", "datasheets.raspberrypi.com"),
 }
 FRONTMATTER_NAME = re.compile(r"^name:\s*(.+?)\s*$")
 FRONTMATTER_DESCRIPTION = re.compile(r"^description:\s*(.*)$")
@@ -170,7 +200,7 @@ def validate_skill_files(errors: list[str], warnings: list[str]) -> list[str]:
             if resolved is not None and not resolved.is_file() and not resolved.is_dir():
                 errors.append(f"{path.relative_to(ROOT)}: broken reference `{token}`")
 
-        if name != "arduino-workflow-router" and "arduino-skill-contract.md" not in content:
+        if name not in CONTRACT_EXEMPT and "arduino-skill-contract.md" not in content:
             errors.append(f"{path.relative_to(ROOT)}: missing shared contract link")
 
     if len(names) != len(set(names)):
@@ -180,6 +210,14 @@ def validate_skill_files(errors: list[str], warnings: list[str]) -> list[str]:
         errors.append(f"baseline skills missing: {', '.join(sorted(missing))}")
     if not NEW_SKILLS.issubset(set(names)):
         errors.append(f"new skills missing: {', '.join(sorted(NEW_SKILLS - set(names)))}")
+    resurrected = REMOVED_SKILLS & set(names)
+    if resurrected:
+        errors.append(
+            "consolidated skill directory still present: "
+            + ", ".join(sorted(resurrected))
+        )
+    if len(names) != SKILL_COUNT:
+        errors.append(f"expected {SKILL_COUNT} skills, found {len(names)}")
     if "serial-debugging" in set(names):
         errors.append("duplicate serial-debugging skill exists; serial monitor should own this route")
     return names
@@ -292,7 +330,17 @@ def validate_boards(errors: list[str]) -> None:
         errors.append("missing board source ledger: references/boards/source-ledger.md")
     else:
         ledger_text = ledger.read_text(encoding="utf-8")
-        for label in ("Uno R3", "Uno R4", "Classic ESP32", "ESP32-S3", "Pico/Pico W"):
+        for label in (
+            "Uno R3",
+            "Uno R4",
+            "Classic ESP32",
+            "ESP32-S3",
+            "Pico/Pico W",
+            "ESP32-C5 DevKitC-1",
+            "ESP32-H2 DevKitM-1",
+            "ESP32-P4X Function EV Board",
+            "Raspberry Pi CM5",
+        ):
             if label not in ledger_text:
                 errors.append(f"board source ledger missing profile row: {label}")
     if collect_board_reference_errors is None:
@@ -369,10 +417,10 @@ def validate_contract_and_fixtures(errors: list[str]) -> None:
     trigger_queries = load_json(TRIGGER_QUERIES, errors)
     if isinstance(trigger_queries, dict):
         queries = trigger_queries.get("queries")
-        if trigger_queries.get("skill_name") != "board-support":
-            errors.append("board-support trigger corpus has the wrong skill_name")
+        if trigger_queries.get("skill_name") != "hardware-selection-and-layout":
+            errors.append("board trigger corpus has the wrong skill_name")
         if not isinstance(queries, list) or len(queries) < 16:
-            errors.append("board-support trigger corpus needs at least 16 queries")
+            errors.append("board trigger corpus needs at least 16 queries")
         else:
             trigger_ids: set[str] = set()
             positive = 0
@@ -380,13 +428,13 @@ def validate_contract_and_fixtures(errors: list[str]) -> None:
             splits: dict[str, int] = {}
             for query in queries:
                 if not isinstance(query, dict):
-                    errors.append("board-support trigger query must be an object")
+                    errors.append("board trigger query must be an object")
                     continue
                 query_id = query.get("id")
                 if not isinstance(query_id, str) or not query_id:
-                    errors.append("board-support trigger query needs an id")
+                    errors.append("board trigger query needs an id")
                 elif query_id in trigger_ids:
-                    errors.append(f"duplicate board-support trigger query id: {query_id}")
+                    errors.append(f"duplicate board trigger query id: {query_id}")
                 else:
                     trigger_ids.add(query_id)
                 if not isinstance(query.get("query"), str) or not query["query"].strip():
@@ -403,11 +451,11 @@ def validate_contract_and_fixtures(errors: list[str]) -> None:
                 else:
                     splits[split] = splits.get(split, 0) + 1
             if positive < 8 or negative < 8:
-                errors.append("board-support trigger corpus must include at least 8 positive and 8 negative queries")
+                errors.append("board trigger corpus must include at least 8 positive and 8 negative queries")
             if not all(splits.get(split, 0) for split in ("train", "validation")):
-                errors.append("board-support trigger corpus must contain train and validation queries")
+                errors.append("board trigger corpus must contain train and validation queries")
             if trigger_queries.get("status") != "dataset-ready-model-run-pending":
-                errors.append("board-support trigger corpus must declare model-run status")
+                errors.append("board trigger corpus must declare model-run status")
     if not (ROOT / "scripts/resolve_board_profile.py").is_file():
         errors.append("missing deterministic board resolver")
     fixture = ROOT / "evals/fixtures/esp32-buttons-leds.txt"
@@ -436,8 +484,13 @@ def main() -> int:
     validate_manifests(errors)
     validate_boards(errors)
     validate_contract_and_fixtures(errors)
-    if not (ROOT / "skills/arduino-serial-monitor/SKILL.md").read_text(encoding="utf-8").startswith("---\n"):
-        errors.append("serial monitor frontmatter is missing")
+    for serial_owner in ("runtime-and-error-diagnostics",):
+        serial_skill = ROOT / "skills" / serial_owner / "SKILL.md"
+        if not serial_skill.is_file() or not serial_skill.read_text(encoding="utf-8").startswith("---\n"):
+            errors.append(f"{serial_owner} frontmatter is missing")
+    serial_contract = (ROOT / "skills/runtime-and-error-diagnostics/SKILL.md").read_text(encoding="utf-8")
+    if "references/serial-and-runtime-logs.md" not in serial_contract:
+        errors.append("runtime diagnostics must own the serial log reference")
     result = {
         "skills_checked": len(names),
         "baseline_skills_preserved": BASELINE_SKILLS.issubset(set(names)),

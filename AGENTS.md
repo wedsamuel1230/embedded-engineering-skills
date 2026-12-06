@@ -9,7 +9,7 @@ use that port's Python/runtime conventions instead. Keep compile, upload, hardwa
 deployment evidence separate. Do not claim physical success without a user
 provided measurement, log, or photo.
 
-For physical or multi-session work, load `skills/embedded-project-loop/SKILL.md`
+For physical or multi-session work, load `skills/embedded-project-router/SKILL.md`
 first, then use the workflow router for specialist routing.
 
 Provider manifests in `.codex-plugin/`, `.claude-plugin/`, and

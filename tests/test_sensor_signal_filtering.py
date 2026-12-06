@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "skills/sensor-signal-filtering/scripts/filter_benchmark.py"
+SCRIPT = ROOT / "skills/sensing-and-measurement/scripts/filter_benchmark.py"
 sys.path.insert(0, str(SCRIPT.parent))
 
 from filter_benchmark import filter_samples  # noqa: E402

@@ -9,6 +9,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = ROOT / "references" / "parts" / "index.json"
@@ -29,6 +30,45 @@ REQUIRED = (
 )
 CATEGORIES = {"sensor", "power", "interface", "motor", "wireless-module", "sbc", "dev-board", "part"}
 RECOMMENDATIONS = {"recommended", "caution", "legacy"}
+MIN_SOURCES = 2
+MANUFACTURER_HOSTS = (
+    "ti.com",
+    "analog.com",
+    "microchip.com",
+    "st.com",
+    "diodes.com",
+    "bosch-sensortec.com",
+    "sensirion.com",
+    "tdk.com",
+    "invensense.tdk.com",
+    "nordicsemi.com",
+    "espressif.com",
+    "raspberrypi.com",
+    "arduino.cc",
+    "wch-ic.com",
+    "aosmd.com",
+    "ic-fortune.com",
+    "advanced-monolithic.com",
+    "toppwr.com",
+    "mikroe.com",
+)
+TOKEN_RE = re.compile(r"[a-z0-9]+")
+
+
+def manufacturer_host(url: str) -> bool:
+    host = urlparse(url).netloc.lower().split(":", 1)[0]
+    return any(host == allowed or host.endswith("." + allowed) for allowed in MANUFACTURER_HOSTS)
+
+
+def tokens(value: str) -> str:
+    return "".join(TOKEN_RE.findall(value.lower()))
+
+
+def part_number_evidence(part: dict, sources: list[str]) -> bool:
+    candidates = [str(part.get("id", "")), *[str(item) for item in part.get("part_numbers", [])]]
+    haystack = " ".join([part.get("name", ""), *sources])
+    normalized_haystack = tokens(haystack)
+    return any(candidate and tokens(candidate) in normalized_haystack for candidate in candidates)
 
 
 def validate_parts(path: Path = DEFAULT) -> list[str]:
@@ -63,12 +103,21 @@ def validate_parts(path: Path = DEFAULT) -> list[str]:
         if part.get("recommendation") not in RECOMMENDATIONS:
             errors.append(f"{label} has unknown recommendation: {part.get('recommendation')}")
         sources = part.get("sources")
-        if not isinstance(sources, list) or len(sources) < 2:
+        if not isinstance(sources, list) or len(sources) < MIN_SOURCES:
             errors.append(f"{label} needs at least two sources")
         else:
+            https_sources = []
             for source in sources:
                 if not isinstance(source, str) or not source.startswith("https://"):
                     errors.append(f"{label} source must be https: {source!r}")
+                else:
+                    https_sources.append(source)
+            if not any(manufacturer_host(source) for source in https_sources):
+                errors.append(f"{label} needs at least one manufacturer or official semiconductor host")
+            if not part_number_evidence(part, https_sources):
+                errors.append(
+                    f"{label} part number does not appear in any source URL or in the entry name"
+                )
         interfaces = part.get("interface")
         if not isinstance(interfaces, list) or not interfaces:
             errors.append(f"{label} interface must be a non-empty list")

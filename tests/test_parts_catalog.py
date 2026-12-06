@@ -31,6 +31,16 @@ REQUIRED_IDS = {
     "nrf52840",
     "raspberry-pi-5",
     "arduino-uno-q",
+    "ina228",
+    "max17048",
+    "ch224k",
+    "dw01a-fs8205a",
+    "ao3400a",
+    "usblc6-2sc6",
+    "sn65hvd230",
+    "max485",
+    "sht45",
+    "icm-42688-p",
 }
 
 
@@ -49,6 +59,37 @@ class PartsCatalogTests(unittest.TestCase):
             path.write_text(json.dumps(data), encoding="utf-8")
             errors = validate_parts(path)
         self.assertTrue(any("recommended part needs lifecycle and package" in error for error in errors), errors)
+
+    def test_third_party_only_sources_are_rejected(self) -> None:
+        data = json.loads(CATALOG.read_text(encoding="utf-8"))
+        target = next(part for part in data["parts"] if part["id"] == "ina228")
+        target["sources"] = [
+            "https://example.com/blog-post",
+            "https://example.org/review",
+        ]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "parts.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            errors = validate_parts(path)
+        self.assertTrue(
+            any("manufacturer or official semiconductor host" in error for error in errors), errors
+        )
+
+    def test_part_number_must_appear_in_a_source_or_name(self) -> None:
+        data = json.loads(CATALOG.read_text(encoding="utf-8"))
+        target = next(part for part in data["parts"] if part["id"] == "ina228")
+        target["name"] = "Texas Instruments current monitor"
+        target["sources"] = [
+            "https://www.ti.com/product/ina226",
+            "https://www.ti.com/lit/ds/symlink/ina226.pdf",
+        ]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "parts.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            errors = validate_parts(path)
+        self.assertTrue(
+            any("part number does not appear" in error for error in errors), errors
+        )
 
     def test_duplicate_id_is_rejected(self) -> None:
         data = json.loads(CATALOG.read_text(encoding="utf-8"))

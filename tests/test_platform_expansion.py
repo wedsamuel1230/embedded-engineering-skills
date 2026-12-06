@@ -19,7 +19,7 @@ class PlatformTests(unittest.TestCase):
     def test_identity_and_openai_presentation_migrate_together(self):
         manifests=[json.loads((ROOT/p).read_text()) for p in ('plugin.json','.codex-plugin/plugin.json','.claude-plugin/plugin.json','.cursor-plugin/plugin.json')]
         self.assertEqual({m['name'] for m in manifests},{'embedded-engineering-skills'})
-        self.assertEqual({m['version'] for m in manifests},{'2.1.0'})
+        self.assertEqual({m['version'] for m in manifests},{'3.0.0'})
         self.assertNotIn('skills',manifests[0])
         self.assertEqual(manifests[0]['extensions']['com.openai']['interface'],manifests[1]['interface'])
         self.assertLessEqual(len(manifests[1]['interface']['shortDescription']),30)

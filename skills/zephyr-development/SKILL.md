@@ -24,8 +24,8 @@ compiler/linker command. Inspect final generated settings, not only overlays.
 For devicetree failures inspect enabled node status, compatible/binding, pinctrl,
 chosen nodes and aliases. For missing Kconfig dependencies inspect warnings
 and generated `.config`; never force-select a symbol to silence a warning.
-For runtime faults use the matching ELF and `fault-forensics`; for deadlock,
-stack or scheduling evidence use `memory-timing-debugging`. Distinguish Zephyr
+For runtime faults use the matching ELF and `fault-and-boot-recovery`; for deadlock,
+stack or scheduling evidence use `runtime-and-error-diagnostics`. Distinguish Zephyr
 kernel APIs from FreeRTOS primitives.
 
 `west flash`, `west debug`, `west attach`, runner erase and reset can alter or

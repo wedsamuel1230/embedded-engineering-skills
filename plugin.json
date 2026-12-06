@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "embedded-engineering-skills",
-  "version": "2.1.0",
-  "description": "Embedded workflows for Arduino, ESP-IDF, Zephyr, STM32Cube, Pico SDK and MicroPython, with target-specific debugging and explicit evidence.",
+  "version": "3.0.0",
+  "description": "Embedded workflows for Arduino, ESP-IDF, Zephyr, STM32Cube, Pico SDK and MicroPython, covering analog and power design, signal integrity, EMC pre-compliance, fieldbus, safety analysis, secure updates, production test and Linux SBC runtime, with explicit evidence for every claim.",
   "author": {
     "name": "embedded-engineering-skills contributors",
     "url": "https://github.com/wedsamuel1230/embedded-engineering-skills"
@@ -24,14 +24,23 @@
     "stm32",
     "pico-sdk",
     "micropython",
-    "debugging"
+    "debugging",
+    "analog-frontend",
+    "power-rail",
+    "signal-integrity",
+    "emc",
+    "fieldbus",
+    "functional-safety",
+    "secure-boot",
+    "production-test",
+    "embedded-linux"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Embedded Engineering Skills",
-        "shortDescription": "Build and debug embedded",
-        "longDescription": "Embedded workflows for Arduino, ESP-IDF, Zephyr, STM32Cube, Pico SDK and MicroPython, with target-specific debugging and explicit evidence.",
+        "shortDescription": "Design and ship embedded",
+        "longDescription": "Embedded workflows for Arduino, ESP-IDF, Zephyr, STM32Cube, Pico SDK and MicroPython, covering analog and power design, signal integrity, EMC pre-compliance, fieldbus, safety analysis, secure updates, production test and Linux SBC runtime, with explicit evidence for every claim.",
         "developerName": "embedded-engineering-skills contributors",
         "category": "Developer Tools",
         "capabilities": [
@@ -41,9 +50,9 @@
           "Debug"
         ],
         "defaultPrompt": [
-          "Inspect and reproduce this mixed embedded build workflow.",
-          "Design task ownership and timing for this controller.",
-          "Diagnose wireless telemetry freshness and coexistence."
+          "Design an analog front end with an input-referred error budget.",
+          "Check this power rail topology, headroom, and dissipation.",
+          "Prove this firmware update path is signed, rollback-safe, and recoverable."
         ],
         "logo": "./assets/embedded-engineering-logo.png",
         "composerIcon": "./assets/embedded-engineering-logo.png"

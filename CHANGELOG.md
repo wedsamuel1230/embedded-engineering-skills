@@ -1,5 +1,58 @@
 All notable changes to the **embedded-engineering-skills** project are documented in this file.
 
+## [3.0.0] - 2026-12-07
+
+Major release. The skill set moves from 43 symptom-shaped entries to 27 owned
+domains: 18 consolidated from the previous set plus 9 new embedded-engineering
+domains the 2.x line never covered.
+
+### Added
+
+- Nine domain skills with deterministic, standard-library artifacts:
+  `analog-front-end-design` (input-referred error budget),
+  `power-rail-design` (rail topology and headroom),
+  `signal-integrity-review` (critical length and termination),
+  `emc-precompliance` (pre-scan plan and filter start point),
+  `board-bringup-and-production-test` (bring-up and EOL test plan),
+  `safety-hazard-analysis` (FMEA ranking and integrity claim check),
+  `secure-update-and-keys` (control matrix and provisioning checklist),
+  `industrial-fieldbus` (register/DBC lint and RS-485 link budget),
+  `linux-sbc-runtime` (systemd unit and runtime profile lint).
+- Four source-backed board profiles: ESP32-C5-DevKitC-1 v1.2,
+  ESP32-H2-DevKitM-1, ESP32-P4X-Function-EV-Board, and Raspberry Pi CM5 on the
+  CM5 IO Board, with index records, ledger rows, and identity contracts.
+- Ten catalog parts: INA228, MAX17048, CH224K, DW01A + FS8205A, AO3400A,
+  USBLC6-2SC6, SN65HVD230, MAX485, SHT45, ICM-42688-P.
+- Three compile targets: `snippet-i2c-unor4` (Renesas UNO R4 FQBN),
+  `project-robot-rp2040`, and `project-iot-esp32c3`.
+- 3.0 research record and a dated target buy list that names the evidence stage
+  each target unlocks.
+- Parts provenance rules: two https sources, at least one manufacturer host,
+  and the part number present in a source URL or the entry name.
+
+### Changed
+
+- 37 skill directories consolidated into 13 owned domains; the previous bodies
+  are kept as detail references inside their new owner.
+- `embedded-project-router` owns routing, the durable loop, the evidence ledger,
+  and the physical gate; its routing table covers all 27 skills including the
+  nine new domains and their "not this skill" boundaries.
+- Catalog rebuilt as seven job-based categories with 27 entries.
+- Version is `3.0.0` in the root and all three adapter manifests.
+- README is 3.0-first: pain table, domain map with artifacts, consolidation map.
+
+### Removed
+
+- 25 skill directories after their content was merged; no route, script, or
+  reference was dropped without a new owner.
+
+### Verified
+
+`unittest` suite, agent-skill validator, shared-contract validator, plugin
+validator, board-reference validator, parts validator, 29-case forward-contract
+eval run, and the three new compile targets' target definitions. Compile results
+depend on host toolchains and stay separate from the structural pass.
+
 ## [2.1.0] - 2026-12-06
 
 ### Added

@@ -1,6 +1,7 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "discovery": "skills/<name>/SKILL.md",
+  "description": "3.0 discovery surface: 27 skills in seven job-based categories.",
   "categories": [
     {
       "id": "platforms",
@@ -14,77 +15,61 @@
       ]
     },
     {
-      "id": "debugging",
-      "title": "Debugging and recovery",
+      "id": "workflow",
+      "title": "Routing, build and documentation",
       "skills": [
-        "probe-debugging",
-        "fault-forensics",
-        "bus-debugging",
-        "boot-flash-recovery",
-        "memory-timing-debugging",
-        "usb-debugging",
-        "arduino-serial-monitor",
-        "circuit-debugger",
-        "error-message-explainer",
-        "i2c-bringup-diagnostician",
-        "field-power-and-connectivity-triager"
+        "embedded-project-router",
+        "build-and-project-workflow",
+        "documentation-and-diagrams"
       ]
     },
     {
-      "id": "build-and-workflow",
-      "title": "Build, CI and project workflow",
+      "id": "hardware-design",
+      "title": "Hardware, analog and power design",
       "skills": [
-        "embedded-build-workflow",
-        "arduino-workflow-router",
-        "embedded-project-loop",
-        "arduino-project-builder",
-        "library-selection",
-        "code-review-facilitator",
-        "hardware-tdd"
+        "hardware-selection-and-layout",
+        "analog-front-end-design",
+        "power-rail-design",
+        "signal-integrity-review",
+        "emc-precompliance",
+        "industrial-fieldbus"
       ]
     },
     {
-      "id": "runtime-and-connectivity",
-      "title": "Runtime, control and connectivity",
+      "id": "power-safety",
+      "title": "Power, safety and update trust",
       "skills": [
-        "arduino-code-generator",
-        "non-blocking-patterns",
-        "freertos-patterns",
-        "realtime-control-design",
-        "wireless-telemetry",
-        "ota-deployment-guardian"
+        "power-and-battery-systems",
+        "safety-hazard-analysis",
+        "secure-update-and-keys"
       ]
     },
     {
-      "id": "hardware-and-power",
-      "title": "Hardware, boards and power",
+      "id": "runtime-testing",
+      "title": "Runtime, connectivity and testing",
       "skills": [
-        "board-selection",
-        "board-support",
-        "pin-assignment",
-        "wiring-safety-check",
-        "battery-selector",
-        "power-budget-calculator",
-        "bom-generator",
-        "datasheet-interpreter",
-        "enclosure-designer"
+        "runtime-and-control",
+        "connectivity-and-deployment",
+        "quality-and-testing",
+        "board-bringup-and-production-test"
       ]
     },
     {
-      "id": "sensors-and-memory",
-      "title": "Sensors, calibration and memory planning",
+      "id": "diagnostics",
+      "title": "Diagnostics and recovery",
       "skills": [
-        "sensor-calibration-workbench",
-        "sensor-signal-filtering",
-        "memory-budgeting"
+        "runtime-and-error-diagnostics",
+        "interface-and-bus-debugging",
+        "fault-and-boot-recovery",
+        "linux-sbc-runtime"
       ]
     },
     {
-      "id": "documentation",
-      "title": "Documentation and diagrams",
+      "id": "sensing-mechanical",
+      "title": "Sensing, BOM and enclosure",
       "skills": [
-        "readme-generator",
-        "mermaid-diagram-generator"
+        "sensing-and-measurement",
+        "bom-and-enclosure"
       ]
     }
   ]

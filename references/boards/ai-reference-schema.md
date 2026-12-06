@@ -67,12 +67,12 @@ DevKit` label from becoming an unsafe variant assumption.
 5. Treat `capability_tags` as a search hint, not a promise of available pins.
    The profile and exact framework variant decide the physical assignment.
 6. Pass the profile path, exact identity, framework/core, reserved pins, and
-   unresolved gaps to `pin-assignment`, `wiring-safety-check`, or
+   unresolved gaps to the pin plan, wiring safety, or
    `board-selection` as appropriate.
 
 ## Resolution envelope
 
-`board-support` returns a stable handoff before the shared prose sections:
+The owning hardware skill returns a stable handoff before the shared prose sections:
 
 ```yaml
 resolution_status: resolved | needs-disambiguation | unsupported | profile-gap

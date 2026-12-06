@@ -1,28 +1,228 @@
 {
-  "skill_name": "board-support",
+  "skill_name": "hardware-selection-and-layout",
   "evaluation_mode": "model-activation",
   "runs_per_query": 3,
   "status": "dataset-ready-model-run-pending",
   "queries": [
-    {"id": "positive-c3-profile", "split": "train", "query": "Look up the ESP32-C3 DevKitC-02 GPIO map and source status.", "should_trigger": true},
-    {"id": "positive-pico-power", "split": "train", "query": "What pins and power constraints apply to my Pico W with Arduino-Pico?", "should_trigger": true},
-    {"id": "positive-uno-r4-variant", "split": "train", "query": "Is this an Uno R4 WiFi and which default buses and logic level does its board reference document?", "should_trigger": true},
-    {"id": "positive-nano-identity", "split": "train", "query": "Resolve product ABX00083 before assigning pins for my sensor.", "should_trigger": true},
-    {"id": "positive-classic-esp32", "split": "train", "query": "I need the exact board profile and risky GPIOs for a classic ESP32 DevKit.", "should_trigger": true},
-    {"id": "positive-s3-usb", "split": "train", "query": "Which ESP32-S3 DevKit pins are reserved for USB, strapping, flash, or PSRAM?", "should_trigger": true},
-    {"id": "positive-mega-reference", "split": "validation", "query": "Give me the source-backed Arduino Mega 2560 Rev3 peripheral and bus reference.", "should_trigger": true},
-    {"id": "positive-pico-handoff", "split": "validation", "query": "Hand the exact Pico W board constraints to pin assignment for buttons and LEDs.", "should_trigger": true},
-    {"id": "positive-unsupported-board", "split": "validation", "query": "Tell me whether this STM32 Blue Pill is covered by the indexed board references.", "should_trigger": true},
-    {"id": "positive-framework-boundary", "split": "validation", "query": "Does the ESP32-S3 board reference prove my PlatformIO Arduino core build will compile?", "should_trigger": true},
-    {"id": "negative-board-choice", "split": "train", "query": "Which board should I choose for a battery-powered WiFi sensor?", "should_trigger": false, "near_miss_owner": "board-selection"},
-    {"id": "negative-cli-build", "split": "train", "query": "Compile and upload my sketch with Arduino CLI.", "should_trigger": false, "near_miss_owner": "arduino-cli-skill"},
-    {"id": "negative-wiring-level", "split": "train", "query": "Check whether a 5V sensor needs a level shifter before connecting it.", "should_trigger": false, "near_miss_owner": "wiring-safety-check"},
-    {"id": "negative-nonblocking", "split": "train", "query": "Replace delay() with a millis() state machine and debounce the buttons.", "should_trigger": false, "near_miss_owner": "non-blocking-patterns"},
-    {"id": "negative-memory", "split": "train", "query": "Review the SRAM and flash budget of this Arduino sketch.", "should_trigger": false, "near_miss_owner": "memory-budgeting"},
-    {"id": "negative-datasheet", "split": "train", "query": "Extract the electrical limits and timing diagram from this sensor datasheet.", "should_trigger": false, "near_miss_owner": "datasheet-interpreter"},
-    {"id": "negative-battery", "split": "validation", "query": "Calculate battery runtime from this load table and a 2000mAh cell.", "should_trigger": false, "near_miss_owner": "power-budget-calculator"},
-    {"id": "negative-enclosure", "split": "validation", "query": "Design a printable enclosure around this board and display.", "should_trigger": false, "near_miss_owner": "enclosure-designer"},
-    {"id": "negative-serial", "split": "validation", "query": "Filter this captured serial log and highlight watchdog errors.", "should_trigger": false, "near_miss_owner": "arduino-serial-monitor"},
-    {"id": "negative-ota", "split": "validation", "query": "Add signed OTA updates with rollback for the connected device.", "should_trigger": false, "near_miss_owner": "ota-deployment-guardian"}
+    {
+      "id": "positive-c3-profile",
+      "split": "train",
+      "query": "Look up the ESP32-C3 DevKitC-02 GPIO map and source status.",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-pico-power",
+      "split": "train",
+      "query": "What pins and power constraints apply to my Pico W with Arduino-Pico?",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-uno-r4-variant",
+      "split": "train",
+      "query": "Is this an Uno R4 WiFi and which default buses and logic level does its board reference document?",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-nano-identity",
+      "split": "train",
+      "query": "Resolve product ABX00083 before assigning pins for my sensor.",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-classic-esp32",
+      "split": "train",
+      "query": "I need the exact board profile and risky GPIOs for a classic ESP32 DevKit.",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-s3-usb",
+      "split": "train",
+      "query": "Which ESP32-S3 DevKit pins are reserved for USB, strapping, flash, or PSRAM?",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-mega-reference",
+      "split": "validation",
+      "query": "Give me the source-backed Arduino Mega 2560 Rev3 peripheral and bus reference.",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-pico-handoff",
+      "split": "validation",
+      "query": "Hand the exact Pico W board constraints to pin assignment for buttons and LEDs.",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-unsupported-board",
+      "split": "validation",
+      "query": "Tell me whether this STM32 Blue Pill is covered by the indexed board references.",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-framework-boundary",
+      "split": "validation",
+      "query": "Does the ESP32-S3 board reference prove my PlatformIO Arduino core build will compile?",
+      "should_trigger": true
+    },
+    {
+      "id": "negative-board-choice",
+      "split": "train",
+      "query": "Which board should I choose for a battery-powered WiFi sensor?",
+      "should_trigger": false,
+      "near_miss_owner": "board-selection"
+    },
+    {
+      "id": "negative-cli-build",
+      "split": "train",
+      "query": "Compile and upload my sketch with Arduino CLI.",
+      "should_trigger": false,
+      "near_miss_owner": "arduino-cli-skill"
+    },
+    {
+      "id": "negative-wiring-level",
+      "split": "train",
+      "query": "Check whether a 5V sensor needs a level shifter before connecting it.",
+      "should_trigger": false,
+      "near_miss_owner": "wiring-safety-check"
+    },
+    {
+      "id": "negative-nonblocking",
+      "split": "train",
+      "query": "Replace delay() with a millis() state machine and debounce the buttons.",
+      "should_trigger": false,
+      "near_miss_owner": "non-blocking-patterns"
+    },
+    {
+      "id": "negative-memory",
+      "split": "train",
+      "query": "Review the SRAM and flash budget of this Arduino sketch.",
+      "should_trigger": false,
+      "near_miss_owner": "memory-budgeting"
+    },
+    {
+      "id": "negative-datasheet",
+      "split": "train",
+      "query": "Extract the electrical limits and timing diagram from this sensor datasheet.",
+      "should_trigger": false,
+      "near_miss_owner": "datasheet-interpreter"
+    },
+    {
+      "id": "negative-battery",
+      "split": "validation",
+      "query": "Calculate battery runtime from this load table and a 2000mAh cell.",
+      "should_trigger": false,
+      "near_miss_owner": "power-budget-calculator"
+    },
+    {
+      "id": "negative-enclosure",
+      "split": "validation",
+      "query": "Design a printable enclosure around this board and display.",
+      "should_trigger": false,
+      "near_miss_owner": "enclosure-designer"
+    },
+    {
+      "id": "negative-serial",
+      "split": "validation",
+      "query": "Filter this captured serial log and highlight watchdog errors.",
+      "should_trigger": false,
+      "near_miss_owner": "arduino-serial-monitor"
+    },
+    {
+      "id": "negative-ota",
+      "split": "validation",
+      "query": "Add signed OTA updates with rollback for the connected device.",
+      "should_trigger": false,
+      "near_miss_owner": "ota-deployment-guardian"
+    },
+    {
+      "id": "positive-c5-profile",
+      "split": "train",
+      "query": "What are the logic level, ADC, and strapping risks on the ESP32-C5-DevKitC-1 v1.2?",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-h2-profile",
+      "split": "train",
+      "query": "Does the ESP32-H2-DevKitM-1 have Wi-Fi, and which pins can I use for 802.15.4?",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-p4x-profile",
+      "split": "validation",
+      "query": "ESP32-P4X-Function-EV-Board power budget and MIPI connector facts, with sources.",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-cm5-profile",
+      "split": "validation",
+      "query": "Raspberry Pi CM5 on the CM5 IO Board: GPIO logic level, power input, and what stays unverified.",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-analog-chain",
+      "split": "train",
+      "query": "I need a bridge sensor front end with a 20-bit ADC: gain, excitation, and the error budget.",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-rail-topology",
+      "split": "train",
+      "query": "Pick a regulator for 3.3 V at 400 mA from a 12 V supply and tell me the dissipation.",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-signal-integrity",
+      "split": "validation",
+      "query": "Do these 100 mm SPI traces need series termination, and what is the crosstalk risk?",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-emc-plan",
+      "split": "validation",
+      "query": "Plan an EMC pre-scan for a plastic-enclosure RS-485 node before I book the lab.",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-bringup-test",
+      "split": "train",
+      "query": "Write the first-article bring-up and end-of-line test plan for 20 boards.",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-safety-analysis",
+      "split": "train",
+      "query": "Build an FMEA and safe-state design for a motorised valve controller.",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-secure-update",
+      "split": "validation",
+      "query": "Where do I store the signing key, and how do I stop a firmware downgrade?",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-fieldbus",
+      "split": "train",
+      "query": "Define a Modbus register map and RS-485 termination for a 12-node network.",
+      "should_trigger": true
+    },
+    {
+      "id": "positive-sbc-runtime",
+      "split": "validation",
+      "query": "Run this Raspberry Pi sensor daemon unattended with a read-only rootfs and libgpiod.",
+      "should_trigger": true
+    },
+    {
+      "id": "negative-pure-firmware",
+      "split": "train",
+      "query": "Refactor my debounce state machine into non-blocking code.",
+      "should_trigger": false
+    },
+    {
+      "id": "negative-ota-transport",
+      "split": "validation",
+      "query": "My OTA upload fails only when the device is on battery.",
+      "should_trigger": false
+    }
   ]
 }

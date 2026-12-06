@@ -223,7 +223,7 @@ def check_route(case: dict[str, Any]) -> list[dict[str, object]]:
     if not paths_exist:
         return checks
 
-    router_text = skill_text("arduino-workflow-router")
+    router_text = skill_text("embedded-project-router")
     names_are_unique = len(route) == len(set(route))
     checks.append(check("route has no duplicate owners", names_are_unique, repr(route)))
 
@@ -238,13 +238,13 @@ def check_route(case: dict[str, Any]) -> list[dict[str, object]]:
 
 
 def check_trigger_precedence() -> list[dict[str, object]]:
-    path = skill_path("arduino-workflow-router")
+    path = skill_path("embedded-project-router")
     text = path.read_text(encoding="utf-8").lower()
     terms = [
         "## trigger precedence",
         "this router owns",
-        "arduino-project-builder",
-        "board-selection",
+        "build-and-project-workflow",
+        "hardware-selection-and-layout",
         "combined-workflow order",
     ]
     return [check(term, term in text, str(path)) for term in terms]

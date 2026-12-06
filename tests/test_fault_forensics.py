@@ -2,7 +2,7 @@ import importlib.util
 import unittest
 from pathlib import Path
 
-P=Path(__file__).resolve().parents[1]/'skills/fault-forensics/scripts/decode_cortex_fault.py'
+P=Path(__file__).resolve().parents[1]/'skills/fault-and-boot-recovery/scripts/decode_cortex_fault.py'
 spec=importlib.util.spec_from_file_location('fault',P)
 fault=importlib.util.module_from_spec(spec);spec.loader.exec_module(fault)
 

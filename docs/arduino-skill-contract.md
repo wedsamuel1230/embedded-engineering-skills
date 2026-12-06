@@ -26,7 +26,7 @@ the task is more than a small, board-independent explanation.
 
 ## Board Support Reference Contract
 
-Use `skills/board-support/SKILL.md` for named-board lookup and
+Use `skills/hardware-selection-and-layout/SKILL.md` for named-board lookup and
 `references/boards/index.json` as the compact AI discovery surface. Resolve
 `id`, `name`, or `aliases` to exactly one profile, then load the linked Markdown
 profile for detailed facts and its fact-to-source map. The index summary is a
@@ -42,7 +42,7 @@ board-specific advice. Multiple matches are ambiguous; zero matches are
 unsupported until a profile is built from primary sources. Keep
 `physical_status: unverified` until the user supplies board-specific evidence.
 
-`board-support` should emit its machine-readable resolution envelope before the
+`hardware-selection-and-layout` should emit its machine-readable resolution envelope before the
 shared prose sections:
 
 ```yaml
@@ -62,7 +62,7 @@ system, or deployment success.
 
 For pin work, pass the board id, profile path, exact identity, framework/core,
 logic level, reserved/risky pins, usable capabilities, and unresolved gaps to
-`pin-assignment`. Keep logical declaration IDs separate from physical GPIO
+`hardware-selection-and-layout`. Keep logical declaration IDs separate from physical GPIO
 numbers and preserve the raw ordered `constexpr int` convention.
 
 ## Toolchain And Compatibility
@@ -81,7 +81,7 @@ If a command or library is only verified for one toolchain, label it as such.
 Do not silently translate a CLI, PlatformIO, or vendor command into an IDE
 workflow.
 
-For native/mixed projects, `embedded-build-workflow` owns build intake and
+For native/mixed projects, `build-and-project-workflow` owns build intake and
 environment enumeration. Its offline inspection output is not build proof.
 Use separate flash/PSRAM identity and generated-config provenance. Distinguish
 reference-only, build/host-validated and hardware-validated combinations;
@@ -132,7 +132,7 @@ An unverified yes is not evidence.
 
 ## Loop-engine contract
 
-When `embedded-project-loop` is the recommended entry point, maintain a durable
+When `embedded-project-router` is the recommended entry point, maintain a durable
 state object with a goal, one primary metric, correctness gates, hard
 constraints, editable and protected surfaces, baseline, best-known state,
 evaluation method, acceptance rule, rollback method, plateau rule, stop

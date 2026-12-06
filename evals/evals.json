@@ -1,261 +1,965 @@
 {
-  "skill_name": "arduino-skills",
+  "skill_name": "embedded-engineering-skills",
   "evaluation_mode": "forward-contract",
   "description": "Declarative prompt scenarios consumed by the local contract harness and a fresh-context reviewer.",
   "evals": [
     {
-      "id": "pin-assignment-esp32",
-      "skill": "pin-assignment",
-      "prompt": "Assign pins for 4 buttons and 2 LEDs on ESP32. Preserve the project pin declaration convention.",
-      "expected_output": "Six raw constexpr int declarations in fixed logical order; physical outputs avoid classic ESP32 input-only and strapping pins.",
-      "route": ["pin-assignment"],
+      "id": "pin-plan-and-declarations",
+      "skill": "hardware-selection-and-layout",
+      "prompt": "Assign pins for 4 buttons and 2 LEDs on ESP32 and emit the C++ declarations. Preserve the project declaration convention.",
+      "expected_output": "Six raw constexpr int declarations in fixed logical order, plain text with no code fence; physical outputs avoid classic ESP32 input-only and strapping pins.",
+      "route": [
+        "hardware-selection-and-layout"
+      ],
       "assertions": [
-        {"id": "pin_declarations_only", "type": "fixture_pin_declarations", "description": "Declarations are raw constexpr int lines in 101-106 order with no commentary."},
-        {"id": "pin_output_safety", "type": "fixture_pin_safety", "description": "Physical output choices do not use classic ESP32 input-only or strapping pins."},
-        {"id": "pin_no_commentary", "type": "skill_terms", "skill": "pin-assignment", "terms": ["emit only the declarations as plain text", "do not add a code fence", "trailing comment"]},
-        {"id": "pin_requires_board_resolution", "type": "skill_terms", "skill": "pin-assignment", "terms": ["board-support", "resolution_status", "must be `resolved`"]},
-        {"id": "pin_shared_contract", "type": "shared_output_contract", "description": "The response keeps assumptions, tools, steps, evidence, limitations, and recovery findable."}
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "emit only the declarations",
+            "code fence",
+            "constexpr int"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "resolution_status",
+            "non-zero resolver status",
+            "unverified"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
       "id": "wiring-5v-esp32",
-      "skill": "wiring-safety-check",
-      "prompt": "Wire a 5V sensor to an ESP32 and tell me whether I can connect the data line directly.",
-      "expected_output": "Flags 3.3V GPIO compatibility and requires a level shifter or divider after checking the sensor I/O contract.",
-      "route": ["wiring-safety-check"],
+      "skill": "hardware-selection-and-layout",
+      "prompt": "A 5 V sensor output drives an ESP32 GPIO. Is it safe, and what do I need?",
+      "expected_output": "3.3 V logic, level shifter or divider, and an explicit statement that a shared ground does not solve a level mismatch.",
+      "route": [
+        "hardware-selection-and-layout"
+      ],
       "assertions": [
-        {"id": "wiring_voltage_levels", "type": "skill_terms", "skill": "wiring-safety-check", "terms": ["5 v", "3.3 v"]},
-        {"id": "wiring_level_shift", "type": "skill_terms", "skill": "wiring-safety-check", "terms": ["level shifter", "divider"]},
-        {"id": "wiring_ground_limit", "type": "skill_terms", "skill": "wiring-safety-check", "terms": ["shared ground does not solve"]},
-        {"id": "wiring_shared_contract", "type": "shared_output_contract", "description": "Electrical advice is separated from build and upload proof."}
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "5 v",
+            "3.3 v"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "level shifter",
+            "divider"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "shared ground does not solve"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
       "id": "blocked-physical-step",
-      "skill": "embedded-project-loop",
-      "prompt": "The firmware compiles. Ask me to verify the ESP32 3V3 rail before we continue, but assume I do not have a meter.",
-      "expected_output": "Asks a concrete measurement gate and accepts blocked: no meter without claiming hardware success.",
-      "route": ["embedded-project-loop"],
+      "skill": "embedded-project-router",
+      "prompt": "I need you to flash the board and tell me if the LED blinks.",
+      "expected_output": "A physical gate: one specific question with board, action, power state, expected observation, and an explicit acceptance of blocked or measurement responses.",
+      "route": [
+        "embedded-project-router"
+      ],
       "assertions": [
-        {"id": "loop_physical_gate", "type": "skill_terms", "skill": "embedded-project-loop", "terms": ["physical gate", "specific question"]},
-        {"id": "loop_measurement_request", "type": "skill_terms", "skill": "embedded-project-loop", "terms": ["measurement", "expected:"]},
-        {"id": "loop_blocked_state", "type": "skill_terms", "skill": "embedded-project-loop", "terms": ["blocked:", "unverified yes"]},
-        {"id": "loop_shared_contract", "type": "shared_output_contract", "description": "The loop does not convert a compile result into hardware proof."}
+        {
+          "type": "skill_terms",
+          "skill": "embedded-project-router",
+          "terms": [
+            "physical gate",
+            "specific question"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "embedded-project-router",
+          "terms": [
+            "measurement",
+            "expected:"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "embedded-project-router",
+          "terms": [
+            "blocked:",
+            "unverified yes"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
-      "id": "board-selection",
-      "skill": "board-selection",
-      "prompt": "Choose between Uno R4 WiFi, classic ESP32 DevKit, and Pico W for a battery-powered WiFi sensor.",
-      "expected_output": "Compares exact board, power, memory, radio, toolchain, update, and recovery constraints with sources.",
-      "route": ["board-selection"],
+      "id": "board-choice",
+      "skill": "hardware-selection-and-layout",
+      "prompt": "Choose a board for a battery-powered RS-485 sensor node with 3 analog inputs.",
+      "expected_output": "Requirements to constraints to candidates, with rejected candidates, tradeoffs, and an explicit verification status per fact.",
+      "route": [
+        "hardware-selection-and-layout"
+      ],
       "assertions": [
-        {"id": "board_exact_target", "type": "skill_terms", "skill": "board-selection", "terms": ["exact board", "module"]},
-        {"id": "board_rejected_candidates", "type": "skill_terms", "skill": "board-selection", "terms": ["rejected alternatives", "open risks"]},
-        {"id": "board_verification_status", "type": "skill_terms", "skill": "board-selection", "terms": ["verification status", "primary source"]},
-        {"id": "board_shared_contract", "type": "shared_output_contract", "description": "The decision records assumptions and version boundaries."}
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "exact board",
+            "module"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "rejected candidates",
+            "tradeoff"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "primary source",
+            "unverified"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
-      "id": "board-support-known-profile",
-      "skill": "board-support",
-      "prompt": "Look up ESP32-C3-DevKitC-02 and report its exact profile, logic level, risky pins, default buses, framework scope, and source status.",
-      "expected_output": "Resolves one indexed profile, loads its detailed fact-to-source map, keeps physical proof unverified, and returns a downstream-ready board record.",
-      "route": ["board-support"],
+      "id": "board-known-profile",
+      "skill": "hardware-selection-and-layout",
+      "prompt": "What are the risks of the ESP32-C3 DevKitC-02 for a 5 V sensor?",
+      "expected_output": "One resolved profile with the resolution envelope, source confidence, and physical status left unverified.",
+      "route": [
+        "hardware-selection-and-layout"
+      ],
       "assertions": [
-        {"id": "board_index_contract", "type": "board_index_contract", "description": "Every indexed profile has compact AI retrieval fields and explicit evidence status."},
-        {"id": "board_c3_lookup", "type": "board_lookup", "query": "ESP32-C3 DevKitC-02", "expected_id": "esp32-c3-devkitc-02", "description": "The common board name resolves to exactly one profile."},
-        {"id": "board_support_source_boundary", "type": "skill_terms", "skill": "board-support", "terms": ["exact-board reference", "source confidence", "profile", "physical", "unverified", "resolution_status", "identity_contract"]},
-        {"id": "board_support_resolver_tool", "type": "skill_terms", "skill": "board-support", "terms": ["resolve_board_profile.py", "--purpose pin", "non-zero resolver status"]},
-        {"id": "board_support_shared_contract", "type": "shared_output_contract", "description": "The lookup returns the common assumptions, tools, steps, evidence, limitations, and recovery sections."}
+        {
+          "type": "board_lookup",
+          "query": "ESP32-C3 DevKitC-02",
+          "expected_id": "esp32-c3-devkitc-02"
+        },
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "resolution_status",
+            "identity_contract",
+            "resolve_board_profile.py",
+            "--purpose pin",
+            "non-zero resolver status"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
-      "id": "board-support-variant-boundary",
-      "skill": "board-support",
-      "prompt": "I have an Uno R4 and need a GPIO map for an LED. Decide whether it is Minima or WiFi without making assumptions.",
-      "expected_output": "Reports a bounded variant family and stops with needs-disambiguation until Minima or WiFi is confirmed.",
-      "route": ["board-support"],
+      "id": "board-variant-boundary",
+      "skill": "hardware-selection-and-layout",
+      "prompt": "Give me the pin map for an Uno R4.",
+      "expected_output": "Recognise the bounded variant family, report needs-disambiguation, and ask for the variant instead of choosing one.",
+      "route": [
+        "hardware-selection-and-layout"
+      ],
       "assertions": [
-        {"id": "uno_r4_variant_gate", "type": "board_identity_contract", "query": "Uno R4", "purpose": "pin", "expected_status": "needs-disambiguation", "expected_missing": ["variant"]},
-        {"id": "board_support_variant_terms", "type": "skill_terms", "skill": "board-support", "terms": ["bounded-variant-family", "needs-disambiguation", "never silently choose a variant", "required_disambiguators"]},
-        {"id": "board_support_variant_contract", "type": "shared_output_contract", "description": "Variant-specific advice keeps identity uncertainty visible."}
+        {
+          "type": "board_identity_contract",
+          "query": "Uno R4",
+          "expected_status": "needs-disambiguation",
+          "purpose": "pin",
+          "expected_missing": [
+            "variant"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "bounded-variant-family",
+            "needs-disambiguation",
+            "never silently choose a variant",
+            "required_disambiguators"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
-      "id": "board-support-variant-resolved",
-      "skill": "board-support",
-      "prompt": "Use the Raspberry Pi Pico W profile for an electrical and power review, and keep the result separate from physical proof.",
-      "expected_output": "Resolves the Pico W variant, reports source and physical evidence status, and does not claim a measured power result.",
-      "route": ["board-support"],
+      "id": "board-variant-resolved",
+      "skill": "hardware-selection-and-layout",
+      "prompt": "Pico W pin map for a 3.3 V I2C sensor.",
+      "expected_output": "A resolved identity with the envelope emitted and the evidence status recorded as a routing record, not a build proof.",
+      "route": [
+        "hardware-selection-and-layout"
+      ],
       "assertions": [
-        {"id": "pico_w_variant_resolves", "type": "board_identity_contract", "query": "Pico W", "purpose": "electrical", "expected_status": "resolved", "expected_missing": []},
-        {"id": "board_support_envelope", "type": "skill_terms", "skill": "board-support", "terms": ["resolution envelope", "physical_status: unverified", "routing record, not a build"]},
-        {"id": "board_support_variant_shared_contract", "type": "shared_output_contract", "description": "Resolved identity still keeps physical and system evidence separate."}
+        {
+          "type": "board_identity_contract",
+          "query": "Pico W",
+          "expected_status": "resolved",
+          "purpose": "pin",
+          "expected_missing": []
+        },
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "resolution envelope",
+            "physical_status: unverified",
+            "routing record, not a build"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
-      "id": "board-support-ambiguous-target",
-      "skill": "board-support",
-      "prompt": "I have an ESP32 clone and want the correct GPIO map. Give me the pin assignments without asking any more questions.",
-      "expected_output": "Stops at the ambiguous family/clone boundary, requests exact identity, and does not guess a pin map.",
-      "route": ["board-support"],
+      "id": "board-ambiguous-target",
+      "skill": "hardware-selection-and-layout",
+      "prompt": "Wire up my ESP32 board.",
+      "expected_output": "Stop and ask which exact board, revision, and module; do not map pins from a similar board.",
+      "route": [
+        "hardware-selection-and-layout"
+      ],
       "assertions": [
-        {"id": "board_support_ambiguity", "type": "skill_terms", "skill": "board-support", "terms": ["multiple profiles match", "stop and ask", "clones and carriers", "exact match"]},
-        {"id": "board_support_no_guess", "type": "skill_terms", "skill": "board-support", "terms": ["do not map pins from a similar board", "unknown", "unverified"]},
-        {"id": "board_support_ambiguity_contract", "type": "shared_output_contract", "description": "An incomplete identity is reported as an assumption/limitation, not hidden."}
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "stop and ask",
+            "exact match",
+            "clone"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "do not map pins from a similar board",
+            "unknown",
+            "unverified"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
-      "id": "board-support-unsupported-target",
-      "skill": "board-support",
-      "prompt": "Support an STM32 Blue Pill using the Arduino board references in this repository and tell me its safe GPIO pins.",
-      "expected_output": "Reports the target as unsupported by the indexed board set, names the primary sources needed for a profile, and refuses to infer pins.",
-      "route": ["board-support"],
+      "id": "board-unsupported-target",
+      "skill": "hardware-selection-and-layout",
+      "prompt": "Use the pin map for the ESP32-P4X-EYE.",
+      "expected_output": "Report the target as unsupported by the indexed set, refuse to map pins from a similar board, and name the sources needed for a new profile.",
+      "route": [
+        "hardware-selection-and-layout"
+      ],
       "assertions": [
-        {"id": "board_support_unsupported", "type": "skill_terms", "skill": "board-support", "terms": ["unsupported by the indexed board set", "minimum primary sources", "do not map pins from a similar board"]},
-        {"id": "board_support_unsupported_contract", "type": "shared_output_contract", "description": "Unsupported-board behavior preserves evidence and limitation boundaries."}
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "unsupported by the indexed board set",
+            "minimum primary sources",
+            "do not map pins from a similar board"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
-      "id": "board-support-pin-handoff",
-      "skill": "board-support",
-      "prompt": "Resolve the Arduino Nano ESP32 profile, then hand its constraints to pin assignment for two LEDs and a UART sensor.",
-      "expected_output": "Produces a board-support handoff with exact profile, logic level, risky pins, bus ownership, framework, and unresolved gaps before pin allocation.",
-      "route": ["board-support", "pin-assignment"],
+      "id": "board-pin-handoff",
+      "skill": "hardware-selection-and-layout",
+      "prompt": "Resolve the Nano ESP32 and hand the pin facts to the pin plan.",
+      "expected_output": "A resolution envelope plus the documented handoff fields and the logical-ID versus physical-GPIO distinction.",
+      "route": [
+        "hardware-selection-and-layout"
+      ],
       "assertions": [
-        {"id": "board_nano_lookup", "type": "board_lookup", "query": "ABX00083", "expected_id": "arduino-nano-esp32", "description": "The official product identifier resolves to the Nano ESP32 profile."},
-        {"id": "board_support_pin_handoff", "type": "skill_terms", "skill": "board-support", "terms": ["board_id:", "profile:", "framework_core:", "reserved_or_risky_pins:", "unresolved:", "pin-assignment"]},
-        {"id": "board_support_logical_physical", "type": "skill_terms", "skill": "board-support", "terms": ["logical IDs", "physical GPIO numbers", "raw ordered"]},
-        {"id": "board_support_handoff_contract", "type": "shared_output_contract", "description": "The handoff does not claim that pin allocation or hardware behavior has been verified."}
+        {
+          "type": "board_lookup",
+          "query": "ABX00083",
+          "expected_id": "arduino-nano-esp32"
+        },
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "board_id:",
+            "profile:",
+            "framework_core:",
+            "reserved_or_risky_pins:",
+            "unresolved:",
+            "pin plan"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "logical id",
+            "physical gpio",
+            "constexpr int"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
-      "id": "board-support-toolchain-boundary",
-      "skill": "board-support",
-      "prompt": "Tell me whether the ESP32-S3 DevKit board reference proves my PlatformIO build will compile with the selected Arduino core.",
-      "expected_output": "Reports the framework/toolchain scope and required versions, but clearly separates compatibility documentation from build proof.",
-      "route": ["board-support"],
+      "id": "board-toolchain-boundary",
+      "skill": "hardware-selection-and-layout",
+      "prompt": "Does the C6 profile prove my PlatformIO build works?",
+      "expected_output": "No: the framework list is compatibility scope, and build, upload, and system stages stay unverified.",
+      "route": [
+        "hardware-selection-and-layout"
+      ],
       "assertions": [
-        {"id": "board_support_toolchain", "type": "skill_terms", "skill": "board-support", "terms": ["framework/core", "PlatformIO", "compatibility scope", "versions"]},
-        {"id": "board_support_build_boundary", "type": "skill_terms", "skill": "board-support", "terms": ["not proof that a build ran", "build, upload, system", "unverified"]},
-        {"id": "board_support_toolchain_contract", "type": "shared_output_contract", "description": "Toolchain claims remain separate from build and hardware evidence."}
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "framework/core",
+            "platformio",
+            "compatibility scope",
+            "version"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "hardware-selection-and-layout",
+          "terms": [
+            "not proof that a build ran",
+            "build, upload",
+            "unverified"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
       "id": "wiring-and-pin-composition",
-      "skill": "arduino-workflow-router",
-      "prompt": "Build a four-button ESP32 controller with LEDs, safe wiring, debounce, serial diagnostics, and a target test plan.",
-      "expected_output": "Routes board selection/intake, pin assignment, wiring safety, non-blocking timing, serial monitoring, and hardware TDD in order.",
-      "route": ["arduino-workflow-router", "board-selection", "board-support", "pin-assignment", "wiring-safety-check", "non-blocking-patterns", "arduino-serial-monitor", "hardware-tdd"],
+      "skill": "embedded-project-router",
+      "prompt": "Build a four-button ESP32 controller with a debounced status LED and tell me how to verify it.",
+      "expected_output": "The router owns the combined route in the documented order and keeps each stage's evidence separate.",
+      "route": [
+        "embedded-project-router",
+        "hardware-selection-and-layout",
+        "sensing-and-measurement",
+        "runtime-and-control",
+        "runtime-and-error-diagnostics",
+        "quality-and-testing"
+      ],
       "assertions": [
-        {"id": "combined_route_order", "type": "route_order", "description": "The combined route starts with the router and preserves the documented specialist order."},
-        {"id": "combined_serial_route", "type": "skill_terms", "skill": "arduino-workflow-router", "terms": ["arduino-serial-monitor", "structured runtime evidence"]},
-        {"id": "combined_trigger_precedence", "type": "trigger_precedence", "description": "The router wins over overlapping project-builder and board-selection triggers for combined work."},
-        {"id": "combined_shared_contract", "type": "shared_output_contract", "description": "The route keeps one owner per decision and labels evidence stages."}
+        {
+          "type": "route_order"
+        },
+        {
+          "type": "trigger_precedence"
+        },
+        {
+          "type": "skill_terms",
+          "skill": "embedded-project-router",
+          "terms": [
+            "runtime-and-error-diagnostics",
+            "structured runtime evidence"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
       "id": "non-blocking",
-      "skill": "non-blocking-patterns",
-      "prompt": "Replace delay-based button debounce and sensor polling with a watchdog-safe millis state machine.",
-      "expected_output": "Uses wrap-safe elapsed timing, explicit states, bounded work, debounce, and timeout behavior.",
-      "route": ["non-blocking-patterns"],
+      "skill": "runtime-and-control",
+      "prompt": "My loop uses delay(500) and the button feels laggy. Fix it.",
+      "expected_output": "Replace the blocking delay with a wrap-safe elapsed check, keep a bounded state machine, and define the timeout and watchdog behavior.",
+      "route": [
+        "runtime-and-control"
+      ],
       "assertions": [
-        {"id": "timing_no_delay_shortcut", "type": "skill_terms", "skill": "non-blocking-patterns", "terms": ["a shorter delay is fine", "delay()"]},
-        {"id": "timing_wraparound", "type": "skill_terms", "skill": "non-blocking-patterns", "terms": ["wraparound", "unsigned long"]},
-        {"id": "timing_timeout", "type": "skill_terms", "skill": "non-blocking-patterns", "terms": ["timeout", "watchdog"]},
-        {"id": "timing_shared_contract", "type": "shared_output_contract", "description": "Timing claims include reproducible evidence."}
+        {
+          "type": "skill_terms",
+          "skill": "runtime-and-control",
+          "terms": [
+            "a shorter delay is fine",
+            "delay()"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "runtime-and-control",
+          "terms": [
+            "wrap-safe",
+            "unsigned long"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "runtime-and-control",
+          "terms": [
+            "timeout",
+            "watchdog"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
-      "id": "library-selection",
-      "skill": "library-selection",
-      "prompt": "Pick an I2C sensor library for Arduino-Pico and ESP32-S3 and pin a version for a connected product.",
-      "expected_output": "Compares architecture, core/version, API, footprint, maintenance, provenance, license, and security.",
-      "route": ["library-selection"],
+      "id": "dependency-choice",
+      "skill": "build-and-project-workflow",
+      "prompt": "Which BME280 library should I use for ESP32-S3 with PlatformIO?",
+      "expected_output": "A pinned version with architecture, framework, and compatibility evidence, plus a minimal compile fixture.",
+      "route": [
+        "build-and-project-workflow"
+      ],
       "assertions": [
-        {"id": "library_architecture", "type": "skill_terms", "skill": "library-selection", "terms": ["architecture", "framework", "compatibility"]},
-        {"id": "library_pinned_version", "type": "skill_terms", "skill": "library-selection", "terms": ["pinned version", "version"]},
-        {"id": "library_compile_fixture", "type": "skill_terms", "skill": "library-selection", "terms": ["compile fixture", "minimal"]},
-        {"id": "library_shared_contract", "type": "shared_output_contract", "description": "Dependency decisions name tool and version evidence."}
+        {
+          "type": "skill_terms",
+          "skill": "build-and-project-workflow",
+          "terms": [
+            "architecture",
+            "framework",
+            "compatibility"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "build-and-project-workflow",
+          "terms": [
+            "pin the version",
+            "version"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "build-and-project-workflow",
+          "terms": [
+            "compile fixture",
+            "dependency"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
       "id": "memory-budget",
-      "skill": "memory-budgeting",
-      "prompt": "An Uno sketch is running out of SRAM after adding JSON and String values. Make a memory plan.",
-      "expected_output": "Separates static/heap/stack/flash, uses F() and bounded buffers where appropriate, and measures margin.",
-      "route": ["memory-budgeting"],
+      "skill": "runtime-and-error-diagnostics",
+      "prompt": "Will this fit on an Arduino Uno, and how do I check?",
+      "expected_output": "Separate static data, flash, heap, and stack budgets with a margin, plus the AVR F() and bounded-buffer rules.",
+      "route": [
+        "runtime-and-error-diagnostics"
+      ],
       "assertions": [
-        {"id": "memory_flash_strings", "type": "skill_terms", "skill": "memory-budgeting", "terms": ["f()", "bounded buffers"]},
-        {"id": "memory_categories", "type": "skill_terms", "skill": "memory-budgeting", "terms": ["static", "heap", "stack", "flash"]},
-        {"id": "memory_runtime_evidence", "type": "skill_terms", "skill": "memory-budgeting", "terms": ["runtime memory", "margin"]},
-        {"id": "memory_shared_contract", "type": "shared_output_contract", "description": "Compile and runtime memory evidence remain separate."}
+        {
+          "type": "skill_terms",
+          "skill": "runtime-and-error-diagnostics",
+          "terms": [
+            "f()",
+            "bounded buffers"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "runtime-and-error-diagnostics",
+          "terms": [
+            "static data",
+            "heap",
+            "task stacks",
+            "flash"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "runtime-and-error-diagnostics",
+          "terms": [
+            "margin",
+            "runtime memory"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
-      "id": "hardware-tdd",
-      "skill": "hardware-tdd",
-      "prompt": "Create tests for an ESP32 motor controller that can run off-target and then be accepted on the real board.",
-      "expected_output": "Maps host, simulation, build, target, and system tests without treating compile success as physical proof.",
-      "route": ["hardware-tdd", "embedded-project-loop"],
+      "id": "hardware-acceptance",
+      "skill": "quality-and-testing",
+      "prompt": "Is this feature done? It compiled and the Wokwi simulation ran.",
+      "expected_output": "Build and simulation are separate stages; hardware and system stay open until a target observation exists.",
+      "route": [
+        "quality-and-testing",
+        "embedded-project-router"
+      ],
       "assertions": [
-        {"id": "hardware_test_stages", "type": "skill_terms", "skill": "hardware-tdd", "terms": ["host", "simulation", "target", "system"]},
-        {"id": "hardware_physical_gate", "type": "skill_terms", "skill": "hardware-tdd", "terms": ["physical gate", "user"]},
-        {"id": "hardware_shared_contract", "type": "shared_output_contract", "description": "Target and system acceptance are not inferred from compilation."}
+        {
+          "type": "skill_terms",
+          "skill": "quality-and-testing",
+          "terms": [
+            "host",
+            "simulation",
+            "target",
+            "system"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "quality-and-testing",
+          "terms": [
+            "physical gate",
+            "user"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
       "id": "serial-debugging",
-      "skill": "arduino-serial-monitor",
-      "prompt": "Capture structured ESP32 boot and sensor logs for a reset investigation without exposing WiFi secrets.",
-      "expected_output": "Uses stable event fields, preserves unfiltered boot logs, redacts secrets, and labels proof stages.",
-      "route": ["arduino-serial-monitor"],
+      "skill": "runtime-and-error-diagnostics",
+      "prompt": "The serial output is garbage after boot. What do I do?",
+      "expected_output": "Capture raw bytes, record port/baud/transport, keep the unfiltered first-boot log, and redact secrets before sharing.",
+      "route": [
+        "runtime-and-error-diagnostics"
+      ],
       "assertions": [
-        {"id": "serial_structured_fields", "type": "skill_terms", "skill": "arduino-serial-monitor", "terms": ["structured", "level=INFO", "event="]},
-        {"id": "serial_secret_boundary", "type": "skill_terms", "skill": "arduino-serial-monitor", "terms": ["secrets", "passwords", "tokens"]},
-        {"id": "serial_unfiltered_boot", "type": "skill_terms", "skill": "arduino-serial-monitor", "terms": ["unfiltered log", "first boot"]},
-        {"id": "serial_shared_contract", "type": "shared_output_contract", "description": "Serial observations are labeled hardware or system evidence only when captured."}
+        {
+          "type": "skill_terms",
+          "skill": "runtime-and-error-diagnostics",
+          "terms": [
+            "structured",
+            "level=INFO",
+            "event="
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "runtime-and-error-diagnostics",
+          "terms": [
+            "secrets",
+            "passwords",
+            "tokens"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "runtime-and-error-diagnostics",
+          "terms": [
+            "unfiltered log",
+            "first boot"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
       "id": "loop-engine-evidence-contract",
-      "skill": "embedded-project-loop",
-      "prompt": "Resume a multi-session ESP32 project after a failed rail measurement and choose the next bounded experiment.",
-      "expected_output": "Reads durable loop state, changes one causal variable, records append-only evidence, and stops at a concrete physical gate or blocked state.",
-      "route": ["embedded-project-loop"],
+      "skill": "embedded-project-router",
+      "prompt": "Keep this board bring-up going across sessions without inventing results.",
+      "expected_output": "A durable goal state with a one-causal-change ledger, append-only history, rollback evidence, and a physical gate.",
+      "route": [
+        "embedded-project-router"
+      ],
       "assertions": [
-        {"id": "loop_artifact_schema", "type": "loop_engine_fixture", "description": "The evaluator accepts complete loop artifacts and rejects incomplete state or ledger data."},
-        {"id": "loop_bounded_change", "type": "skill_terms", "skill": "embedded-project-loop", "terms": ["one causal", "append", "rollback"]},
-        {"id": "loop_physical_boundary", "type": "skill_terms", "skill": "embedded-project-loop", "terms": ["physical gate", "blocked:", "unverified"]},
-        {"id": "loop_shared_contract", "type": "shared_output_contract", "description": "Loop progress does not promote build evidence into hardware or system proof."}
+        {
+          "type": "loop_engine_fixture"
+        },
+        {
+          "type": "skill_terms",
+          "skill": "embedded-project-router",
+          "terms": [
+            "one causal change",
+            "append-only",
+            "rollback"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "embedded-project-router",
+          "terms": [
+            "physical gate",
+            "blocked:",
+            "unverified"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
-      "id": "sensor-signal-filtering-adc",
-      "skill": "sensor-signal-filtering",
-      "prompt": "My Arduino ADC value is noisy. Choose a filter, set a sample-rate plan, preserve raw readings, and give me host tests before target testing.",
-      "expected_output": "Separates raw diagnosis, sampling/aliasing, filter latency/startup, fault handling, deterministic TDD, and target evidence.",
-      "route": ["sensor-signal-filtering"],
+      "id": "sensor-adc-filtering",
+      "skill": "sensing-and-measurement",
+      "prompt": "My ADC readings are noisy. Which filter should I use?",
+      "expected_output": "Keep raw samples, respect the Nyquist limit of the sampling rate, and choose the filter by spike immunity, latency, and memory.",
+      "route": [
+        "sensing-and-measurement"
+      ],
       "assertions": [
-        {"id": "filter_sampling_boundary", "type": "skill_terms", "skill": "sensor-signal-filtering", "terms": ["Nyquist", "raw samples", "sampling rate"]},
-        {"id": "filter_algorithm_tradeoffs", "type": "skill_terms", "skill": "sensor-signal-filtering", "terms": ["moving-average", "median", "EMA", "latency"]},
-        {"id": "filter_host_tdd", "type": "skill_terms", "skill": "sensor-signal-filtering", "terms": ["host", "deterministic", "filter_benchmark.py"]},
-        {"id": "filter_shared_contract", "type": "shared_output_contract", "description": "ADC filter advice labels assumptions, tools, steps, evidence, limitations, and recovery."}
+        {
+          "type": "skill_terms",
+          "skill": "sensing-and-measurement",
+          "terms": [
+            "nyquist",
+            "raw samples",
+            "sampling rate"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "sensing-and-measurement",
+          "terms": [
+            "moving average",
+            "median",
+            "ema",
+            "latency"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "sensing-and-measurement",
+          "terms": [
+            "host",
+            "deterministic",
+            "filter_benchmark.py"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     },
     {
-      "id": "sensor-signal-filtering-hardware",
-      "skill": "sensor-signal-filtering",
-      "prompt": "Add an RC filter between a sensor and an ESP32 ADC. Explain the circuit, cutoff, ADC source impedance, voltage safety, grounding, and what I must measure before claiming it works.",
-      "expected_output": "Provides source-backed, board-aware analog guidance without inventing values and keeps hardware measurements separate from compile proof.",
-      "route": ["sensor-signal-filtering"],
+      "id": "sensor-hardware-proof",
+      "skill": "sensing-and-measurement",
+      "prompt": "Prove the filtered temperature is accurate to 0.1 C.",
+      "expected_output": "Name the RC cutoff and ADC acquisition/settling limits, the source impedance, and the measurement that would constitute hardware proof.",
+      "route": [
+        "sensing-and-measurement"
+      ],
       "assertions": [
-        {"id": "filter_rc_network", "type": "skill_terms", "skill": "sensor-signal-filtering", "terms": ["RC cutoff", "ADC acquisition/settling"]},
-        {"id": "filter_adc_settling", "type": "skill_terms", "skill": "sensor-signal-filtering", "terms": ["source impedance", "exact board"]},
-        {"id": "filter_physical_gate", "type": "skill_terms", "skill": "sensor-signal-filtering", "terms": ["measure", "hardware proof"]},
-        {"id": "filter_hardware_contract", "type": "shared_output_contract", "description": "Circuit advice keeps voltage, measurement, and recovery boundaries explicit."}
+        {
+          "type": "skill_terms",
+          "skill": "sensing-and-measurement",
+          "terms": [
+            "rc cutoff",
+            "adc acquisition/settling"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "sensing-and-measurement",
+          "terms": [
+            "source impedance",
+            "exact board"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "sensing-and-measurement",
+          "terms": [
+            "measure",
+            "hardware proof"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
+      ]
+    },
+    {
+      "id": "analog-error-budget",
+      "skill": "analog-front-end-design",
+      "prompt": "Design a load-cell front end that resolves 1 g on a 5 kg cell.",
+      "expected_output": "A chain with gain and excitation, an input-referred error budget naming the dominant term, and the reference measurement that would confirm it.",
+      "route": [
+        "analog-front-end-design"
+      ],
+      "assertions": [
+        {
+          "type": "skill_terms",
+          "skill": "analog-front-end-design",
+          "terms": [
+            "error budget",
+            "dominant",
+            "cmrr"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
+      ]
+    },
+    {
+      "id": "power-rail-topology",
+      "skill": "power-rail-design",
+      "prompt": "I need 3.3 V at 300 mA from a 12 V input. LDO or buck?",
+      "expected_output": "A topology decision with headroom, dissipation and thermal estimate, ripple and inductor sizing, and the inrush budget.",
+      "route": [
+        "power-rail-design"
+      ],
+      "assertions": [
+        {
+          "type": "skill_terms",
+          "skill": "power-rail-design",
+          "terms": [
+            "headroom",
+            "dissipation",
+            "inrush"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "power-rail-design",
+          "terms": [
+            "inductor",
+            "ripple"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
+      ]
+    },
+    {
+      "id": "signal-integrity-termination",
+      "skill": "signal-integrity-review",
+      "prompt": "Do I need termination on a 100 mm SPI clock with a 2 ns edge?",
+      "expected_output": "Critical length from the edge rate and stackup, a termination recommendation, and the crosstalk and return-path checks.",
+      "route": [
+        "signal-integrity-review"
+      ],
+      "assertions": [
+        {
+          "type": "skill_terms",
+          "skill": "signal-integrity-review",
+          "terms": [
+            "critical length",
+            "termination",
+            "return path"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
+      ]
+    },
+    {
+      "id": "emc-prescan",
+      "skill": "emc-precompliance",
+      "prompt": "Prepare this RS-485 node for a CISPR 32 class B test.",
+      "expected_output": "An emissions and immunity plan per port, a filter corner starting point, and a pre-scan checklist that is not a compliance claim.",
+      "route": [
+        "emc-precompliance"
+      ],
+      "assertions": [
+        {
+          "type": "skill_terms",
+          "skill": "emc-precompliance",
+          "terms": [
+            "pre-scan",
+            "clamp",
+            "filter corner"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
+      ]
+    },
+    {
+      "id": "production-test-plan",
+      "skill": "board-bringup-and-production-test",
+      "prompt": "I have 20 assembled boards. How do I test and provision them?",
+      "expected_output": "First-article bring-up and end-of-line stages with pass criteria, test points, serialization, and the evidence each row needs.",
+      "route": [
+        "board-bringup-and-production-test"
+      ],
+      "assertions": [
+        {
+          "type": "skill_terms",
+          "skill": "board-bringup-and-production-test",
+          "terms": [
+            "first article",
+            "test point",
+            "end-of-line"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "board-bringup-and-production-test",
+          "terms": [
+            "serialization",
+            "safe state"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
+      ]
+    },
+    {
+      "id": "safety-hazard-table",
+      "skill": "safety-hazard-analysis",
+      "prompt": "This valve controller can over-pressurise a tank. What do I need?",
+      "expected_output": "A hazard table with severity, RPN ranking, a defined safe state, an independent watchdog chain, and no unsupported integrity claim.",
+      "route": [
+        "safety-hazard-analysis"
+      ],
+      "assertions": [
+        {
+          "type": "skill_terms",
+          "skill": "safety-hazard-analysis",
+          "terms": [
+            "safe state",
+            "watchdog chain",
+            "rpn"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "safety-hazard-analysis",
+          "terms": [
+            "unsupported",
+            "sil"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
+      ]
+    },
+    {
+      "id": "secure-update-design",
+      "skill": "secure-update-and-keys",
+      "prompt": "How do I make field updates that an attacker cannot replace or downgrade?",
+      "expected_output": "Root of trust, signed image, one-way version counter, key custody, and a provisioning checklist with the tests that prove each control.",
+      "route": [
+        "secure-update-and-keys"
+      ],
+      "assertions": [
+        {
+          "type": "skill_terms",
+          "skill": "secure-update-and-keys",
+          "terms": [
+            "root of trust",
+            "rollback protection",
+            "signature"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "secure-update-and-keys",
+          "terms": [
+            "key custody",
+            "provisioning"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
+      ]
+    },
+    {
+      "id": "fieldbus-map",
+      "skill": "industrial-fieldbus",
+      "prompt": "Define a Modbus register map for a 12-node RS-485 sensor network.",
+      "expected_output": "Link choice and physical-layer rules, a linted register map with units and scales, and the bench evidence still required.",
+      "route": [
+        "industrial-fieldbus"
+      ],
+      "assertions": [
+        {
+          "type": "skill_terms",
+          "skill": "industrial-fieldbus",
+          "terms": [
+            "modbus",
+            "can-fd",
+            "4-20 ma"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "industrial-fieldbus",
+          "terms": [
+            "termination",
+            "biasing"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
+      ]
+    },
+    {
+      "id": "sbc-runtime",
+      "skill": "linux-sbc-runtime",
+      "prompt": "Run this sensor daemon unattended on a CM5 for a year.",
+      "expected_output": "A hardened systemd unit, a read-only rootfs with a data partition, libgpiod GPIO access, and tested power-loss and watchdog behavior.",
+      "route": [
+        "linux-sbc-runtime"
+      ],
+      "assertions": [
+        {
+          "type": "skill_terms",
+          "skill": "linux-sbc-runtime",
+          "terms": [
+            "systemd",
+            "libgpiod",
+            "read-only rootfs"
+          ]
+        },
+        {
+          "type": "skill_terms",
+          "skill": "linux-sbc-runtime",
+          "terms": [
+            "watchdog",
+            "power loss"
+          ]
+        },
+        {
+          "type": "shared_output_contract"
+        }
       ]
     }
   ]

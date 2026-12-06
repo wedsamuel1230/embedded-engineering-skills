@@ -19,9 +19,9 @@ def load(name, relative):
     return module
 
 
-intake = load("intake", "skills/embedded-build-workflow/scripts/inspect_build.py")
-memory = load("memory", "skills/embedded-build-workflow/scripts/check_memory_config.py")
-trace = load("trace", "skills/wireless-telemetry/scripts/analyze_trace.py")
+intake = load("intake", "skills/build-and-project-workflow/scripts/inspect_build.py")
+memory = load("memory", "skills/build-and-project-workflow/scripts/check_memory_config.py")
+trace = load("trace", "skills/connectivity-and-deployment/scripts/analyze_trace.py")
 
 
 class OfflineIntakeTests(unittest.TestCase):

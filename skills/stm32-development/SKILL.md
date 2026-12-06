@@ -25,8 +25,8 @@ silence a linker failure. Diagnose clock faults through oscillator readiness,
 PLL constraints, bus prescalers, flash latency and error paths for that exact
 MCU/reference manual. Distinguish HAL timeout symptoms from their cause.
 
-Use `probe-debugging` for SWD/probe sessions, `fault-forensics` for Cortex-M
-fault registers and `bus-debugging` for transfers. Do not turn on a conflicting
+Use `fault-and-boot-recovery` for SWD/probe sessions, `fault-and-boot-recovery` for Cortex-M
+fault registers and `interface-and-bus-debugging` for transfers. Do not turn on a conflicting
 peripheral to test a pin on an attached actuator. Deliver the smallest change,
 matching build artifacts and measured-versus-unverified behavior.
 

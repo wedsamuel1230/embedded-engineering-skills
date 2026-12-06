@@ -8,7 +8,7 @@ alwaysApply: false
 ---
 
 Use the canonical `skills/` source. For physical or multi-session work, start
-with `skills/embedded-project-loop/SKILL.md`, then use the workflow router for
+with `skills/embedded-project-router/SKILL.md`, then use the workflow router for
 combined work; otherwise load the narrowest matching skill. Confirm the exact board,
 framework, toolchain, pins, voltage, current, memory, and library versions.
 Keep build, upload, hardware, system, and deployment proof separate. Never

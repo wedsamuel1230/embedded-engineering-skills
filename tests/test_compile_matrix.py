@@ -22,6 +22,9 @@ class CompileMatrixTests(unittest.TestCase):
         self.assertIn("project-robot-uno", matrix.TARGETS)
         self.assertIn("project-iot-esp32", matrix.TARGETS)
         self.assertIn("ota-esp32", matrix.TARGETS)
+        self.assertIn("snippet-i2c-unor4", matrix.TARGETS)
+        self.assertIn("project-robot-rp2040", matrix.TARGETS)
+        self.assertIn("project-iot-esp32c3", matrix.TARGETS)
 
     def test_arduino_target_command_uses_fqbn_and_output_dir(self) -> None:
         target = matrix.TARGETS["snippet-i2c-uno"]
@@ -34,6 +37,26 @@ class CompileMatrixTests(unittest.TestCase):
         target = matrix.TARGETS["project-robot-uno"]
         command = matrix.compile_command("project-robot-uno", target, Path("/tmp/project"), Path("/tmp/build"))
         self.assertEqual(command[:3], ["pio", "run", "-d"])
+
+    def test_new_arduino_target_uses_the_renesas_fqbn(self) -> None:
+        target = matrix.TARGETS["snippet-i2c-unor4"]
+        command = matrix.compile_command("snippet-i2c-unor4", target, Path("/tmp/sketch"), Path("/tmp/build"))
+        self.assertEqual(command[0], "arduino-cli")
+        self.assertIn("arduino:renesas_uno:minima", command)
+
+    def test_new_pio_targets_use_their_own_board_flags(self) -> None:
+        for name, board in (("project-robot-rp2040", "rp2040"), ("project-iot-esp32c3", "esp32c3")):
+            with self.subTest(target=name):
+                target = matrix.TARGETS[name]
+                self.assertEqual(target["board"], board)
+                command = matrix.compile_command(name, target, Path("/tmp/project"), Path("/tmp/build"))
+                self.assertEqual(command[:3], ["pio", "run", "-d"])
+
+    def test_every_target_script_asset_exists(self) -> None:
+        for attribute in ("SNIPPET", "SCAFFOLD", "OTA"):
+            with self.subTest(asset=attribute):
+                path = getattr(matrix, attribute)
+                self.assertTrue(path.is_file(), path)
 
     def test_list_cli(self) -> None:
         completed = subprocess.run(

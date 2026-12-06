@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills" / "arduino-code-generator" / "scripts"))
+sys.path.insert(0, str(ROOT / "skills" / "runtime-and-control" / "scripts"))
 
 import generate_snippet  # noqa: E402
 
@@ -22,6 +22,19 @@ class GeneratedCodeRulesTests(unittest.TestCase):
         self.assertNotIn("delay(", loop)
         self.assertIn("millis()", loop)
         self.assertIn("ARDUINO_ARCH_AVR", code)
+        self.assertIn("ARDUINO_ARCH_RENESAS", code)
+
+    def test_i2c_scan_begin_matches_the_architecture_wire_api(self) -> None:
+        """Renesas Wire has no pin-argument begin(); generating it broke the R4 build."""
+        for board in ("uno", "esp32", "rp2040"):
+            with self.subTest(board=board):
+                code = generate_snippet.generate_snippet("i2c", board)
+                guard = code.split("void setup()", 1)[1].split("scanI2C();", 1)[0]
+                if "Wire.begin(" in guard and "Wire.begin()" not in guard:
+                    self.assertIn(
+                        "ARDUINO_ARCH_RENESAS", guard,
+                        f"{board}: two-argument Wire.begin() without the Renesas guard",
+                    )
 
     def test_generated_environmental_pins_do_not_collide(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
@@ -29,7 +42,7 @@ class GeneratedCodeRulesTests(unittest.TestCase):
             subprocess.run(
                 [
                     sys.executable,
-                    str(ROOT / "skills" / "arduino-project-builder" / "scripts" / "scaffold_project.py"),
+                    str(ROOT / "skills" / "build-and-project-workflow" / "scripts" / "scaffold_project.py"),
                     "--type",
                     "environmental",
                     "--board",
@@ -71,7 +84,7 @@ class GeneratedCodeRulesTests(unittest.TestCase):
                 subprocess.run(
                     [
                         sys.executable,
-                        str(ROOT / "skills" / "arduino-project-builder" / "scripts" / "scaffold_project.py"),
+                        str(ROOT / "skills" / "build-and-project-workflow" / "scripts" / "scaffold_project.py"),
                         "--type",
                         "iot",
                         "--board",
@@ -101,7 +114,7 @@ class GeneratedCodeRulesTests(unittest.TestCase):
             subprocess.run(
                 [
                     sys.executable,
-                    str(ROOT / "skills" / "arduino-project-builder" / "scripts" / "scaffold_project.py"),
+                    str(ROOT / "skills" / "build-and-project-workflow" / "scripts" / "scaffold_project.py"),
                     "--type",
                     "robot",
                     "--board",
@@ -127,7 +140,7 @@ class GeneratedCodeRulesTests(unittest.TestCase):
             subprocess.run(
                 [
                     sys.executable,
-                    str(ROOT / "skills" / "arduino-project-builder" / "scripts" / "scaffold_project.py"),
+                    str(ROOT / "skills" / "build-and-project-workflow" / "scripts" / "scaffold_project.py"),
                     "--type",
                     "iot",
                     "--board",
@@ -155,7 +168,7 @@ class GeneratedCodeRulesTests(unittest.TestCase):
             subprocess.run(
                 [
                     sys.executable,
-                    str(ROOT / "skills" / "arduino-project-builder" / "scripts" / "scaffold_project.py"),
+                    str(ROOT / "skills" / "build-and-project-workflow" / "scripts" / "scaffold_project.py"),
                     "--type",
                     "iot",
                     "--board",

@@ -2,6 +2,8 @@
 
 [All categories](../README.md)
 
+Pinned toolchain branches with their own build fixtures.
+
 | Skill | Entrypoint |
 |---|---|
 | arduino-cli-skill | [SKILL.md](../../skills/arduino-cli-skill/SKILL.md) |

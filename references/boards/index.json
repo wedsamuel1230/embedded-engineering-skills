@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "description": "Source-backed board profiles for board selection and hardware-aware Arduino workflows.",
   "source_policy": "Use the exact board, revision, module suffix, framework, core, and toolchain. Treat product pages as date-checked when no immutable revision is published.",
   "ai_query_contract": "ai-reference-schema.md",
@@ -850,6 +850,307 @@
       "evidence": {
         "source_confidence": "primary-source-backed-with-explicit-gaps",
         "checked": "2026-12-06",
+        "physical_status": "unverified"
+      }
+    },
+    {
+      "id": "esp32-c5-devkitc-1",
+      "name": "ESP32-C5-DevKitC-1 v1.2",
+      "path": "esp32-c5-devkitc-1.md",
+      "ledger_label": "ESP32-C5 DevKitC-1",
+      "status": "source-backed",
+      "frameworks": [
+        "Arduino ESP32",
+        "ESP-IDF"
+      ],
+      "sources": [
+        "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c5/esp32-c5-devkitc-1/user_guide.html",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-c5_datasheet_en.pdf",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c5/api-reference/peripherals/gpio.html"
+      ],
+      "aliases": [
+        "ESP32-C5",
+        "ESP32-C5 DevKitC",
+        "ESP32-C5-DevKitC-1",
+        "C5 DevKit"
+      ],
+      "mcu": "ESP32-C5",
+      "architecture": "single-core 32-bit RISC-V",
+      "logic_level": "3.3 V",
+      "capability_tags": [
+        "adc",
+        "i2c",
+        "pwm",
+        "spi",
+        "uart",
+        "usb",
+        "wifi6",
+        "dual-band-wifi",
+        "ble",
+        "802.15.4",
+        "riscv",
+        "3v3-logic"
+      ],
+      "risk_tags": [
+        "strapping-pins",
+        "usb-jtag-pins",
+        "flash-pins",
+        "module-variant",
+        "dual-band-radio",
+        "clone-variance"
+      ],
+      "identity_scope": "Official ESP32-C5-DevKitC-1 v1.2 with ESP32-C5-WROOM-1 or WROOM-1U; revision, module suffix, and antenna variant must be confirmed.",
+      "identity_contract": {
+        "profile_type": "bounded-variant-family",
+        "variants": [
+          "WROOM-1",
+          "WROOM-1U"
+        ],
+        "required_for_pin_advice": [
+          "devkit_revision",
+          "module_suffix",
+          "flash_population"
+        ],
+        "required_for_electrical_advice": [
+          "devkit_revision",
+          "module_suffix"
+        ]
+      },
+      "toolchains": [
+        "Arduino CLI",
+        "ESP-IDF",
+        "PlatformIO"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-12-07",
+        "physical_status": "unverified"
+      }
+    },
+    {
+      "id": "esp32-h2-devkitm-1",
+      "name": "ESP32-H2-DevKitM-1",
+      "path": "esp32-h2-devkitm-1.md",
+      "ledger_label": "ESP32-H2 DevKitM-1",
+      "status": "source-backed",
+      "frameworks": [
+        "Arduino ESP32",
+        "ESP-IDF"
+      ],
+      "sources": [
+        "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32h2/esp32-h2-devkitm-1/user_guide.html",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-h2-mini-1_mini-1u_datasheet_en.pdf",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-h2_datasheet_en.pdf",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32h2/api-reference/peripherals/gpio.html"
+      ],
+      "aliases": [
+        "ESP32-H2",
+        "ESP32-H2 DevKitM",
+        "ESP32-H2-DevKitM-1",
+        "H2 DevKit"
+      ],
+      "mcu": "ESP32-H2",
+      "architecture": "single-core 32-bit RISC-V",
+      "logic_level": "3.3 V",
+      "capability_tags": [
+        "adc",
+        "i2c",
+        "pwm",
+        "spi",
+        "uart",
+        "usb",
+        "ble",
+        "802.15.4",
+        "thread",
+        "zigbee",
+        "riscv",
+        "3v3-logic"
+      ],
+      "risk_tags": [
+        "no-wifi",
+        "strapping-pins",
+        "usb-jtag-pins",
+        "module-variant",
+        "clone-variance"
+      ],
+      "identity_scope": "Official ESP32-H2-DevKitM-1 with ESP32-H2-MINI-1 or MINI-1U; module variant and antenna must be confirmed. No Wi-Fi radio is present.",
+      "identity_contract": {
+        "profile_type": "bounded-variant-family",
+        "variants": [
+          "MINI-1",
+          "MINI-1U"
+        ],
+        "required_for_pin_advice": [
+          "module_variant",
+          "flash_population"
+        ],
+        "required_for_electrical_advice": [
+          "module_variant"
+        ]
+      },
+      "toolchains": [
+        "Arduino CLI",
+        "ESP-IDF",
+        "PlatformIO"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-12-07",
+        "physical_status": "unverified"
+      }
+    },
+    {
+      "id": "esp32-p4x-function-ev-board",
+      "name": "ESP32-P4X-Function-EV-Board",
+      "path": "esp32-p4x-function-ev-board.md",
+      "ledger_label": "ESP32-P4X Function EV Board",
+      "status": "source-backed",
+      "frameworks": [
+        "ESP-IDF",
+        "Arduino ESP32"
+      ],
+      "sources": [
+        "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-p4_datasheet_en.pdf",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32p4/api-reference/peripherals/gpio.html",
+        "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/index.html"
+      ],
+      "aliases": [
+        "ESP32-P4X",
+        "ESP32-P4X-Function-EV-Board",
+        "P4X EV board",
+        "ESP32-P4 EV board"
+      ],
+      "mcu": "ESP32-P4 with ESP32-C6-MINI-1 radio module",
+      "architecture": "dual-core 32-bit RISC-V plus RISC-V radio co-processor",
+      "logic_level": "3.3 V",
+      "capability_tags": [
+        "adc",
+        "i2c",
+        "pwm",
+        "spi",
+        "uart",
+        "usb",
+        "mipi-csi",
+        "mipi-dsi",
+        "ethernet",
+        "audio",
+        "wifi6",
+        "ble",
+        "riscv",
+        "3v3-logic"
+      ],
+      "risk_tags": [
+        "secure-download-unsupported-v3-1",
+        "host-peripheral-link",
+        "shared-usb-port",
+        "power-budget-display-camera",
+        "psram-population"
+      ],
+      "identity_scope": "Official ESP32-P4X-Function-EV-Board; chip revision v3.1 lacks Secure Download support. Accessory, PSRAM, and flash population must be confirmed.",
+      "identity_contract": {
+        "profile_type": "exact-board",
+        "variants": [],
+        "required_for_pin_advice": [
+          "board_revision",
+          "chip_revision"
+        ],
+        "required_for_electrical_advice": [
+          "board_revision",
+          "chip_revision",
+          "power_supply"
+        ]
+      },
+      "toolchains": [
+        "ESP-IDF",
+        "Arduino CLI",
+        "PlatformIO"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-12-07",
+        "physical_status": "unverified"
+      }
+    },
+    {
+      "id": "raspberry-pi-cm5",
+      "name": "Raspberry Pi Compute Module 5",
+      "path": "raspberry-pi-cm5.md",
+      "ledger_label": "Raspberry Pi CM5",
+      "status": "source-backed",
+      "frameworks": [
+        "Linux",
+        "Python",
+        "C/C++"
+      ],
+      "sources": [
+        "https://datasheets.raspberrypi.com/cm5/cm5-datasheet.pdf",
+        "https://datasheets.raspberrypi.com/cm5/cm5io-datasheet.pdf",
+        "https://www.raspberrypi.com/products/compute-module-5/",
+        "https://www.raspberrypi.com/documentation/computers/compute-module.html"
+      ],
+      "aliases": [
+        "CM5",
+        "CM5 Lite",
+        "Compute Module 5",
+        "CM5IO",
+        "Raspberry Pi CM5"
+      ],
+      "mcu": "Broadcom BCM2712",
+      "architecture": "Arm Cortex-A76 quad-core MPU",
+      "logic_level": "3.3 V",
+      "capability_tags": [
+        "gpio",
+        "i2c",
+        "spi",
+        "uart",
+        "usb",
+        "hdmi",
+        "mipi-csi",
+        "mipi-dsi",
+        "ethernet",
+        "pcie",
+        "emmc",
+        "linux",
+        "3v3-logic"
+      ],
+      "risk_tags": [
+        "linux-not-realtime",
+        "no-adc",
+        "thermal",
+        "usb-c-pd",
+        "sdio-lite-variant",
+        "wireless-jumper",
+        "carrier-specific-pinout"
+      ],
+      "identity_scope": "Raspberry Pi CM5 or CM5 Lite on the official CM5 IO Board; RAM, eMMC, wireless, and carrier revision must be confirmed.",
+      "identity_contract": {
+        "profile_type": "bounded-variant-family",
+        "variants": [
+          "CM5",
+          "CM5 Lite"
+        ],
+        "required_for_pin_advice": [
+          "ram_variant",
+          "storage_variant",
+          "wireless_variant",
+          "carrier_revision"
+        ],
+        "required_for_electrical_advice": [
+          "ram_variant",
+          "power_supply",
+          "carrier_revision"
+        ]
+      },
+      "toolchains": [
+        "Linux",
+        "Python",
+        "C/C++"
+      ],
+      "evidence": {
+        "source_confidence": "primary-source-backed-with-explicit-gaps",
+        "checked": "2026-12-07",
         "physical_status": "unverified"
       }
     }

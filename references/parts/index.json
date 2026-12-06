@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "description": "Curated, source-backed parts and SBC/MPU entries for hardware selection. Facts are datasheet-level; breakout boards add regulators, level shifters, and connectors that must be verified separately.",
   "source_policy": "Every entry names at least two manufacturer or primary datasheet sources. A recommendation requires a lifecycle, package, and explicit verification gaps.",
   "parts": [
@@ -497,6 +497,297 @@
         "ADC reference",
         "sleep current",
         "USB boot and recovery"
+      ]
+    },
+    {
+      "id": "ina228",
+      "name": "Texas Instruments INA228",
+      "category": "sensor",
+      "subtype": "current-voltage-power-monitor",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "2.7-5.5 V supply; bus voltage input up to 85 V",
+      "current": "0.64 mA typical active; 5 uA shutdown",
+      "interface": [
+        "i2c"
+      ],
+      "package": "10-pin VSSOP (DGS)",
+      "notes": "20-bit delta-sigma current/voltage/power/energy monitor with an integrated charge accumulator. The measurement accuracy is set by the external shunt, its Kelvin connection, and the shunt tempco, not by the ADC alone.",
+      "alternatives": [
+        "INA226 for 16-bit and a smaller feature set",
+        "INA219 as a legacy comparison"
+      ],
+      "sources": [
+        "https://www.ti.com/product/INA228",
+        "https://www.ti.com/lit/ds/symlink/ina228.pdf"
+      ],
+      "to_verify": [
+        "shunt value and Kelvin wiring",
+        "I2C address strap",
+        "bus voltage common-mode",
+        "calibration register rounding"
+      ]
+    },
+    {
+      "id": "max17048",
+      "name": "Analog Devices MAX17048",
+      "category": "power",
+      "subtype": "fuel-gauge",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "2.5-4.5 V cell range",
+      "current": "23 uA typical active; 3 uA hibernate",
+      "interface": [
+        "i2c"
+      ],
+      "package": "8-pin TDFN 2 x 2 mm",
+      "notes": "ModelGauge Li-ion state-of-charge gauge with no sense resistor. Accuracy depends on the cell model matching the actual chemistry; a state-of-charge reading is not a capacity measurement unless the design is characterized.",
+      "alternatives": [
+        "MAX17055 for a wider chemistry set and current sensing"
+      ],
+      "sources": [
+        "https://www.analog.com/en/products/max17048.html",
+        "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17048-MAX17049.pdf"
+      ],
+      "to_verify": [
+        "cell model match",
+        "sense resistor absent (this part)",
+        "temperature compensation",
+        "analog.com blocks automated clients; confirm the current datasheet revision in a browser"
+      ]
+    },
+    {
+      "id": "ch224k",
+      "name": "WCH CH224K USB PD sink controller",
+      "category": "power",
+      "subtype": "usb-pd-trigger",
+      "recommendation": "caution",
+      "lifecycle": "active",
+      "voltage": "requests 5/9/12/15/20 V from a USB PD source; part supply 3.3-5.5 V",
+      "current": "sink current set by the source and cable, not by the controller",
+      "interface": [
+        "usb-pd",
+        "gpio"
+      ],
+      "package": "SOP-10 / ESSOP-10",
+      "notes": "Negotiates a fixed PD voltage for bench and product use. It does not make a cable or connector safe for the requested power: the source, the e-marker, and the load current rating still decide.",
+      "alternatives": [
+        "HUSB238 as an alternative sink controller"
+      ],
+      "sources": [
+        "https://www.wch-ic.com/products/CH224.html",
+        "https://www.wch-ic.com/downloads/CH224DS1_PDF.html"
+      ],
+      "to_verify": [
+        "voltage strap configuration",
+        "cable e-marker and current rating",
+        "inrush into the load capacitance",
+        "thermal rise at the requested power"
+      ]
+    },
+    {
+      "id": "dw01a-fs8205a",
+      "name": "Fortune Semiconductor DW01A + FS8205A protected cell",
+      "category": "power",
+      "subtype": "single-cell-protection",
+      "recommendation": "caution",
+      "lifecycle": "mature",
+      "voltage": "single Li-ion cell, over-charge detection around 4.28 V",
+      "current": "protection MOSFET Rds(on) sets the usable discharge current; the DW01A adds a short-circuit delay",
+      "interface": [
+        "discrete"
+      ],
+      "package": "DW01A SOT-23-6; FS8205A TSSOP-8",
+      "notes": "The classic single-cell protection pair found on many inexpensive battery packs. It protects the cell, not the product: over-current thresholds, MOSFET dissipation, and thermal behavior still need checking for the actual load.",
+      "alternatives": [
+        "a protected cell with a documented datasheet",
+        "BQ29700 class protection with published thresholds"
+      ],
+      "sources": [
+        "https://www.ic-fortune.com/upload/Download/DW01A-DS-12_EN.pdf",
+        "https://www.ic-fortune.com/upload/Download/FS8205A-DS-12_EN.pdf"
+      ],
+      "to_verify": [
+        "over-current and short-circuit thresholds",
+        "MOSFET Rds(on) and thermal rise",
+        "charge/discharge path resistance",
+        "protection board quality on the actual assembly"
+      ]
+    },
+    {
+      "id": "ao3400a",
+      "name": "Alpha & Omega Semiconductor AO3400A",
+      "category": "part",
+      "subtype": "n-mosfet-load-switch",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "30 V VDS; gate threshold suitable for 3.3 V logic drive at moderate current",
+      "current": "up to about 5.7 A continuous at 25 C case with adequate copper; far less in a SOT-23 without heatsinking",
+      "interface": [
+        "discrete"
+      ],
+      "package": "SOT-23",
+      "notes": "Common low-side load switch. The datasheet current rating assumes an ideal thermal path; the real limit is the package dissipation and the Rds(on) at the actual gate voltage.",
+      "alternatives": [
+        "AO3400 for a lower threshold variant check",
+        "a dedicated load-switch IC with current limit"
+      ],
+      "sources": [
+        "https://www.aosmd.com/products/mosfets/ao3400a",
+        "https://www.aosmd.com/res/data_sheets/AO3400A.pdf"
+      ],
+      "to_verify": [
+        "Rds(on) at 3.3 V gate drive",
+        "thermal rise in the actual footprint",
+        "flyback/clamp for inductive loads",
+        "inrush with a capacitive load"
+      ]
+    },
+    {
+      "id": "usblc6-2sc6",
+      "name": "STMicroelectronics USBLC6-2SC6",
+      "category": "interface",
+      "subtype": "esd-protection",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "standoff 5.25 V; low clamping for USB full/high speed data lines",
+      "current": "clamping device; line capacitance is the design constraint",
+      "interface": [
+        "usb"
+      ],
+      "package": "SOT-23-6",
+      "notes": "Two-line ESD protection with a low line capacitance intended for USB data. It protects against ESD, not against sustained over-voltage or surge; those need a different part.",
+      "alternatives": [
+        "USBLC6-4SC6 for four lines",
+        "TPD4E05U06 for higher-speed links (verify capacitance)"
+      ],
+      "sources": [
+        "https://www.st.com/en/protections-and-emi-filters/usblc6-2sc6.html",
+        "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+      ],
+      "to_verify": [
+        "line capacitance versus the data rate",
+        "clamp voltage at the ESD level in the test plan",
+        "stub length from connector to part",
+        "st.com blocks some automated clients; confirm the revision in a browser"
+      ]
+    },
+    {
+      "id": "sn65hvd230",
+      "name": "Texas Instruments SN65HVD230",
+      "category": "interface",
+      "subtype": "can-transceiver",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "3.3 V supply; bus pins tolerate the CAN differential range",
+      "current": "roughly 10 mA typical in dominant state, lower in recessive",
+      "interface": [
+        "can"
+      ],
+      "package": "SOIC-8",
+      "notes": "3.3 V CAN transceiver with a slope-control pin for edge-rate/EMI trade-off. It is a classic CAN transceiver, not CAN-FD capable; an FD data phase needs a different part.",
+      "alternatives": [
+        "TCAN332 for a TI 3.3 V alternative",
+        "a CAN-FD transceiver for FD buses"
+      ],
+      "sources": [
+        "https://www.ti.com/product/SN65HVD230",
+        "https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf"
+      ],
+      "to_verify": [
+        "slope-control resistor value for the target bit rate",
+        "120 ohm split termination and bus length",
+        "common-mode range versus node ground difference",
+        "CAN-FD requirement"
+      ]
+    },
+    {
+      "id": "max485",
+      "name": "Analog Devices MAX485",
+      "category": "interface",
+      "subtype": "rs485-transceiver",
+      "recommendation": "caution",
+      "lifecycle": "mature",
+      "voltage": "5 V supply; bus common-mode -7 V to +12 V",
+      "current": "about 300 uA quiescent, higher while driving the bus",
+      "interface": [
+        "rs485",
+        "uart"
+      ],
+      "package": "DIP-8 / SOIC-8",
+      "notes": "The classic 5 V half-duplex RS-485 transceiver with driver-enable control. It is not isolated, has no failsafe bias, and needs an external DE/RE timing plan; a 3.3 V MCU needs level shifting on the logic side.",
+      "alternatives": [
+        "MAX3485 for 3.3 V logic",
+        "an isolated transceiver for long or noisy runs"
+      ],
+      "sources": [
+        "https://www.analog.com/en/products/max485.html",
+        "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX481-MAX491.pdf"
+      ],
+      "to_verify": [
+        "logic-level compatibility with a 3.3 V MCU",
+        "failsafe bias and 120 ohm termination",
+        "DE/RE turnaround timing",
+        "analog.com blocks automated clients; confirm the datasheet revision in a browser"
+      ]
+    },
+    {
+      "id": "sht45",
+      "name": "Sensirion SHT45",
+      "category": "sensor",
+      "subtype": "temperature-humidity",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "1.08-3.6 V supply",
+      "current": "0.4 uA average at one measurement per second; higher during a measurement",
+      "interface": [
+        "i2c"
+      ],
+      "package": "DFN 4-pin 1.5 x 1.5 x 0.5 mm",
+      "notes": "Fourth-generation digital humidity and temperature sensor with a calibrated output and a documented accuracy window. Condensation, dust, and chemical exposure degrade the polymer sensor; the enclosure and filter are part of the measurement.",
+      "alternatives": [
+        "SHT40 for a lower-cost node",
+        "BME280 when pressure is also needed (lower RH accuracy)"
+      ],
+      "sources": [
+        "https://sensirion.com/products/catalog/SHT45/",
+        "https://sensirion.com/media/documents/E0F04247/631EF271/CD_DS_SHT4x_Datasheet_digital.pdf"
+      ],
+      "to_verify": [
+        "supply and pull-up voltage versus the MCU",
+        "measurement interval and self-heating",
+        "protective membrane and enclosure airflow",
+        "condensation recovery procedure"
+      ]
+    },
+    {
+      "id": "icm-42688-p",
+      "name": "TDK InvenSense ICM-42688-P",
+      "category": "sensor",
+      "subtype": "6-axis-imu",
+      "recommendation": "recommended",
+      "lifecycle": "active",
+      "voltage": "1.71-3.6 V supply",
+      "current": "0.88 mA in 6-axis low-noise mode; lower in low-power modes",
+      "interface": [
+        "i2c",
+        "spi"
+      ],
+      "package": "14-pin LGA 2.5 x 3.0 x 0.91 mm",
+      "notes": "Low-noise 6-axis IMU with a FIFO and an on-chip APEX motion engine. Bias and temperature drift still need calibration for absolute orientation; a datasheet noise density is not an attitude accuracy.",
+      "alternatives": [
+        "BMI270 for a lower-power alternative",
+        "ICM-42605 as a similar family member"
+      ],
+      "sources": [
+        "https://invensense.tdk.com/products/motion-tracking/6-axis/icm-42688-p/",
+        "https://invensense.tdk.com/wp-content/uploads/2020/04/ds-000347_icm-42688-p-datasheet.pdf"
+      ],
+      "to_verify": [
+        "SPI mode and clock rate versus the host",
+        "mounting orientation and axis mapping",
+        "bias calibration procedure",
+        "vibration environment and filter settings"
       ]
     }
   ]

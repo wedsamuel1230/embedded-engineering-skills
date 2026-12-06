@@ -42,7 +42,7 @@ class LoopContractTests(unittest.TestCase):
         completed = subprocess.run(
             [
                 sys.executable,
-                str(ROOT / "skills" / "embedded-project-loop" / "scripts" / "validate_loop.py"),
+                str(ROOT / "skills" / "embedded-project-router" / "scripts" / "validate_loop.py"),
                 "--state",
                 str(FIXTURE / "loop-state.json"),
                 "--ledger",

@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills" / "mermaid-diagram-generator" / "scripts"))
+sys.path.insert(0, str(ROOT / "skills" / "documentation-and-diagrams" / "scripts"))
 
 import generate_diagram  # noqa: E402
 
@@ -44,7 +44,7 @@ class ReadmeTests(unittest.TestCase):
             completed = subprocess.run(
                 [
                     sys.executable,
-                    str(ROOT / "skills" / "readme-generator" / "scripts" / "generate_readme.py"),
+                    str(ROOT / "skills" / "documentation-and-diagrams" / "scripts" / "generate_readme.py"),
                     "--scan",
                     str(project),
                     "--output",

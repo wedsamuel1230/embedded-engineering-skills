@@ -11,9 +11,9 @@ toolchain families, and evidence status for fast routing. The Markdown profile
 linked by `path` is still required for detailed pin, bus, memory, current, boot,
 and source claims. Use `scripts/resolve_board_profile.py` for exact lookups;
 do not replace an `identity_contract` boundary with fuzzy matching.
-Use [the board-support skill](../../skills/board-support/SKILL.md) for named
+Use [the hardware selection skill](../../skills/hardware-selection-and-layout/SKILL.md) for named
 board lookup and [the AI reference schema](ai-reference-schema.md) when adding
-or reviewing an index record. Use [board-selection](../../skills/board-selection/SKILL.md)
+or reviewing an index record. Use [the board-choice path](../../skills/hardware-selection-and-layout/SKILL.md)
 when the user is choosing or replacing a board from requirements.
 
 The machine-readable inventory is [index.json](index.json). It is the
@@ -35,6 +35,10 @@ remain the human-readable source of the fact-to-source maps.
 | Raspberry Pi Pico 2 and Pico 2 W | [raspberry-pi-pico-2.md](raspberry-pi-pico-2.md) |
 | Raspberry Pi 5 | [raspberry-pi-5.md](raspberry-pi-5.md) |
 | Arduino UNO Q | [arduino-uno-q.md](arduino-uno-q.md) |
+| ESP32-C5-DevKitC-1 v1.2 | [esp32-c5-devkitc-1.md](esp32-c5-devkitc-1.md) |
+| ESP32-H2-DevKitM-1 | [esp32-h2-devkitm-1.md](esp32-h2-devkitm-1.md) |
+| ESP32-P4X-Function-EV-Board | [esp32-p4x-function-ev-board.md](esp32-p4x-function-ev-board.md) |
+| Raspberry Pi CM5 on CM5 IO Board | [raspberry-pi-cm5.md](raspberry-pi-cm5.md) |
 
 The source and accessibility ledger is [source-ledger.md](source-ledger.md).
 It records the check date, immutable commit pins where a repository is used,

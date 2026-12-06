@@ -2,7 +2,7 @@
 
 `skills/` is the only skill-content source of truth. Provider manifests and
 instruction files are thin adapters; they do not contain copies of `SKILL.md`.
-For physical or multi-session requests, `skills/embedded-project-loop/` is the
+For physical or multi-session requests, `skills/embedded-project-router/` is the
 recommended first skill; it owns durable state and user-provided evidence
 while the router composes the remaining specialists.
 
@@ -20,10 +20,10 @@ To install one self-contained specialist from the repository, use the CLI's
 per-skill path selection:
 
 ```bash
-npx skills add wedsamuel1230/embedded-engineering-skills --skill pin-assignment
+npx skills add wedsamuel1230/embedded-engineering-skills --skill hardware-selection-and-layout
 ```
 
-`board-support`, `board-selection`, `pin-assignment`, `hardware-tdd`,
+`embedded-project-router`, `hardware-selection-and-layout`, `quality-and-testing`,
 `enclosure-designer`, `ota-deployment-guardian`, `fault-forensics`, and the
 workflow router are package-context skills: their contract, index, profiles,
 shared tool, and neighboring skills are intentionally shared resources. Install

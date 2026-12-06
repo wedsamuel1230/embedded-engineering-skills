@@ -9,11 +9,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
-ROUTER = SKILLS_DIR / "arduino-workflow-router" / "SKILL.md"
+ROUTER = SKILLS_DIR / "embedded-project-router" / "SKILL.md"
 CONTRACT = ROOT / "docs" / "arduino-skill-contract.md"
 BOARD_PROFILE = ROOT / "docs" / "board-support" / "board-profile-template.md"
-RECOVERY = SKILLS_DIR / "arduino-workflow-router" / "references" / "failure-recovery.md"
-SECURITY = SKILLS_DIR / "arduino-workflow-router" / "references" / "connected-device-security.md"
+RECOVERY = SKILLS_DIR / "embedded-project-router" / "references" / "failure-recovery.md"
+SECURITY = SKILLS_DIR / "embedded-project-router" / "references" / "connected-device-security.md"
 
 
 def read(path: Path) -> str:

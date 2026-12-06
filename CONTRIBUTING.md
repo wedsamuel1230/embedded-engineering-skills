@@ -9,7 +9,7 @@ Thank you for your interest in contributing to Arduino Skills! This repository p
 
 **Understand the Skill Framework:**
 - [README.md](README.md#how-skills-work) — Skill structure and Agent Skills
-- Examine an existing skill folder (for example, `skills/battery-selector/`) for reference
+- Examine an existing skill folder (for example, `skills/power-and-battery-systems/`) for reference
 - [docs/plugin-distribution.md](docs/plugin-distribution.md) — Host packaging and install commands
 
 **Use the creator guidance when changing the skill surface:**
@@ -78,8 +78,8 @@ protocols, host, and versions before giving implementation advice. Support
 Arduino IDE, Arduino CLI, PlatformIO, or vendor-specific tools only when the
 branch and compatibility boundary are explicit.
 For combined firmware, electronics, power, networking, enclosure, or deployment
-work, start with `embedded-project-loop` when the task is physical or spans
-sessions, then use `arduino-workflow-router` and load specialists on demand.
+work, start with `embedded-project-router` when the task is physical or spans
+sessions, then use `embedded-project-router` and load specialists on demand.
 
 Every response must distinguish build, upload, hardware, system, and
 deployment proof. Include assumptions, required tools and versions,
@@ -95,11 +95,11 @@ validate every host surface. The supported install paths are documented in
 [docs/plugin-distribution.md](docs/plugin-distribution.md), including:
 
 - `npx skills add wedsamuel1230/arduino-skills` for the complete shared tree
-- `npx skills add wedsamuel1230/arduino-skills --skill pin-assignment` for one skill
+- `npx skills add wedsamuel1230/embedded-engineering-skills --skill hardware-selection-and-layout` for one skill
 - the local Codex, Claude Code, and Cursor plugin adapters
 
 Do not add a second skill when an existing skill already owns the trigger. For
-example, structured serial runtime debugging belongs to `arduino-serial-monitor`.
+example, structured serial runtime debugging belongs to `runtime-and-error-diagnostics`.
 Record deliberate deduplication or host-schema conflicts in `CHANGELOG.md`.
 
 ### 3. Checklist Before Submitting
@@ -126,7 +126,7 @@ Record deliberate deduplication or host-schema conflicts in `CHANGELOG.md`.
 - [ ] Build, upload, hardware, and system evidence are labeled separately
 - [ ] Recovery path is documented for upload, boot, power, or firmware faults
 - [ ] Platform and toolchain support boundaries are clear in SKILL.md
-- [ ] Physical or multi-session workflows use `embedded-project-loop` as the
+- [ ] Physical or multi-session workflows use `embedded-project-router` as the
       first entry and preserve one next todo plus an evidence gate
 
 **Scripts (If Included):**

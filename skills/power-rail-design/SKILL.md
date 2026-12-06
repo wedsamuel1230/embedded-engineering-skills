@@ -1,0 +1,90 @@
+---
+name: power-rail-design
+description: Own regulator topology, ripple, inductor choice, inrush, ORing, dissipation, and rail protection for embedded boards. Use when a design needs a buck, boost, LDO, or power mux decision, a ripple or thermal check, or protection against inrush and reverse current.
+license: MIT
+metadata:
+  version: 3.0.0
+  triggers:
+    - buck, boost, or LDO for this rail
+    - regulator ripple, inductor, or capacitor sizing
+    - inrush or soft-start
+    - rail ORing or power mux
+    - regulator overheating or dropout
+    - reverse current and protection diodes
+---
+
+# Power Rail Design
+
+A rail is a set of numbers that must all hold at once: input range, output
+tolerance, load step, ripple, dissipation, inrush, and fault behavior. Sizing any
+one of them alone produces a board that works until the load changes.
+
+Read `../../docs/arduino-skill-contract.md` first. `power-and-battery-systems`
+sizes the source and the load; this skill turns that into a regulator design.
+
+## Decide the topology
+
+| Input vs output | Topology | First questions |
+|---|---|---|
+| Vin always above Vout, small drop, low current | LDO | Headroom at peak current, dissipation, quiescent current |
+| Vin above Vout, more than ~0.5 W dissipated | Buck | Switching frequency, inductor saturation, layout loop area |
+| Vin below Vout | Boost | Input current at low Vin, startup into load, output disconnect |
+| Vin can be either side | Buck-boost / SEPIC | Mode transition behavior, output ripple |
+| Two sources, one rail | Ideal-diode ORing or power mux | Reverse conduction, priority, switchover transient |
+
+```bash
+python3 scripts/rail_calculator.py --example ldo
+python3 scripts/rail_calculator.py --example buck
+python3 scripts/rail_calculator.py --input rail.json
+```
+
+The calculator prints headroom and dropout comparison, worst-case dissipation and
+junction estimate, buck duty and ripple, and inrush energy, with the formula used
+for each. It is a first-order estimate, not a thermal simulation.
+
+## Rules that decide whether it works
+
+- **LDO headroom is a peak-current property.** Check dropout at the maximum load
+  and the minimum input, including input ripple and connector drop.
+- **Dissipation is thermal.** `(Vin - Vout) × I` at the worst case, multiplied by
+  the real board's thermal resistance; a 3.3 V rail from 12 V at 300 mA is 2.6 W
+  in a SOT-23.
+- **Inductor saturation, not inductance alone.** The ripple current peak must stay
+  below saturation at the maximum load and the maximum input.
+- **Loop area is the layout.** Input capacitor, switch node, and inductor ground
+  return must be a small loop; a good schematic with a bad loop radiates.
+- **Inrush is a capacitor problem.** `E = ½CV²` into the load capacitance plus the
+  source's ESR sets the peak; add soft-start or a series element rather than a
+  bigger regulator.
+- **Protection is explicit.** Reverse polarity, over-voltage clamp, and current
+  limit are separate parts, and each has its own voltage drop at the load.
+
+## Fault behavior
+
+Define before layout: what happens on short circuit, on input loss, on reverse
+feed from a battery, and on a hot-plug event. A rail that browns out the MCU
+during a radio burst is a design defect, not a firmware bug — see
+`power-and-battery-systems` for the measurement path.
+
+## Not this skill
+
+- Not `power-and-battery-systems`: that skill owns chemistry, runtime budgets,
+  and field power triage.
+- Not `analog-front-end-design`: that skill owns reference and excitation
+  accuracy.
+- Not `signal-integrity-review`: that skill owns digital edge and crosstalk
+  behavior.
+- Not `emc-precompliance`: that skill owns filter and pre-scan planning.
+
+## Verification
+
+State input range, load range, ambient, and which numbers are datasheet versus
+measured. Bench checks that close a rail design: output at min/max input and
+min/max load, ripple with a scope at the load, thermal rise at worst case,
+startup into the real load capacitance, and behavior on input loss.
+
+## Output
+
+Use `../../docs/arduino-skill-contract.md`: assumptions, required tools and
+versions, implementation steps, tests and evidence by stage, known limitations,
+recovery and security notes.

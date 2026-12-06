@@ -21,24 +21,24 @@ Arduino Skills uses Python automation scripts with `uv` for dependency managemen
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Run scripts with uv (no setup required)
-uv run skills/arduino-code-generator/scripts/generate_snippet.py --board uno --pattern timer
-uv run skills/arduino-project-builder/scripts/scaffold_project.py --type environmental-monitor --board esp32
+uv run skills/runtime-and-control/scripts/generate_snippet.py --board uno --pattern timer
+uv run skills/build-and-project-workflow/scripts/scaffold_project.py --type environmental-monitor --board esp32
 ```
 
 **Option B: Using Python directly**
 ```bash
-python skills/arduino-code-generator/scripts/generate_snippet.py --board uno --pattern timer
-python skills/arduino-project-builder/scripts/scaffold_project.py --type environmental-monitor --board esp32
+python skills/runtime-and-control/scripts/generate_snippet.py --board uno --pattern timer
+python skills/build-and-project-workflow/scripts/scaffold_project.py --type environmental-monitor --board esp32
 ```
 
 ### 3. Verify Installation
 
 ```bash
 # Test code generator
-python skills/arduino-code-generator/scripts/generate_snippet.py --help
+python skills/runtime-and-control/scripts/generate_snippet.py --help
 
 # Test project builder
-python skills/arduino-project-builder/scripts/scaffold_project.py --help
+python skills/build-and-project-workflow/scripts/scaffold_project.py --help
 
 # Validate Agent Skills structure and the shared Arduino workflow contract
 python3 scripts/validate_agent_skills.py
@@ -49,11 +49,12 @@ python3 scripts/run_simulation_evals.py --check
 git diff --check
 ```
 
-The forward suite includes `loop-engine-evidence-contract`, the board-support
-identity/resolver checks, and sensor signal filtering scenarios. It currently
-passes 20/20 cases and validates a complete durable loop state and append-only ledger,
-while proving that an incomplete fixture is rejected. This is contract evidence
-only; it does not replace user-supplied measurements or target-board tests.
+The forward suite includes `loop-engine-evidence-contract`, the board
+identity/resolver checks, sensor measurement scenarios, and one case per 3.0
+domain. It currently passes 29/29 cases and validates a complete durable loop
+state and append-only ledger, while proving that an incomplete fixture is
+rejected. This is contract evidence only; it does not replace user-supplied
+measurements or target-board tests.
 
 ### Simulation Evidence
 
@@ -108,10 +109,12 @@ embedded-engineering-skills/
 ├── evals/                       # Scenarios, fixtures, results, fresh review
 ├── references/boards/           # Board-family facts and source links
 ├── references/parts/            # Curated, source-backed part catalog
-└── skills/
-    ├── arduino-workflow-router/
-    ├── arduino-code-generator/
-    ├── arduino-project-builder/
+└── skills/                      # 27 skills; catalog/index.json is the index
+    ├── embedded-project-router/ # routing, durable loop, evidence ledger
+    ├── hardware-selection-and-layout/
+    ├── analog-front-end-design/
+    ├── power-rail-design/
+    ├── runtime-and-control/
     ├── arduino-cli-skill/
     └── ...                      # Each skill owns its own SKILL.md/resources
 ```
@@ -279,16 +282,16 @@ Generate Arduino code snippets for common patterns:
 
 ```bash
 # Interactive mode (prompts for options)
-uv run skills/arduino-code-generator/scripts/generate_snippet.py
+uv run skills/runtime-and-control/scripts/generate_snippet.py
 
 # Batch mode (specify all options)
-uv run skills/arduino-code-generator/scripts/generate_snippet.py \
+uv run skills/runtime-and-control/scripts/generate_snippet.py \
   --board esp32 \
   --pattern "wifi-state-machine" \
   --output my_sketch.ino
 
 # List supported patterns
-uv run skills/arduino-code-generator/scripts/generate_snippet.py --help
+uv run skills/runtime-and-control/scripts/generate_snippet.py --help
 ```
 
 **Patterns:**
@@ -307,16 +310,16 @@ Scaffold complete Arduino projects:
 
 ```bash
 # Interactive mode
-uv run skills/arduino-project-builder/scripts/scaffold_project.py
+uv run skills/build-and-project-workflow/scripts/scaffold_project.py
 
 # Batch mode
-uv run skills/arduino-project-builder/scripts/scaffold_project.py \
+uv run skills/build-and-project-workflow/scripts/scaffold_project.py \
   --type "environmental-monitor" \
   --board "esp32" \
   --output "my_project"
 
 # List supported types
-uv run skills/arduino-project-builder/scripts/scaffold_project.py --help
+uv run skills/build-and-project-workflow/scripts/scaffold_project.py --help
 ```
 
 **Project Types:**

@@ -23,8 +23,8 @@ For PIO inspect instruction count, wrap points, clock divider, FIFO direction,
 DREQ, pin mapping and DMA ownership; a legal instruction program can still wait
 forever on the wrong pin/IRQ. For multicore code identify shared-data ownership,
 locks and flash/XIP assumptions. SDK multicore is not automatically FreeRTOS.
-Route runtime scheduling to `memory-timing-debugging` and SWD to
-`probe-debugging`. USB CDC and UART stdio are distinct transports.
+Route runtime scheduling to `runtime-and-error-diagnostics` and SWD to
+`fault-and-boot-recovery`. USB CDC and UART stdio are distinct transports.
 
 BOOTSEL/UF2 copying, `picotool load`, probe `program` and `flash` write hardware.
 Build-only work ends at artifacts. Deliver the exact CMake configuration,

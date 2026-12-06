@@ -19,18 +19,21 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "evals" / "compile-matrix.json"
-SNIPPET = ROOT / "skills" / "arduino-code-generator" / "scripts" / "generate_snippet.py"
-SCAFFOLD = ROOT / "skills" / "arduino-project-builder" / "scripts" / "scaffold_project.py"
-OTA = ROOT / "skills" / "ota-deployment-guardian" / "scripts" / "scaffold_ota.py"
+SNIPPET = ROOT / "skills" / "runtime-and-control" / "scripts" / "generate_snippet.py"
+SCAFFOLD = ROOT / "skills" / "build-and-project-workflow" / "scripts" / "scaffold_project.py"
+OTA = ROOT / "skills" / "connectivity-and-deployment" / "scripts" / "scaffold_ota.py"
 
 TARGETS: dict[str, dict[str, Any]] = {
     "snippet-i2c-uno": {"kind": "snippet", "pattern": "i2c", "board": "uno", "fqbn": "arduino:avr:uno"},
     "snippet-i2c-esp32": {"kind": "snippet", "pattern": "i2c", "board": "esp32", "fqbn": "esp32:esp32:esp32"},
     "snippet-scheduler-uno": {"kind": "snippet", "pattern": "scheduler", "board": "uno", "fqbn": "arduino:avr:uno"},
+    "snippet-i2c-unor4": {"kind": "snippet", "pattern": "i2c", "board": "uno", "fqbn": "arduino:renesas_uno:minima"},
     "project-robot-uno": {"kind": "project", "type": "robot", "board": "uno", "name": "RobotMatrix"},
     "project-environmental-esp32": {"kind": "project", "type": "environmental", "board": "esp32", "name": "EnvMatrix"},
     "project-iot-esp32": {"kind": "project", "type": "iot", "board": "esp32", "name": "IotMatrix"},
     "project-iot-esp32c6": {"kind": "project", "type": "iot", "board": "esp32c6", "name": "IotC6Matrix"},
+    "project-robot-rp2040": {"kind": "project", "type": "robot", "board": "rp2040", "name": "RobotPicoMatrix"},
+    "project-iot-esp32c3": {"kind": "project", "type": "iot", "board": "esp32c3", "name": "IotC3Matrix"},
     "ota-esp32": {"kind": "ota", "fqbn": "esp32:esp32:esp32:PartitionScheme=min_spiffs"},
 }
 
