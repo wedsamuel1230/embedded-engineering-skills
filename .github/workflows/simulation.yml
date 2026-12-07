@@ -7,7 +7,7 @@ on:
       - "sim/**"
       - "scripts/run_simulation_evals.py"
       - "tests/test_run_simulation_evals.py"
-      - "skills/hardware-tdd/**"
+      - "skills/quality-and-testing/**"
       - "docs/arduino-skill-contract.md"
       - "docs/research/simulation-evidence-pipeline-2026-12-06.md"
       - "docs/adr/0001-tiered-simulation-evidence.md"

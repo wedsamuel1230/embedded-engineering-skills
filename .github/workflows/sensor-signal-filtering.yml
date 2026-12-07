@@ -3,8 +3,8 @@ name: Sensor signal filtering skill
 on:
   push:
     paths:
-      - "skills/sensor-signal-filtering/**"
-      - "skills/arduino-workflow-router/SKILL.md"
+      - "skills/sensing-and-measurement/**"
+      - "skills/embedded-project-router/SKILL.md"
       - "scripts/**"
       - "tests/**"
       - "evals/evals.json"
@@ -15,8 +15,8 @@ on:
       - ".github/workflows/sensor-signal-filtering.yml"
   pull_request:
     paths:
-      - "skills/sensor-signal-filtering/**"
-      - "skills/arduino-workflow-router/SKILL.md"
+      - "skills/sensing-and-measurement/**"
+      - "skills/embedded-project-router/SKILL.md"
       - "scripts/**"
       - "tests/**"
       - "evals/evals.json"
@@ -45,7 +45,7 @@ jobs:
       - name: Run focused host tests
         run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Smoke-test filter helper
-        run: python skills/sensor-signal-filtering/scripts/filter_benchmark.py --samples "1,2,3" --filter ema --format json
+        run: python skills/sensing-and-measurement/scripts/filter_benchmark.py --samples "1,2,3" --filter ema --format json
       - name: Validate skill frontmatter
         run: python scripts/validate_agent_skills.py
       - name: Validate shared Arduino contract

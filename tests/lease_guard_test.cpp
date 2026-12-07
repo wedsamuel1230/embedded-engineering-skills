@@ -1,6 +1,6 @@
 #include <cassert>
 #include <cstdint>
-#include "../skills/wireless-telemetry/examples/lease_guard.h"
+#include "../skills/connectivity-and-deployment/examples/lease_guard.h"
 
 int main() {
   LeaseGuard guard(100);

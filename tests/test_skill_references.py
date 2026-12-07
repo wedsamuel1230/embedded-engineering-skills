@@ -22,6 +22,10 @@ LIVE_DOCS = sorted(
     for path in (ROOT / "docs").rglob("*.md")
     if not any(part in {"research", "workflows", "releases"} for part in path.parts)
 )
+# CI definitions name skill paths too, and a stale one fails the build on a push
+# that local tests never exercise.
+CI_FILES = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+INCLUDE = re.compile(r'#include\s+"([^"]+)"')
 SKILL_PATH = re.compile(r"skills/([a-z0-9][a-z0-9-]*)/")
 URL = re.compile(r"https?://\S+")
 # Contributor docs use these as folder-name templates, not as routes.
@@ -100,7 +104,11 @@ class SkillReferenceTests(unittest.TestCase):
     def test_live_docs_only_name_existing_skill_directories(self) -> None:
         live = {path.name for path in SKILLS.iterdir() if path.is_dir()}
         broken: list[str] = []
-        targets = LIVE_DOCS + [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "DEVELOPMENT.md"]
+        targets = (
+            LIVE_DOCS
+            + CI_FILES
+            + [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "DEVELOPMENT.md"]
+        )
         for document in targets:
             if not document.is_file():
                 continue
@@ -108,6 +116,14 @@ class SkillReferenceTests(unittest.TestCase):
                 for name in SKILL_PATH.findall(URL.sub("", line)):
                     if name not in live and name not in PLACEHOLDERS:
                         broken.append(f"{document.relative_to(ROOT)}:{line_number} -> skills/{name}/")
+        self.assertEqual(broken, [], "\n".join(broken))
+
+    def test_cpp_test_includes_resolve(self) -> None:
+        broken: list[str] = []
+        for source in sorted((ROOT / "tests").glob("*.cpp")):
+            for include in INCLUDE.findall(source.read_text(encoding="utf-8")):
+                if not (source.parent / include).resolve().exists():
+                    broken.append(f"{source.relative_to(ROOT)} -> {include}")
         self.assertEqual(broken, [], "\n".join(broken))
 
     def test_no_reference_targets_a_consolidated_away_skill(self) -> None:

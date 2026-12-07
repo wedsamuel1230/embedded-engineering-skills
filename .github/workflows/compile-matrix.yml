@@ -5,10 +5,10 @@ on:
   pull_request:
     paths:
       - "scripts/run_compile_matrix.py"
-      - "skills/arduino-code-generator/**"
-      - "skills/arduino-project-builder/**"
-      - "skills/ota-deployment-guardian/**"
-      - "skills/arduino-workflow-router/scripts/maker_tools.py"
+      - "skills/runtime-and-control/**"
+      - "skills/build-and-project-workflow/**"
+      - "skills/connectivity-and-deployment/**"
+      - "skills/embedded-project-router/scripts/maker_tools.py"
       - "tests/test_compile_matrix.py"
       - ".github/workflows/compile-matrix.yml"
 
@@ -55,7 +55,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.platformio
-          key: platformio-${{ runner.os }}-${{ hashFiles('skills/arduino-project-builder/scripts/scaffold_project.py') }}
+          key: platformio-${{ runner.os }}-${{ hashFiles('skills/build-and-project-workflow/scripts/scaffold_project.py') }}
       - name: Install PlatformIO
         run: pip install platformio
       - name: Compile PlatformIO targets
