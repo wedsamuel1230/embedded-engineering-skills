@@ -19,6 +19,10 @@ scoped to recorded framework, target and host fixtures.
 > 3.0 consolidation: 43 narrow entries became 18 owned domains, plus 9 new
 > domains the 2.x set never covered.
 
+**Built for embedded engineers shipping boards** — every number ships with the
+formula that produced it, and every claim ships with the point where it stops
+being true.
+
 ## Start with the pain
 
 | What you are seeing | Load these skills | What they give you |
@@ -112,6 +116,23 @@ entrypoints stay flat at `skills/<name>/SKILL.md` for portable discovery.
 
 The five platform skills stayed separate: pinned toolchains with independent
 fixtures. Rationale: [research record](docs/research/3.0-embedded-engineering-expansion-2026-12-07.md).
+
+## 30-second demo
+
+No install, no toolchain, no API key — stdlib Python only:
+
+```bash
+git clone --depth 1 https://github.com/wedsamuel1230/embedded-engineering-skills
+cd embedded-engineering-skills
+python3 skills/power-rail-design/scripts/rail_calculator.py --example buck
+```
+
+![Terminal output of the rail calculator example](assets/quickstart-terminal.png)
+
+`--example` prints the numbers **and** the formulas behind them, then states what
+the model does not cover (saturation, loop stability, thermal, inrush). The same
+pattern runs across the 27 domains — analog error budget, fieldbus lint, test
+plan, secure-update matrix, sensor calibration.
 
 ## Install
 
