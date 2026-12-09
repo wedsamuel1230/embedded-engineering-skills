@@ -261,8 +261,8 @@ Before submitting:
 # Test on each supported platform
 
 # For Python scripts
-uv run scripts/generate_example.py --help
-python scripts/generate_example.py --board uno
+uv run scripts/resolve_board_profile.py --help
+python scripts/resolve_board_profile.py --query "ESP32-C5 DevKitC" --purpose pin
 ```
 
 ### Step 7: Submit a Pull Request
