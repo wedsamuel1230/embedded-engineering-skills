@@ -19,6 +19,14 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGET_RE = re.compile(
     r'parents\[3\]\s*/\s*"skills"\s*/\s*"([^"]+)"\s*/\s*"scripts"\s*/\s*"([^"]+)"'
 )
+DOC_CMD_RE = re.compile(r"python3?\s+(?:-\S+\s+)*([\w@./-]+/[\w@./-]+\.py)\b")
+
+
+def skill_root(doc: Path) -> Path:
+    for parent in [doc.parent, *doc.parents]:
+        if (parent / "SKILL.md").is_file():
+            return parent
+    return ROOT
 
 
 def wrappers() -> list[tuple[Path, re.Match[str] | None]]:
@@ -65,6 +73,20 @@ class SkillEntrypointTests(unittest.TestCase):
                 self.assertTrue(
                     (proc.stdout + proc.stderr).strip(), f"{rel} printed no usage text"
                 )
+
+    def test_doc_script_commands_resolve(self) -> None:
+        """A copy-pasted ``python3 <path>.py`` in a skill doc must point at a file."""
+        broken: list[str] = []
+        for doc in sorted((ROOT / "skills").rglob("*.md")):
+            text = doc.read_text(encoding="utf-8")
+            bases = (skill_root(doc), doc.parent, ROOT)
+            for match in DOC_CMD_RE.finditer(text):
+                raw = match.group(1)
+                if any(token in raw for token in ("xxx", "<", ">", "*", "${")):
+                    continue
+                if not any((base / raw).is_file() for base in bases):
+                    broken.append(f"{doc.relative_to(ROOT)}: python3 {raw}")
+        self.assertEqual([], broken, "skill docs run scripts that do not exist")
 
 
 if __name__ == "__main__":

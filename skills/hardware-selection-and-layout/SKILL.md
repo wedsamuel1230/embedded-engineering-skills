@@ -67,8 +67,8 @@ runner-up and the tradeoff is not a decision. Detail:
 `references/board-selection.md`; tool:
 
 ```bash
-python3 ../../scripts/select_hardware.py --requirements assets/example-hardware-requirements.json
-python3 ../../scripts/select_board.py --input assets/example-requirements.json
+python3 scripts/select_hardware.py --requirements assets/example-hardware-requirements.json
+python3 scripts/select_board.py --input assets/example-requirements.json
 ```
 
 ## Pin plan and wiring
@@ -87,7 +87,7 @@ python3 ../../scripts/select_board.py --input assets/example-requirements.json
    `references/pin-planning.md`, `references/wiring-safety.md`.
 
 ```bash
-python3 ../../scripts/plan_wiring.py --project project.json
+python3 scripts/plan_wiring.py --project project.json
 ```
 
 For requested C++ declarations, keep the repository convention: raw
@@ -124,7 +124,7 @@ divider.
 Extract only what the source states, with page/section and revision:
 
 ```bash
-python3 ../../scripts/extract_specs.py --pdf datasheet.pdf --query "absolute maximum"
+python3 scripts/extract_specs.py --pdf datasheet.pdf --query "absolute maximum"
 ```
 
 Record the exact document revision and date. A fact from an application note is

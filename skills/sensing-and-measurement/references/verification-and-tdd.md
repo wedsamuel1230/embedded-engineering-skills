@@ -35,7 +35,7 @@ Run:
 
 ```text
 python3 -m unittest tests/test_sensor_signal_filtering.py
-python3 skills/scripts/filter_benchmark.py --help
+python3 scripts/filter_benchmark.py --help
 ```
 
 ## Target test record
