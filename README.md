@@ -2,14 +2,15 @@
 
 ![Embedded Engineering Skills logo](assets/embedded-engineering-logo.png)
 
-Package/repository ID: `embedded-engineering-skills`. Executable support is
-scoped to recorded framework, target and host fixtures.
+`embedded-engineering-skills` — 27 agent skills for firmware and hardware work.
+Executable support is scoped to recorded framework, target and host fixtures.
 
 ![Status](https://img.shields.io/badge/version-3.0.0-blue)
 ![Skills](https://img.shields.io/badge/skills-27%20domains-brightgreen)
 ![Platform](https://img.shields.io/badge/platform-Arduino%20%7C%20embedded-blue)
 
 ![License](https://img.shields.io/badge/license-MIT-green)
+[![GitHub stars](https://img.shields.io/github/stars/wedsamuel1230/embedded-engineering-skills?style=social)](https://github.com/wedsamuel1230/embedded-engineering-skills/stargazers)
 
 > 27 skills for the whole of embedded engineering: firmware, analog front end,
 > power rails, signal integrity, EMC prep, fieldbus, functional safety, secure
@@ -22,6 +23,23 @@ scoped to recorded framework, target and host fixtures.
 **Built for embedded engineers shipping boards** — every number ships with the
 formula that produced it, and every claim ships with the point where it stops
 being true.
+
+## 30-second demo
+
+No install, no toolchain, no API key — stdlib Python only:
+
+```bash
+git clone --depth 1 https://github.com/wedsamuel1230/embedded-engineering-skills
+cd embedded-engineering-skills
+python3 skills/power-rail-design/scripts/rail_calculator.py --example buck
+```
+
+![Terminal output of the rail calculator example](assets/quickstart-terminal.png)
+
+`--example` prints the numbers **and** the formulas behind them, then states what
+the model does not cover (saturation, loop stability, thermal, inrush). The same
+pattern runs across the 27 domains — analog error budget, fieldbus lint, test
+plan, secure-update matrix, sensor calibration.
 
 ## Start with the pain
 
@@ -117,23 +135,6 @@ entrypoints stay flat at `skills/<name>/SKILL.md` for portable discovery.
 The five platform skills stayed separate: pinned toolchains with independent
 fixtures. Rationale: [research record](docs/research/3.0-embedded-engineering-expansion-2026-12-07.md).
 
-## 30-second demo
-
-No install, no toolchain, no API key — stdlib Python only:
-
-```bash
-git clone --depth 1 https://github.com/wedsamuel1230/embedded-engineering-skills
-cd embedded-engineering-skills
-python3 skills/power-rail-design/scripts/rail_calculator.py --example buck
-```
-
-![Terminal output of the rail calculator example](assets/quickstart-terminal.png)
-
-`--example` prints the numbers **and** the formulas behind them, then states what
-the model does not cover (saturation, loop stability, thermal, inrush). The same
-pattern runs across the 27 domains — analog error budget, fieldbus lint, test
-plan, secure-update matrix, sensor calibration.
-
 ## Install
 
 ```bash
@@ -211,3 +212,5 @@ reference-only until a build or measurement exists. Exact scope:
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+If this saved you a debug session, star the repo so the next engineer finds it.

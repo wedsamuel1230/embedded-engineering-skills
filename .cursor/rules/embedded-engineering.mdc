@@ -1,5 +1,5 @@
 ---
-description: Route Arduino and embedded work through the shared skills tree with board-aware and evidence-aware constraints.
+description: Route embedded engineering work through the shared skills tree with board-aware and evidence-aware constraints.
 globs:
   - "**/*.ino"
   - "**/*.cpp"

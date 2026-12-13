@@ -1,5 +1,21 @@
 All notable changes to the **embedded-engineering-skills** project are documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- README now leads with the 30-second demo and its terminal screenshot, and
+  carries a stars badge and a single closing line asking for a star.
+- `--example` human output ends with the repository URL; `--json` output is
+  unchanged.
+- Design principles moved from `arduino-skills.md` to
+  `docs/design-principles.md`, with every live link repointed.
+- `CLAUDE.md`, `GEMINI.md`, `CONTRIBUTING.md` and the Cursor rule no longer use
+  the pre-3.0 Arduino-only naming; `CLAUDE.md` no longer repeats the router
+  instruction twice.
+- `.cursor/rules/arduino-skills.mdc` renamed to
+  `.cursor/rules/embedded-engineering.mdc`.
+
 ## [3.0.0] - 2026-12-07
 
 Major release. The skill set moves from 43 symptom-shaped entries to 27 owned

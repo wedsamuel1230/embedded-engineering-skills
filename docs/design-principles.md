@@ -1,6 +1,6 @@
 # Arduino Skills Design Principles
 
-This document defines the core design principles and constraints for all skills in the **arduino-skills** repository.
+This document defines the core design principles and constraints for all skills in the **embedded-engineering-skills** repository.
 
 ## Core Rules
 
@@ -288,4 +288,4 @@ Scripts use PEP 723 inline dependencies (no separate requirements.txt needed).
 
 **Version:** 1.0.0  
 **Last Updated:** 2026-01-04  
-**Maintainer:** arduino-skills repository
+**Maintainer:** embedded-engineering-skills repository

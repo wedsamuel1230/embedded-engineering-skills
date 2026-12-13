@@ -80,7 +80,7 @@ loads the same `skills/` directories and namespaced skills.
 ### Cursor
 
 Open or install the repository as a Cursor plugin using
-`.cursor-plugin/marketplace.json`. The `.cursor/rules/arduino-skills.mdc` file
+`.cursor-plugin/marketplace.json`. The `.cursor/rules/embedded-engineering.mdc` file
 is only a thin routing rule; skill instructions remain under `skills/`.
 
 ### Repository wrappers

@@ -1,6 +1,6 @@
 # Arduino Code Generator - Example Sketches
 
-This directory contains **9 production-ready example sketches** demonstrating each pattern category in the arduino-code-generator skill. All examples follow best practices from `../../../arduino-skills.md`.
+This directory contains **9 production-ready example sketches** demonstrating each pattern category in the arduino-code-generator skill. All examples follow best practices from `../../../docs/design-principles.md`.
 
 ## 📁 Available Examples
 

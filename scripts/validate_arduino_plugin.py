@@ -472,7 +472,7 @@ def validate_contract_and_fixtures(errors: list[str]) -> None:
             errors.append("pin fixture violates the raw ordered constexpr convention")
     else:
         errors.append("missing pin behavior fixture")
-    for path in (ROOT / "AGENTS.md", ROOT / "CLAUDE.md", ROOT / "GEMINI.md", ROOT / ".cursor/rules/arduino-skills.mdc"):
+    for path in (ROOT / "AGENTS.md", ROOT / "CLAUDE.md", ROOT / "GEMINI.md", ROOT / ".cursor/rules/embedded-engineering.mdc"):
         if not path.is_file():
             errors.append(f"missing host wrapper: {path.relative_to(ROOT)}")
 

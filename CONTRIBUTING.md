@@ -1,11 +1,11 @@
-# Contributing to Arduino Skills
+# Contributing to Embedded Engineering Skills
 
-Thank you for your interest in contributing to Arduino Skills! This repository provides professional Arduino/embedded systems skills for educational use. Contributions should focus on creating high-quality, well-tested skills that follow our design principles.
+Thank you for your interest in contributing to Embedded Engineering Skills. This repository provides embedded engineering skills for firmware and hardware work. Contributions should focus on creating high-quality, well-tested skills that follow our design principles.
 
 ## Before You Start
 
 **Read the Design Principles First:**
-- [arduino-skills.md](arduino-skills.md) — Core rules, platform support, code quality standards
+- [docs/design-principles.md](docs/design-principles.md) — Core rules, platform support, code quality standards
 
 **Understand the Skill Framework:**
 - [README.md](README.md#how-skills-work) — Skill structure and Agent Skills
@@ -273,7 +273,7 @@ state/ledger fixture and an invalid fixture that is rejected fail-closed.
 
 ## Design Principles Reference
 
-From [arduino-skills.md](arduino-skills.md):
+From [docs/design-principles.md](docs/design-principles.md):
 
 ### Core Rules
 1. **Verifiable Output** — Code output must be observable (Serial.print, LED, motor spin)

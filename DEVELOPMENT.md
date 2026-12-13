@@ -90,7 +90,7 @@ embedded-engineering-skills/
 ├── DEVELOPMENT.md               # This file
 ├── CHANGELOG.md                 # Version history
 ├── LICENSE                      # MIT license
-├── arduino-skills.md            # Design principles & constraints
+├── docs/design-principles.md    # Design principles & constraints
 ├── docs/
 │   ├── board-support/           # Shared board-family references
 │   ├── diagrams/                # Documentation assets
@@ -329,7 +329,7 @@ uv run skills/build-and-project-workflow/scripts/scaffold_project.py --help
 
 ## Design Principles Reference
 
-All code must follow the 3 core rules in [arduino-skills.md](arduino-skills.md):
+All code must follow the 3 core rules in [docs/design-principles.md](docs/design-principles.md):
 
 ### Rule 1: Verifiable Output
 - Code must produce observable results
@@ -434,7 +434,7 @@ A: Use F() macro for strings, limit arrays, avoid serial prints in loops.
 ## Resources
 
 - **[README.md](README.md)** — Main project documentation
-- **[arduino-skills.md](arduino-skills.md)** — Design principles
+- **[docs/design-principles.md](docs/design-principles.md)** — Design principles
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — Contribution guidelines
 - **[CHANGELOG.md](CHANGELOG.md)** — Version history
 - **[Arduino Reference](https://www.arduino.cc/reference/)** — Arduino API docs

@@ -173,4 +173,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    _code = main()
+    if _code == 0 and "--example" in sys.argv and "--json" not in sys.argv:
+        print("\nrepo: https://github.com/wedsamuel1230/embedded-engineering-skills")
+    raise SystemExit(_code)

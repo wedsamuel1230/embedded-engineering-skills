@@ -1,4 +1,4 @@
-# Arduino skills
+# Embedded engineering skills
 
 The shared source of truth is `skills/`. Load only the specialist skill and
 references needed for the request. Preserve the board intake, ordered
