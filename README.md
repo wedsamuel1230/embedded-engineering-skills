@@ -97,7 +97,9 @@ not run.
 | `linux-sbc-runtime` | systemd, libgpiod, watchdog, read-only rootfs, SD wear, image update | `unit_lint.py` — unit and runtime-profile findings |
 
 Every artifact prints the formula or rule it used and a boundary line: the
-output is a design estimate, never a measurement.
+output is a design estimate, never a measurement. `rail_calculator.py` derives
+its boundary checks from the limits in the input (`pass` / `fail` /
+`not_evaluable`), records `input_sha256`, and with `--strict` exits 1 on `fail`.
 
 ## Skill inventory (27)
 

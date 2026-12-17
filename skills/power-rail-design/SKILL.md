@@ -42,6 +42,17 @@ The calculator prints headroom and dropout comparison, worst-case dissipation an
 junction estimate, buck duty and ripple, and inrush energy, with the formula used
 for each. It is a first-order estimate, not a thermal simulation.
 
+### Boundary checks come from the input
+
+`boundary` is computed, not a fixed line. Supply the limits you have — `dropout_v`
+(ldo), `inductor_isat_a` and `vout_ripple_budget_v` (buck), `max_junction_c` — and
+each becomes a check with `pass`, `fail`, or `not_evaluable`. A limit you do not
+supply is `not_evaluable`, never `pass`; `verdict` is `pass` only when at least
+one check ran and none failed. `--strict` exits 1 on `fail`. Every result carries
+`input_sha256` (canonical JSON of the input) so a verdict can be tied to the exact
+numbers that produced it. Not modelled whatever the inputs: loop stability, the
+real board's thermal resistance, inrush through real parasitics.
+
 ## Rules that decide whether it works
 
 - **LDO headroom is a peak-current property.** Check dropout at the maximum load

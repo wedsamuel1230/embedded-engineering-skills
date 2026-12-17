@@ -12,6 +12,7 @@ Example:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -27,6 +28,7 @@ EXAMPLE = {
     "ambient_c": 40.0,
     "load_cap_uf": 10.0,
     "esr_ohm": 1.0,
+    "max_junction_c": 85.0,
 }
 
 BUCK_EXAMPLE = {
@@ -39,6 +41,8 @@ BUCK_EXAMPLE = {
     "fsw_hz": 500000.0,
     "inductor_uh": 10.0,
     "load_cap_uf": 47.0,
+    "inductor_isat_a": 3.0,
+    "vout_ripple_budget_v": 0.05,
 }
 
 REQUIRED = ("topology", "vin_min", "vin_max", "vout", "i_out_max")
@@ -99,6 +103,80 @@ def buck(rail: dict) -> dict:
     }
 
 
+NOT_MODELLED = (
+    "loop stability (needs a bench loop measurement)",
+    "thermal resistance of the real board",
+    "inrush through real parasitics",
+)
+
+
+def input_sha256(rail: dict) -> str:
+    canonical = json.dumps(rail, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def boundary_checks(rail: dict, result: dict) -> list[dict]:
+    checks: list[dict] = []
+
+    def add(check_id: str, value, limit_field: str, fail_if, note: str) -> None:
+        limit = rail.get(limit_field)
+        if value is None or limit is None:
+            checks.append(
+                {
+                    "id": check_id,
+                    "value": value,
+                    "limit": limit,
+                    "limit_field": limit_field,
+                    "status": "not_evaluable",
+                    "note": f"input has no {limit_field}" if limit is None else "no computed value",
+                }
+            )
+            return
+        checks.append(
+            {
+                "id": check_id,
+                "value": value,
+                "limit": limit,
+                "limit_field": limit_field,
+                "status": "fail" if fail_if(value, limit) else "pass",
+                "note": note,
+            }
+        )
+
+    if result["topology"] == "buck":
+        peak = round(rail["i_out_max"] + result["inductor_ripple_a"] / 2, 3)
+        add(
+            "inductor_saturation",
+            peak,
+            "inductor_isat_a",
+            lambda value, limit: value >= limit,
+            "peak = Iout_max + dIL/2; must stay below the saturation rating",
+        )
+        add(
+            "output_ripple",
+            result["output_ripple_v"],
+            "vout_ripple_budget_v",
+            lambda value, limit: value >= limit,
+            "dV must stay below the load ripple budget",
+        )
+    else:
+        add(
+            "headroom",
+            result["headroom_v"],
+            "dropout_v",
+            lambda value, limit: value <= limit,
+            "Vin_min - Vout must exceed dropout at peak load",
+        )
+        add(
+            "junction",
+            result["junction_estimate_c"],
+            "max_junction_c",
+            lambda value, limit: value >= limit,
+            "Tj = Tamb + P * theta_ja must stay below the junction limit",
+        )
+    return checks
+
+
 def evaluate(rail: dict) -> dict:
     missing = [key for key in REQUIRED if key not in rail]
     if missing:
@@ -114,12 +192,46 @@ def evaluate(rail: dict) -> dict:
         raise ValueError(f"unsupported topology {topology!r}; use ldo or buck")
     if rail["vout"] >= rail["vin_min"]:
         result["warning"] = "Vout >= Vin_min: a step-down regulator cannot regulate here"
-    result["boundary"] = (
-        "First-order estimate from the printed formulas. Inductor saturation, "
-        "loop stability, thermal resistance of the real board, and inrush "
-        "through real parasitics require bench measurement."
-    )
+    checks = boundary_checks(rail, result)
+    statuses = [entry["status"] for entry in checks]
+    evaluated = sum(1 for status in statuses if status != "not_evaluable")
+    if "fail" in statuses:
+        verdict = "fail"
+    elif evaluated:
+        verdict = "pass"
+    else:
+        verdict = "not_evaluable"
+    result["input_sha256"] = input_sha256(rail)
+    result["boundary"] = {
+        "verdict": verdict,
+        "evaluated": evaluated,
+        "not_evaluable": statuses.count("not_evaluable"),
+        "checks": checks,
+        "not_modelled": list(NOT_MODELLED),
+    }
     return result
+
+
+def render(result: dict) -> str:
+    lines: list[str] = []
+    for key, value in result.items():
+        if key == "formulas":
+            lines.append("formulas:")
+            for name, formula in value.items():
+                lines.append(f"  {name}: {formula}")
+        elif key == "boundary":
+            lines.append(f"boundary: verdict={value['verdict']}")
+            for entry in value["checks"]:
+                limit = "" if entry["limit"] is None else f" vs {entry['limit']}"
+                lines.append(
+                    f"  {entry['id']}: {entry['status']} — value {entry['value']}{limit} "
+                    f"({entry['limit_field']}) — {entry['note']}"
+                )
+            for item in value["not_modelled"]:
+                lines.append(f"  not modelled: {item}")
+        else:
+            lines.append(f"{key}: {value}")
+    return "\n".join(lines)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -127,6 +239,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--input", type=Path)
     parser.add_argument("--example", choices=("ldo", "buck"), help="run the worked example")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument(
+        "--strict", action="store_true", help="exit 1 when the boundary verdict is fail"
+    )
     args = parser.parse_args(argv)
     if args.example == "ldo":
         rail = dict(EXAMPLE)
@@ -149,13 +264,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(result, indent=2))
     else:
-        for key, value in result.items():
-            if key == "formulas":
-                print("formulas:")
-                for name, formula in value.items():
-                    print(f"  {name}: {formula}")
-            else:
-                print(f"{key}: {value}")
+        print(render(result))
+    if args.strict and result["boundary"]["verdict"] == "fail":
+        return 1
     return 0
 
 
