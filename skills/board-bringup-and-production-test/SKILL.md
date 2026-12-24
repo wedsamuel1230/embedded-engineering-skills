@@ -3,7 +3,7 @@ name: board-bringup-and-production-test
 description: Own first-article bring-up, test points, ICT and end-of-line test, programming jigs, and serialization for embedded boards. Use when a prototype must become a buildable product, a board needs a bring-up checklist, or a production test and provisioning plan is missing.
 license: MIT
 metadata:
-  version: 3.0.0
+  version: 3.1.0
   triggers:
     - first article bring-up
     - test points and flying probe
@@ -11,6 +11,7 @@ metadata:
     - programming jig and provisioning
     - serialization and unit identity
     - design for test review
+    - display black screen bring-up
 ---
 
 # Board Bring-Up and Production Test
@@ -51,6 +52,25 @@ Order matters; each step assumes the previous one passed:
 6. **Buses and peripherals.** Scan, then exercise each interface with a
    datasheet-defined transaction.
 7. **Actuators last**, with the safe state verified before the first motion.
+
+## Display bring-up
+
+A black screen with normal logs means the profile does not match the panel,
+not that the code is wrong. Apply the contract physical-world gate: no photo,
+no display claim. Detail, symptom map and UI rubric:
+`references/display-bringup.md`.
+
+```bash
+python3 scripts/validate_display_profile.py --input display.json
+python3 scripts/generate_display_diag.py --input display.json --output diag.ino
+python3 scripts/ui_lint.py --input ui.c --tokens tokens.json
+```
+
+Order: validate the JSON display profile (pins, offsets, invert, colour
+order, SPI frequency, touch address), flash the generated layered diagnostic
+(backlight, solids, bars and border, gradient, touch scan), photograph each
+stage. Framebuffer dumps prove what code drew, not what the panel shows.
+Bring up SPI at 10 MHz; raise it only after the picture is proven.
 
 ## Design for test
 

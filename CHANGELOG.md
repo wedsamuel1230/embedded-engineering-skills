@@ -2,6 +2,13 @@ All notable changes to the **embedded-engineering-skills** project are documente
 
 ## [Unreleased]
 
+### Added
+
+- Display bring-up in `board-bringup-and-production-test` (3.1.0): symptom
+  map and evidence chain in `references/display-bringup.md`, plus
+  `validate_display_profile.py`, `generate_display_diag.py` and `ui_lint.py`.
+  Diagnostic sketch generation is host-validated only, not on-board verified.
+
 ### Changed
 
 - README now leads with the 30-second demo and its terminal screenshot, and

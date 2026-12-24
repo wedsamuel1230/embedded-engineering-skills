@@ -38,6 +38,15 @@ ARTIFACTS = {
 }
 
 
+EXTRA_ARTIFACTS = {
+    "board-bringup-and-production-test": (
+        "validate_display_profile.py",
+        "generate_display_diag.py",
+        "ui_lint.py",
+    ),
+}
+
+
 def run(args: list[str]) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, *args], capture_output=True, text=True, cwd=ROOT, check=False
@@ -66,6 +75,62 @@ class DomainSkillTests(unittest.TestCase):
                 }
                 allowed = {"argparse", "json", "math", "sys", "pathlib", "configparser", "__future__"}
                 self.assertTrue(imports <= allowed, f"{script} imports {imports - allowed}")
+
+    def test_extra_artifacts_are_stdlib_and_run(self) -> None:
+        allowed = {"argparse", "json", "math", "sys", "pathlib", "configparser", "__future__"}
+        for name, scripts in EXTRA_ARTIFACTS.items():
+            for script in scripts:
+                with self.subTest(skill=name, script=script):
+                    path = SKILLS / name / "scripts" / script
+                    self.assertTrue(path.is_file(), path)
+                    imports = {
+                        line.split()[1].split(".")[0]
+                        for line in path.read_text(encoding="utf-8").splitlines()
+                        if line.startswith(("import ", "from "))
+                    }
+                    self.assertTrue(imports <= allowed, f"{script} imports {imports - allowed}")
+                    completed = run([str(path), "--example", "--json"])
+                    self.assertEqual(completed.returncode, 0, completed.stderr)
+                    json.loads(completed.stdout)
+
+    def test_display_profile_rejects_conflict_and_overclock(self) -> None:
+        bad = {
+            "panel": "ST7789", "width": 240, "height": 320,
+            "pins": {"sclk": 12, "mosi": 11, "cs": 10, "dc": 10, "rst": 8, "bl": 21},
+            "x_offset": 0, "y_offset": 0, "invert": True,
+            "color_order": "RGB", "spi_hz": 40000000,
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "display.json"
+            path.write_text(json.dumps(bad), encoding="utf-8")
+            completed = run([str(SKILLS / "board-bringup-and-production-test/scripts/validate_display_profile.py"),
+                             "--input", str(path), "--json"])
+        self.assertEqual(completed.returncode, 1)
+        result = json.loads(completed.stdout)
+        self.assertFalse(result["valid"])
+        self.assertTrue(any("pin conflict" in item for item in result["problems"]))
+        self.assertTrue(any("datasheet" in item for item in result["warnings"]))
+
+    def test_display_diag_uses_profile_pins(self) -> None:
+        completed = run([str(SKILLS / "board-bringup-and-production-test/scripts/generate_display_diag.py"),
+                         "--example"])
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertIn("STAGE 1 backlight", completed.stdout)
+        self.assertIn("constexpr int kSclk = 12;", completed.stdout)
+        self.assertIn("not compiled, not on-board verified", completed.stdout)
+
+    def test_ui_lint_flags_raw_hex_and_small_touch(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "ui.c"
+            path.write_text(
+                "lv_obj_set_style_bg_color(b, lv_color_hex(0xFF0000), 0);\n"
+                "lv_obj_set_size(b, 30, 30);\n", encoding="utf-8")
+            completed = run([str(SKILLS / "board-bringup-and-production-test/scripts/ui_lint.py"),
+                             "--input", str(path), "--json"])
+        self.assertEqual(completed.returncode, 1)
+        problems = json.loads(completed.stdout)["problems"]
+        self.assertTrue(any("raw hex" in item for item in problems))
+        self.assertTrue(any("touch target" in item for item in problems))
 
     def test_error_budget_flags_the_dominant_term(self) -> None:
         completed = run([str(SKILLS / "analog-front-end-design/scripts/error_budget.py"), "--example", "--json"])
