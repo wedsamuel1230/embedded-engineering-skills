@@ -1,6 +1,6 @@
 # Embedded Engineering Skills platform coverage
 
-Package/repository identity: `embedded-engineering-skills` (3.0.0).
+Package/repository identity: `embedded-engineering-skills` (3.1.0).
 Four additional platform procedures have dedicated build fixtures; exact
 coverage does not imply all boards or host combinations work. Rust is deferred.
 The 3.0 board profiles for ESP32-C5, ESP32-H2, ESP32-P4X, and Raspberry Pi CM5 are

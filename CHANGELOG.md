@@ -2,12 +2,18 @@ All notable changes to the **embedded-engineering-skills** project are documente
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-24
+
 ### Added
 
 - Display bring-up in `board-bringup-and-production-test` (3.1.0): symptom
   map and evidence chain in `references/display-bringup.md`, plus
   `validate_display_profile.py`, `generate_display_diag.py` and `ui_lint.py`.
   Diagnostic sketch generation is host-validated only, not on-board verified.
+- Derived boundary checks in `power-rail-design` (PR #6): `rail_calculator.py`
+  computes pass/fail/not_evaluable from input limits (inductor saturation,
+  output ripple, LDO headroom, junction temperature), ties the verdict to
+  `input_sha256`, and adds `--strict`. Missing limits are never a pass.
 
 ### Changed
 
