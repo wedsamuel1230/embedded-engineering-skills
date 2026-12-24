@@ -73,7 +73,7 @@ class DomainSkillTests(unittest.TestCase):
                     for line in path.read_text(encoding="utf-8").splitlines()
                     if line.startswith(("import ", "from "))
                 }
-                allowed = {"argparse", "json", "math", "sys", "pathlib", "configparser", "__future__"}
+                allowed = {"argparse", "hashlib", "json", "math", "sys", "pathlib", "configparser", "__future__"}
                 self.assertTrue(imports <= allowed, f"{script} imports {imports - allowed}")
 
     def test_extra_artifacts_are_stdlib_and_run(self) -> None:
