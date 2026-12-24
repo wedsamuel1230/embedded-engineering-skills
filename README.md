@@ -5,7 +5,7 @@
 `embedded-engineering-skills` — 27 agent skills for firmware and hardware work.
 Executable support is scoped to recorded framework, target and host fixtures.
 
-![Status](https://img.shields.io/badge/version-3.0.0-blue)
+![Status](https://img.shields.io/badge/version-3.1.0-blue)
 ![Skills](https://img.shields.io/badge/skills-27%20domains-brightgreen)
 ![Platform](https://img.shields.io/badge/platform-Arduino%20%7C%20embedded-blue)
 

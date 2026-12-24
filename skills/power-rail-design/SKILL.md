@@ -3,7 +3,7 @@ name: power-rail-design
 description: Own regulator topology, ripple, inductor choice, inrush, ORing, dissipation, and rail protection for embedded boards. Use when a design needs a buck, boost, LDO, or power mux decision, a ripple or thermal check, or protection against inrush and reverse current.
 license: MIT
 metadata:
-  version: 3.0.0
+  version: 3.1.0
   triggers:
     - buck, boost, or LDO for this rail
     - regulator ripple, inductor, or capacitor sizing

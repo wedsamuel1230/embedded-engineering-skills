@@ -1,6 +1,6 @@
 {
   "name": "embedded-engineering-skills",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Embedded workflows for Arduino, ESP-IDF, Zephyr, STM32Cube, Pico SDK and MicroPython, covering analog and power design, signal integrity, EMC pre-compliance, fieldbus, safety analysis, secure updates, production test and Linux SBC runtime, with explicit evidence for every claim.",
   "author": {
     "name": "embedded-engineering-skills contributors",
