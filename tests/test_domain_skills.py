@@ -161,7 +161,9 @@ class DomainSkillTests(unittest.TestCase):
         self.assertEqual(completed.returncode, 0, completed.stderr)
         result = json.loads(completed.stdout)
         self.assertIn("CISPR", result["emissions"]["standard"])
-        self.assertIn("not", result["boundary"].lower())
+        boundary = result["boundary"]
+        self.assertEqual(boundary["verdict"], "not_evaluable")
+        self.assertIn("not", " ".join(boundary["not_modelled"]).lower())
         self.assertTrue(result["ports"])
 
     def test_test_plan_marks_rows_not_run(self) -> None:

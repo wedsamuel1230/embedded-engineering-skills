@@ -16,6 +16,25 @@ import json
 import sys
 from pathlib import Path
 
+
+BOUNDARY_VERSION = "1"
+
+
+def not_evaluable_boundary(*not_modelled: str) -> dict:
+    """Procedural boundary: no threshold can be evaluated from the input."""
+    return {
+        "verdict": "not_evaluable",
+        "boundary_version": BOUNDARY_VERSION,
+        "evaluated": 0,
+        "not_evaluable": 0,
+        "checks": [],
+        "not_modelled": list(not_modelled),
+    }
+
+
+def boundary_text(boundary: dict) -> str:
+    return "; ".join(boundary["not_modelled"])
+
 EXAMPLE = {
     "product": "field sensor node",
     "boot_stage": "esp32-secure-boot-v2",
@@ -85,7 +104,7 @@ def audit(config: dict) -> dict:
             "Recovery path documented for a unit that fails to boot after an update.",
         ],
         "problems": problems,
-        "boundary": (
+        "boundary": not_evaluable_boundary(
             "Design audit only. Signature verification, secure boot state, and rollback "
             "behaviour are hardware and deployment evidence and must be tested on a unit."
         ),
@@ -117,7 +136,7 @@ def render(result: dict) -> str:
     lines += [f"{i}. {item}" for i, item in enumerate(result["provisioning_checklist"], start=1)]
     if result["problems"]:
         lines += ["", "## Open problems"] + [f"{i}. {item}" for i, item in enumerate(result["problems"], start=1)]
-    lines += ["", f"Boundary: {result['boundary']}"]
+    lines += ["", f"Boundary: {boundary_text(result['boundary'])}"]
     return "\n".join(lines)
 
 

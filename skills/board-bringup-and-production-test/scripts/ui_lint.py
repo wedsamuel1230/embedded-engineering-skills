@@ -19,6 +19,25 @@ import math
 import sys
 from pathlib import Path
 
+
+BOUNDARY_VERSION = "1"
+
+
+def not_evaluable_boundary(*not_modelled: str) -> dict:
+    """Procedural boundary: no threshold can be evaluated from the input."""
+    return {
+        "verdict": "not_evaluable",
+        "boundary_version": BOUNDARY_VERSION,
+        "evaluated": 0,
+        "not_evaluable": 0,
+        "checks": [],
+        "not_modelled": list(not_modelled),
+    }
+
+
+def boundary_text(boundary: dict) -> str:
+    return "; ".join(boundary["not_modelled"])
+
 EXAMPLE_SOURCE = """
 lv_obj_set_style_bg_color(btn, UI_COLOR_PRIMARY, 0);
 lv_obj_set_style_text_font(label, &lv_font_montserrat_14, 0);
@@ -125,7 +144,9 @@ def lint(source: str, tokens: dict) -> dict:
         "valid": not problems,
         "problems": problems,
         "contrast_ratios": ratios,
-        "boundary": "mechanical lint only; screenshot review still required",
+        "boundary": not_evaluable_boundary(
+            "mechanical lint only; screenshot review still required"
+        ),
     }
 
 
@@ -152,7 +173,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"problem: {item}")
         for name, ratio in result["contrast_ratios"].items():
             print(f"contrast {name}: {ratio}:1")
-        print(result["boundary"])
+        print(boundary_text(result["boundary"]))
     return 0 if result["valid"] else 1
 
 

@@ -3,7 +3,7 @@ name: power-rail-design
 description: Own regulator topology, ripple, inductor choice, inrush, ORing, dissipation, and rail protection for embedded boards. Use when a design needs a buck, boost, LDO, or power mux decision, a ripple or thermal check, or protection against inrush and reverse current.
 license: MIT
 metadata:
-  version: 3.1.0
+  version: 3.2.0
   triggers:
     - buck, boost, or LDO for this rail
     - regulator ripple, inductor, or capacitor sizing
@@ -50,7 +50,9 @@ each becomes a check with `pass`, `fail`, or `not_evaluable`. A limit you do not
 supply is `not_evaluable`, never `pass`; `verdict` is `pass` only when at least
 one check ran and none failed. `--strict` exits 1 on `fail`. Every result carries
 `input_sha256` (canonical JSON of the input) so a verdict can be tied to the exact
-numbers that produced it. Not modelled whatever the inputs: loop stability, the
+numbers that produced it, plus `boundary_version` and the `canonicalization` id.
+The `junction` check requires `ambient_c` in the input — a missing ambient is
+`not_evaluable`, not 25 °C. Not modelled whatever the inputs: loop stability, the
 real board's thermal resistance, inrush through real parasitics.
 
 ## Rules that decide whether it works

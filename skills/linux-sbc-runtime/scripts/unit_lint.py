@@ -18,6 +18,25 @@ import json
 import sys
 from pathlib import Path
 
+
+BOUNDARY_VERSION = "1"
+
+
+def not_evaluable_boundary(*not_modelled: str) -> dict:
+    """Procedural boundary: no threshold can be evaluated from the input."""
+    return {
+        "verdict": "not_evaluable",
+        "boundary_version": BOUNDARY_VERSION,
+        "evaluated": 0,
+        "not_evaluable": 0,
+        "checks": [],
+        "not_modelled": list(not_modelled),
+    }
+
+
+def boundary_text(boundary: dict) -> str:
+    return "; ".join(boundary["not_modelled"])
+
 EXAMPLE_UNIT = """[Unit]
 Description=Sensor node daemon
 After=network-online.target
@@ -106,7 +125,7 @@ def lint(unit_text: str, profile: dict) -> dict:
         "watchdog_s": service.get("WatchdogSec"),
         "problems": problems,
         "notes": notes,
-        "boundary": (
+        "boundary": not_evaluable_boundary(
             "Static unit and profile lint. Boot survival, watchdog behaviour, and "
             "power-loss recovery are hardware evidence and must be tested on the device."
         ),
@@ -157,7 +176,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"notes: {len(result['notes'])}")
         for item in result["notes"]:
             print(f"  - {item}")
-        print(f"boundary: {result['boundary']}")
+        print(f"boundary: {boundary_text(result['boundary'])}")
     if args.strict and result["problems"]:
         return 1
     return 0

@@ -3,7 +3,7 @@ name: industrial-fieldbus
 description: Own CAN/CAN-FD, Modbus RTU/TCP, RS-485 and 4-20 mA interface design for industrial equipment. Use when a device must speak an industrial protocol, a register map or DBC must be defined, a bus needs termination and biasing, or a loop-powered sensor must be read.
 license: MIT
 metadata:
-  version: 3.0.0
+  version: 3.2.0
   triggers:
     - CAN or CAN-FD interface
     - Modbus RTU or Modbus TCP
@@ -45,7 +45,10 @@ Register lint: overlapping addresses, addresses outside the holding-register
 space, missing scale/unit/description (a raw value with no unit is not a
 contract). CAN lint: duplicate ids, signals that exceed the DLC, overlapping bit
 ranges. RS-485: unit load above the classic 32 UL limit, length × baud above the
-`10^7` guideline, termination and failsafe biasing reminders.
+`10^7` guideline, termination and failsafe biasing reminders. The RS-485
+`boundary` is computed (`unit_load`, `length_guideline`, `termination_length`,
+`termination_baud` → `pass` / `fail` / `not_evaluable`); register and CAN map
+lint stays `not_evaluable` because no link threshold is in the input.
 
 ## Physical layer rules
 

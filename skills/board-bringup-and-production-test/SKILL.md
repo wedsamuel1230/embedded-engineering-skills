@@ -3,7 +3,7 @@ name: board-bringup-and-production-test
 description: Own first-article bring-up, test points, ICT and end-of-line test, programming jigs, and serialization for embedded boards. Use when a prototype must become a buildable product, a board needs a bring-up checklist, or a production test and provisioning plan is missing.
 license: MIT
 metadata:
-  version: 3.1.0
+  version: 3.2.0
   triggers:
     - first article bring-up
     - test points and flying probe
