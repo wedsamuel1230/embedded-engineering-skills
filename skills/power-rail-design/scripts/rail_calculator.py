@@ -53,7 +53,8 @@ def ldo(rail: dict) -> dict:
     worst_p = (rail["vin_max"] - rail["vout"]) * rail["i_out_max"]
     theta = rail.get("theta_ja_c_per_w")
     rise = worst_p * theta if theta else None
-    junction = (rail.get("ambient_c", 25.0) + rise) if rise is not None else None
+    ambient = rail.get("ambient_c")
+    junction = (ambient + rise) if rise is not None and ambient is not None else None
     inrush_i = rail["vin_max"] / rail["esr_ohm"] if rail.get("esr_ohm") else None
     inrush_j = 0.5 * (rail.get("load_cap_uf", 0.0) * 1e-6) * rail["vin_max"] ** 2
     return {
@@ -108,6 +109,9 @@ NOT_MODELLED = (
     "thermal resistance of the real board",
     "inrush through real parasitics",
 )
+
+BOUNDARY_VERSION = "1"
+CANONICALIZATION = "json.dumps(sort_keys=True,separators=(',',':'),ensure_ascii=True)/utf-8"
 
 
 def input_sha256(rail: dict) -> str:
@@ -202,8 +206,10 @@ def evaluate(rail: dict) -> dict:
     else:
         verdict = "not_evaluable"
     result["input_sha256"] = input_sha256(rail)
+    result["canonicalization"] = CANONICALIZATION
     result["boundary"] = {
         "verdict": verdict,
+        "boundary_version": BOUNDARY_VERSION,
         "evaluated": evaluated,
         "not_evaluable": statuses.count("not_evaluable"),
         "checks": checks,

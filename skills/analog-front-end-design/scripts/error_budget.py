@@ -18,6 +18,25 @@ import math
 import sys
 from pathlib import Path
 
+
+BOUNDARY_VERSION = "1"
+
+
+def not_evaluable_boundary(*not_modelled: str) -> dict:
+    """Procedural boundary: no threshold can be evaluated from the input."""
+    return {
+        "verdict": "not_evaluable",
+        "boundary_version": BOUNDARY_VERSION,
+        "evaluated": 0,
+        "not_evaluable": 0,
+        "checks": [],
+        "not_modelled": list(not_modelled),
+    }
+
+
+def boundary_text(boundary: dict) -> str:
+    return "; ".join(boundary["not_modelled"])
+
 REQUIRED = (
     "excitation_v",
     "sensitivity_mv_per_v",
@@ -88,7 +107,9 @@ def budget(chain: dict) -> dict:
         "total_pct_of_span": round(total / span * 100.0, 4) if span else None,
         "dominant_term": worst[0],
         "effective_bits": round(math.log2(span / total), 2) if total else None,
-        "boundary": "Design estimate from datasheet or user-supplied terms; verify with a reference measurement before claiming accuracy.",
+        "boundary": not_evaluable_boundary(
+            "Design estimate from datasheet or user-supplied terms; verify with a reference measurement before claiming accuracy."
+        ),
     }
 
 
@@ -107,7 +128,7 @@ def render(result: dict) -> str:
         f"Dominant term: {result['dominant_term']}",
         f"Effective bits over span: {result['effective_bits']}",
         "",
-        result["boundary"],
+        boundary_text(result["boundary"]),
     ]
     return "\n".join(lines)
 

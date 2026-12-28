@@ -3,7 +3,7 @@ name: signal-integrity-review
 description: Review digital and mixed-signal nets for edge rate, termination, crosstalk, return path, decoupling, and differential-pair rules. Use when a design needs a layout review before fabrication, when a bus works on the bench but fails at speed or temperature, or when a stackup and termination plan must be justified.
 license: MIT
 metadata:
-  version: 3.0.0
+  version: 3.2.0
   triggers:
     - signal integrity or layout review
     - do I need termination resistors
@@ -33,6 +33,11 @@ The tool reports propagation delay per length, the rise length, the rule-of-thum
 critical length, and whether termination is required, plus optional series or
 parallel values and a first-order crosstalk ratio. It is a rule of thumb, not a
 field solver.
+
+Its `boundary` is computed: `termination` compares `length_mm` with the
+rule-of-thumb critical length, and `crosstalk_3w` compares spacing/height with
+the 3W rule; either is `fail`, `pass`, or `not_evaluable` (no spacing/height
+supplied means `not_evaluable`, never `pass`).
 
 Rules that survive review:
 

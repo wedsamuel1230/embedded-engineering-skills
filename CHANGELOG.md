@@ -2,6 +2,30 @@ All notable changes to the **embedded-engineering-skills** project are documente
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-29
+
+### Added
+
+- Derived boundary checks in `signal-integrity-review` (`critical_length.py`):
+  `termination` (length vs critical length) and `crosstalk_3w` (spacing/height
+  vs the 3W rule); missing spacing/height stays `not_evaluable`.
+- Derived boundary checks in `industrial-fieldbus` (`fieldbus_lint.py --mode
+  rs485`): unit load vs 32 UL, length vs the `10^7` guideline, and termination
+  thresholds; register/CAN map lint stays `not_evaluable`.
+- `rail_calculator.py` receipts carry `boundary_version` and the
+  `canonicalization` id next to `input_sha256`; `ambient_c` is no longer
+  silently defaulted to 25 °C for the junction check.
+
+### Changed
+
+- Every script's `boundary` is an object with `verdict` (`pass` / `fail` /
+  `not_evaluable`), `boundary_version`, `checks` and `not_modelled`.
+  Procedural boundaries (`error_budget`, `test_plan`, `prescan_plan`,
+  `hazard_table`, `update_matrix`, `unit_lint` and the 3.1.0 display scripts)
+  read `not_evaluable` instead of a prose string.
+- README boundary paragraph, skill docs and `docs/platform-support.md` version
+  updated for 3.2.0.
+
 ## [3.1.0] - 2026-12-24
 
 ### Added

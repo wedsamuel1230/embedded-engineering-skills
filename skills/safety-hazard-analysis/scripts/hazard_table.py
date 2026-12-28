@@ -17,6 +17,25 @@ import json
 import sys
 from pathlib import Path
 
+
+BOUNDARY_VERSION = "1"
+
+
+def not_evaluable_boundary(*not_modelled: str) -> dict:
+    """Procedural boundary: no threshold can be evaluated from the input."""
+    return {
+        "verdict": "not_evaluable",
+        "boundary_version": BOUNDARY_VERSION,
+        "evaluated": 0,
+        "not_evaluable": 0,
+        "checks": [],
+        "not_modelled": list(not_modelled),
+    }
+
+
+def boundary_text(boundary: dict) -> str:
+    return "; ".join(boundary["not_modelled"])
+
 EXAMPLE = {
     "system": "motorised valve controller",
     "safe_state": "driver disabled, valve held by spring return",
@@ -102,7 +121,7 @@ def analyse(analysis: dict) -> dict:
         "top_event": {"id": top["id"], "hazard": top["hazard"], "rpn": top["rpn"]},
         "claim_check": claim_check,
         "problems": problems,
-        "boundary": (
+        "boundary": not_evaluable_boundary(
             "FMEA ranking only. RPN is a prioritisation aid, not a risk acceptance; "
             "SIL/PL/ASIL claims require the applicable standard's full process."
         ),
@@ -128,7 +147,7 @@ def render(result: dict) -> str:
     lines += ["", "## Integrity claim", f"- Claimed: {result['claim_check']['claimed']}", f"- Verdict: {result['claim_check']['reason']}"]
     if result["problems"]:
         lines += ["", "## Open problems"] + [f"{index}. {item}" for index, item in enumerate(result["problems"], start=1)]
-    lines += ["", f"Boundary: {result['boundary']}"]
+    lines += ["", f"Boundary: {boundary_text(result['boundary'])}"]
     return "\n".join(lines)
 
 

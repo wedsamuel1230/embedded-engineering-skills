@@ -19,6 +19,25 @@ import json
 import sys
 from pathlib import Path
 
+
+BOUNDARY_VERSION = "1"
+
+
+def not_evaluable_boundary(*not_modelled: str) -> dict:
+    """Procedural boundary: no threshold can be evaluated from the input."""
+    return {
+        "verdict": "not_evaluable",
+        "boundary_version": BOUNDARY_VERSION,
+        "evaluated": 0,
+        "not_evaluable": 0,
+        "checks": [],
+        "not_modelled": list(not_modelled),
+    }
+
+
+def boundary_text(boundary: dict) -> str:
+    return "; ".join(boundary["not_modelled"])
+
 EXAMPLE = {
     "panel": "ST7789",
     "width": 240,
@@ -165,7 +184,9 @@ def main(argv: list[str] | None = None) -> int:
             "pins": profile["pins"],
             "madctl": f"0x{madctl(profile):02X}",
             "bytes": len(sketch),
-            "boundary": "host-validated only; not compiled, not on-board verified",
+            "boundary": not_evaluable_boundary(
+                "host-validated only; not compiled, not on-board verified"
+            ),
         }, indent=2))
     elif not args.output:
         print(sketch)

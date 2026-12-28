@@ -81,6 +81,56 @@ def microstrip_z0(width_mm: float, height_mm: float, thickness_mm: float, er: fl
     return 87.0 / math.sqrt(er + 1.41) * math.log(5.98 * height_mm / (0.8 * width_mm + thickness_mm))
 
 
+BOUNDARY_VERSION = "1"
+
+
+def boundary_checks(net: dict, result: dict) -> list[dict]:
+    checks: list[dict] = []
+    length = result["length_mm"]
+    critical = result["critical_length_mm"]
+    over = length > critical
+    checks.append(
+        {
+            "id": "termination",
+            "value": length,
+            "limit": critical,
+            "limit_field": "critical_length_mm",
+            "status": "fail" if over else "pass",
+            "note": (
+                "length exceeds the rule-of-thumb critical length; termination required"
+                if over
+                else "length is below the critical length; treat as lumped"
+            ),
+        }
+    )
+    spacing = net.get("spacing_mm")
+    height = net.get("height_mm")
+    if spacing is not None and height is not None and float(height) > 0:
+        ratio = result["crosstalk"]["spacing_to_height"]
+        checks.append(
+            {
+                "id": "crosstalk_3w",
+                "value": ratio,
+                "limit": 3.0,
+                "limit_field": "3w_rule_s_over_h",
+                "status": "pass" if ratio >= 3.0 else "fail",
+                "note": "s/h >= 3 keeps first-order coupling at or below 10 percent",
+            }
+        )
+    else:
+        checks.append(
+            {
+                "id": "crosstalk_3w",
+                "value": None,
+                "limit": 3.0,
+                "limit_field": "3w_rule_s_over_h",
+                "status": "not_evaluable",
+                "note": "input needs spacing_mm and height_mm",
+            }
+        )
+    return checks
+
+
 def evaluate(net: dict) -> dict:
     for key in ("rise_ns", "length_mm"):
         if key not in net:
@@ -101,10 +151,26 @@ def evaluate(net: dict) -> dict:
             microstrip_z0(float(net["width_mm"]), float(net["height_mm"]), float(net.get("thickness_mm", 0.035)), er),
             1,
         )
-    result["boundary"] = (
-        "Rule-of-thumb estimate. Real impedance, crosstalk, and eye behaviour need "
-        "the stackup, a field solver, and a measurement on the fabricated board."
-    )
+    checks = boundary_checks(net, result)
+    statuses = [entry["status"] for entry in checks]
+    evaluated = sum(1 for status in statuses if status != "not_evaluable")
+    if "fail" in statuses:
+        verdict = "fail"
+    elif evaluated:
+        verdict = "pass"
+    else:
+        verdict = "not_evaluable"
+    result["boundary"] = {
+        "verdict": verdict,
+        "boundary_version": BOUNDARY_VERSION,
+        "evaluated": evaluated,
+        "not_evaluable": statuses.count("not_evaluable"),
+        "checks": checks,
+        "not_modelled": [
+            "Rule-of-thumb estimate. Real impedance, crosstalk, and eye behaviour need "
+            "the stackup, a field solver, and a measurement on the fabricated board."
+        ],
+    }
     return result
 
 
@@ -153,7 +219,18 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result, indent=2))
     else:
         for key, value in result.items():
-            print(f"{key}: {value}")
+            if key == "boundary":
+                print(f"boundary: verdict={value['verdict']} (version {value['boundary_version']})")
+                for entry in value["checks"]:
+                    limit = "" if entry["limit"] is None else f" vs {entry['limit']}"
+                    print(
+                        f"  {entry['id']}: {entry['status']} — value {entry['value']}{limit} "
+                        f"({entry['limit_field']}) — {entry['note']}"
+                    )
+                for item in value["not_modelled"]:
+                    print(f"  not modelled: {item}")
+            else:
+                print(f"{key}: {value}")
     return 0
 
 

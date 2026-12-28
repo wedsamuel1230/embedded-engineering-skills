@@ -3,7 +3,7 @@ name: secure-update-and-keys
 description: Own signing, secure boot, key storage, anti-rollback, and key provisioning for embedded firmware updates. Use when a device receives updates it must authenticate, when keys must be stored or provisioned, or when a rollback path must resist downgrade attacks.
 license: MIT
 metadata:
-  version: 3.0.0
+  version: 3.2.0
   triggers:
     - signed firmware update
     - secure boot and root of trust

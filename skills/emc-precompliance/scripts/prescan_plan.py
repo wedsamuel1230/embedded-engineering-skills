@@ -17,6 +17,25 @@ import json
 import sys
 from pathlib import Path
 
+
+BOUNDARY_VERSION = "1"
+
+
+def not_evaluable_boundary(*not_modelled: str) -> dict:
+    """Procedural boundary: no threshold can be evaluated from the input."""
+    return {
+        "verdict": "not_evaluable",
+        "boundary_version": BOUNDARY_VERSION,
+        "evaluated": 0,
+        "not_evaluable": 0,
+        "checks": [],
+        "not_modelled": list(not_modelled),
+    }
+
+
+def boundary_text(boundary: dict) -> str:
+    return "; ".join(boundary["not_modelled"])
+
 PORT_IMMUNITY = {
     "usb": ("IEC 61000-4-2 contact discharge", "ESD array on D+/D- and VBUS"),
     "rs485": ("IEC 61000-4-2 and IEC 61000-4-4", "TVS plus common-mode choke, isolated transceiver preferred"),
@@ -95,7 +114,7 @@ def plan(product: dict) -> dict:
         "immunity": immunity,
         "filter": filter_target(float(product.get("clock_mhz", 0.0)), float(product.get("fastest_edge_ns", 0.0))),
         "pre_scan": pre_scan,
-        "boundary": (
+        "boundary": not_evaluable_boundary(
             "Test plan only. Pre-scan measurements and lab reports are the evidence; "
             "this file cannot certify CISPR, IEC, or any national approval."
         ),
@@ -135,7 +154,7 @@ def render(result: dict) -> str:
         "## Pre-scan checklist",
     ]
     lines += [f"{index}. {item}" for index, item in enumerate(result["pre_scan"], start=1)]
-    lines += ["", f"Boundary: {result['boundary']}"]
+    lines += ["", f"Boundary: {boundary_text(result['boundary'])}"]
     return "\n".join(lines)
 
 

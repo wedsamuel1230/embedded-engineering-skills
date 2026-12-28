@@ -3,7 +3,7 @@ name: safety-hazard-analysis
 description: Own hazard identification, safe-state definition, watchdog chain design, FMEA/FTA tables, and honest safety-integrity claims for embedded control. Use when a device can hurt someone or damage equipment, when a watchdog or safe state must be designed, or when a SIL/PL/ASIL claim is being made.
 license: MIT
 metadata:
-  version: 3.0.0
+  version: 3.2.0
   triggers:
     - hazard analysis or FMEA
     - safe state and watchdog chain

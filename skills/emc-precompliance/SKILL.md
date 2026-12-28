@@ -3,7 +3,7 @@ name: emc-precompliance
 description: Plan EMC pre-compliance work - filter corners, clamp and TVS choice, return-path review, and a pre-scan test plan - before booking a lab. Use when a product needs emissions or immunity preparation, a port needs protection, or a failing pre-scan must be turned into a bounded test.
 license: MIT
 metadata:
-  version: 3.0.0
+  version: 3.2.0
   triggers:
     - EMC pre-compliance or pre-scan
     - CISPR or IEC 61000 preparation

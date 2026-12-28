@@ -3,7 +3,7 @@ name: linux-sbc-runtime
 description: Own embedded Linux runtime design on single-board computers - systemd units, libgpiod, hardware watchdog, read-only rootfs, SD/eMMC wear, and image update. Use when a Raspberry Pi, CM5, or similar SBC must run unattended, survive power loss, or expose GPIO to an application.
 license: MIT
 metadata:
-  version: 3.0.0
+  version: 3.2.0
   triggers:
     - systemd service for a sensor daemon
     - GPIO access on Raspberry Pi or CM5

@@ -115,6 +115,28 @@ class RailBoundaryTests(unittest.TestCase):
         _, bumped = run_rail(dict(BUCK, i_out_max=2.1))
         self.assertNotEqual(bumped["input_sha256"], unordered_result["input_sha256"])
 
+    def test_receipt_names_its_criterion_version_and_canonicalization(self) -> None:
+        _, result = run_rail(BUCK)
+        self.assertEqual(result["boundary"]["boundary_version"], "1")
+        self.assertIn("sort_keys", result["canonicalization"])
+        self.assertEqual(result["boundary"]["boundary_version"], "1")
+
+    def test_missing_ambient_does_not_invent_a_junction_check(self) -> None:
+        rail = {
+            "topology": "ldo",
+            "vin_min": 5.0,
+            "vin_max": 5.5,
+            "vout": 3.3,
+            "i_out_max": 0.25,
+            "dropout_v": 0.35,
+            "theta_ja_c_per_w": 60.0,
+            "max_junction_c": 85.0,
+        }
+        _, result = run_rail(rail)
+        checks = {entry["id"]: entry for entry in result["boundary"]["checks"]}
+        self.assertEqual(checks["junction"]["status"], "not_evaluable")
+        self.assertIsNone(result["junction_estimate_c"])
+
     def test_unmodelled_claims_stay_explicit(self) -> None:
         completed = run("--example", "ldo", "--json")
         boundary = json.loads(completed.stdout)["boundary"]

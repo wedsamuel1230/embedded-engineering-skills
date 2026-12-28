@@ -18,6 +18,25 @@ import json
 import sys
 from pathlib import Path
 
+
+BOUNDARY_VERSION = "1"
+
+
+def not_evaluable_boundary(*not_modelled: str) -> dict:
+    """Procedural boundary: no threshold can be evaluated from the input."""
+    return {
+        "verdict": "not_evaluable",
+        "boundary_version": BOUNDARY_VERSION,
+        "evaluated": 0,
+        "not_evaluable": 0,
+        "checks": [],
+        "not_modelled": list(not_modelled),
+    }
+
+
+def boundary_text(boundary: dict) -> str:
+    return "; ".join(boundary["not_modelled"])
+
 EXAMPLE = {
     "panel": "ST7789",
     "width": 240,
@@ -96,8 +115,10 @@ def validate(profile: dict) -> dict:
         "valid": not problems,
         "problems": problems,
         "warnings": warnings,
-        "boundary": "profile check only; it does not prove the panel lights up. "
-                    "Photo evidence is still required.",
+        "boundary": not_evaluable_boundary(
+            "profile check only; it does not prove the panel lights up. "
+            "Photo evidence is still required."
+        ),
     }
 
 
@@ -122,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"problem: {item}")
         for item in result["warnings"]:
             print(f"warning: {item}")
-        print(result["boundary"])
+        print(boundary_text(result["boundary"]))
     return 0 if result["valid"] else 1
 
 

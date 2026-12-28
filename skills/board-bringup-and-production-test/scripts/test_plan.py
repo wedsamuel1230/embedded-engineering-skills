@@ -16,6 +16,25 @@ import json
 import sys
 from pathlib import Path
 
+
+BOUNDARY_VERSION = "1"
+
+
+def not_evaluable_boundary(*not_modelled: str) -> dict:
+    """Procedural boundary: no threshold can be evaluated from the input."""
+    return {
+        "verdict": "not_evaluable",
+        "boundary_version": BOUNDARY_VERSION,
+        "evaluated": 0,
+        "not_evaluable": 0,
+        "checks": [],
+        "not_modelled": list(not_modelled),
+    }
+
+
+def boundary_text(boundary: dict) -> str:
+    return "; ".join(boundary["not_modelled"])
+
 EXAMPLE = {
     "name": "SensorNode",
     "board": "esp32-c3-devkitc-02",
@@ -82,7 +101,7 @@ def build_plan(project: dict) -> dict:
         "programming": project.get("programming", "unspecified"),
         "plans": plans,
         "notes": extras,
-        "boundary": (
+        "boundary": not_evaluable_boundary(
             "Plan only. A row is hardware evidence when a fixture or a person records the measurement; "
             "an unticked row is not a pass."
         ),
@@ -106,7 +125,7 @@ def render(plan: dict) -> str:
         lines.append("## Project-specific notes")
         lines += [f"- {note}" for note in plan["notes"]]
         lines.append("")
-    lines.append(f"Boundary: {plan['boundary']}")
+    lines.append(f"Boundary: {boundary_text(plan['boundary'])}")
     return "\n".join(lines)
 
 

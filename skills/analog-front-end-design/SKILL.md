@@ -3,7 +3,7 @@ name: analog-front-end-design
 description: Own the analog conditioning chain for sensors - bridge, RTD, thermocouple, op-amp topology, PGA gain, excitation, CMRR, offset and drift budgets. Use when a measurement needs a defensible accuracy claim, a signal is too small or too noisy for the ADC, or a sensor chain must be designed rather than copied.
 license: MIT
 metadata:
-  version: 3.0.0
+  version: 3.2.0
   triggers:
     - design an analog front end
     - bridge, RTD, thermocouple, or load-cell conditioning

@@ -21,6 +21,78 @@ TYPE_WIDTH = {
     "u8": 1, "i8": 1, "u16": 2, "i16": 2, "u32": 4, "i32": 4, "f32": 4, "bit": 1,
 }
 MAX_REGISTERS = 65536
+BOUNDARY_VERSION = "1"
+
+
+def not_evaluable_boundary(*not_modelled: str) -> dict:
+    return {
+        "verdict": "not_evaluable",
+        "boundary_version": BOUNDARY_VERSION,
+        "evaluated": 0,
+        "not_evaluable": 0,
+        "checks": [],
+        "not_modelled": list(not_modelled),
+    }
+
+
+def boundary_text(boundary: dict) -> str:
+    return "; ".join(boundary["not_modelled"])
+
+
+def rs485_boundary(load: float, length_m: float, baud: int, length_rule: float | None) -> list[dict]:
+    checks = [
+        {
+            "id": "unit_load",
+            "value": load,
+            "limit": 32.0,
+            "limit_field": "32_ul_classic",
+            "status": "fail" if load > 32.0 else "pass",
+            "note": "nodes x unit_load must not exceed the classic 32 UL limit",
+        }
+    ]
+    if length_rule is None:
+        checks.append(
+            {
+                "id": "length_guideline",
+                "value": length_m,
+                "limit": None,
+                "limit_field": "length_guideline_m",
+                "status": "not_evaluable",
+                "note": "baud is zero, so no length guideline can be computed",
+            }
+        )
+    else:
+        checks.append(
+            {
+                "id": "length_guideline",
+                "value": length_m,
+                "limit": round(length_rule),
+                "limit_field": "length_guideline_m",
+                "status": "fail" if length_m > length_rule else "pass",
+                "note": "length x baud <= 10^7",
+            }
+        )
+    checks.append(
+        {
+            "id": "termination_length",
+            "value": length_m,
+            "limit": 1.0,
+            "limit_field": "termination_rule_m",
+            "status": "fail" if length_m > 1.0 else "pass",
+            "note": "termination required above 1 m",
+        }
+    )
+    checks.append(
+        {
+            "id": "termination_baud",
+            "value": baud,
+            "limit": 100000,
+            "limit_field": "termination_rule_baud",
+            "status": "fail" if baud > 100000 else "pass",
+            "note": "termination required above 100 kHz",
+        }
+    )
+    return checks
 
 
 def lint_registers(document: dict) -> dict:
@@ -56,7 +128,14 @@ def lint_registers(document: dict) -> dict:
                 occupied[address + offset] = str(register["name"])
         rows.append({"name": register["name"], "address": address, "type": register["type"], "span": width, "unit": register.get("unit", "MISSING"), "scale": register.get("scale", "MISSING")})
     rows.sort(key=lambda row: row["address"])
-    return {"mode": "registers", "registers": rows, "problems": problems, "boundary": "Static map lint only; verify with a real master and the device's actual endianness."}
+    return {
+        "mode": "registers",
+        "registers": rows,
+        "problems": problems,
+        "boundary": not_evaluable_boundary(
+            "Static map lint only; verify with a real master and the device's actual endianness."
+        ),
+    }
 
 
 def lint_can(document: dict) -> dict:
@@ -98,7 +177,14 @@ def lint_can(document: dict) -> dict:
                     used[bit] = str(signal["name"])
         rows.append({"id": f"{message_id:#x}", "name": message["name"], "dlc": dlc, "signals": len(message["signals"]), "bits_used": len(used)})
     rows.sort(key=lambda row: int(row["id"], 16))
-    return {"mode": "can", "messages": rows, "problems": problems, "boundary": "Map lint only; bus timing, transceiver, and termination need bench evidence."}
+    return {
+        "mode": "can",
+        "messages": rows,
+        "problems": problems,
+        "boundary": not_evaluable_boundary(
+            "Map lint only; bus timing, transceiver, and termination need bench evidence."
+        ),
+    }
 
 
 def rs485(nodes: int, length_m: float, baud: int, unit_load: float = 1.0) -> dict:
@@ -112,9 +198,20 @@ def rs485(nodes: int, length_m: float, baud: int, unit_load: float = 1.0) -> dic
         problems.append(f"unit load {load:.1f} exceeds the 32 UL classic limit; use half-load or quarter-load transceivers")
     if length_rule is not None and length_m > length_rule:
         problems.append(f"length {length_m} m exceeds the {length_rule:.0f} m guideline at {baud} baud (length x baud <= 10^7)")
+    checks = rs485_boundary(load, length_m, baud, length_rule)
+    statuses = [entry["status"] for entry in checks]
+    evaluated = sum(1 for status in statuses if status != "not_evaluable")
+    if "fail" in statuses:
+        verdict = "fail"
+    elif evaluated:
+        verdict = "pass"
+    else:
+        verdict = "not_evaluable"
     return {
         "mode": "rs485",
         "nodes": nodes,
+        "length_m": length_m,
+        "baud": baud,
         "unit_load_total": round(load, 2),
         "max_nodes_classic": int(max_load / unit_load) if unit_load else None,
         "recommended_termination_ohm": 120,
@@ -122,7 +219,16 @@ def rs485(nodes: int, length_m: float, baud: int, unit_load: float = 1.0) -> dic
         "bias_note": "add a failsafe bias network (one per segment) so the idle bus is a defined mark state",
         "length_guideline_m": None if length_rule is None else round(length_rule),
         "problems": problems,
-        "boundary": "Link budget only; stub length, cable impedance, and ground potential need measurement.",
+        "boundary": {
+            "verdict": verdict,
+            "boundary_version": BOUNDARY_VERSION,
+            "evaluated": evaluated,
+            "not_evaluable": statuses.count("not_evaluable"),
+            "checks": checks,
+            "not_modelled": [
+                "Link budget only; stub length, cable impedance, and ground potential need measurement."
+            ],
+        },
     }
 
 
@@ -167,6 +273,16 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{key}: {len(value)} finding(s)")
                 for item in value:
                     print(f"  - {item}")
+            elif key == "boundary":
+                print(f"boundary: verdict={value['verdict']}")
+                for entry in value["checks"]:
+                    limit = "" if entry["limit"] is None else f" vs {entry['limit']}"
+                    print(
+                        f"  {entry['id']}: {entry['status']} — value {entry['value']}{limit} "
+                        f"({entry['limit_field']}) — {entry['note']}"
+                    )
+                for item in value["not_modelled"]:
+                    print(f"  not modelled: {item}")
             else:
                 print(f"{key}: {value}")
     return 1 if result["problems"] else 0
