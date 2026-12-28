@@ -5,7 +5,7 @@
 `embedded-engineering-skills` — 27 agent skills for firmware and hardware work.
 Executable support is scoped to recorded framework, target and host fixtures.
 
-![Status](https://img.shields.io/badge/version-3.2.0-blue)
+![Status](https://img.shields.io/badge/version-3.3.0-blue)
 ![Skills](https://img.shields.io/badge/skills-27%20domains-brightgreen)
 ![Platform](https://img.shields.io/badge/platform-Arduino%20%7C%20embedded-blue)
 
@@ -102,8 +102,11 @@ inputs decide a threshold (`rail_calculator.py`, `critical_length.py`,
 `fail` / `not_evaluable`, and a missing limit is never a pass. A procedural
 boundary stays `not_evaluable` with its claims in `not_modelled`, not in a
 verified denominator. `rail_calculator.py` also records `input_sha256`, the
-`canonicalization` id and `boundary_version`, and with `--strict` exits 1 on
-`fail`. The output is a design estimate, never a measurement.
+`canonicalization` id and `boundary_version`; its `units` map gates the numeric
+checks (`UNIT_UNKNOWN` when missing, `UNIT_MISMATCH` when wrong) and
+`limit_meta` carries `as_of` / `fetched_at` into each check. Every check emits
+`method`, `range`, `sample_point` and `criterion_version`, and `--strict` exits
+1 on `fail`. The output is a design estimate, never a measurement.
 
 ## Skill inventory (27)
 

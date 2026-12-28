@@ -2,6 +2,26 @@ All notable changes to the **embedded-engineering-skills** project are documente
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-29
+
+### Added
+
+- `rail_calculator.py` takes `units` (per field) and `limit_meta`
+  (`as_of` / `fetched_at` per limit): a missing unit is `not_evaluable` with
+  `UNIT_UNKNOWN`, a mismatched unit is `fail` with `UNIT_MISMATCH`; checks echo
+  `as_of` / `fetched_at` (or `UNKNOWN`).
+- Every derived check carries the ledger columns `method`, `range`,
+  `sample_point` and `criterion_version`; `boundary_version` is 2 for
+  `rail_calculator.py`.
+- `critical_length.py` prints `assumptions` for defaults used (`er` 4.2,
+  `thickness_mm` 0.035) instead of applying them silently; `fieldbus_lint.py`
+  echoes `unit_load_per_node`.
+
+### Changed
+
+- README, skill docs, platform-support, CHANGELOG and version manifests updated
+  for 3.3.0.
+
 ## [3.2.0] - 2026-12-29
 
 ### Added

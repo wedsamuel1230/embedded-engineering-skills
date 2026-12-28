@@ -96,6 +96,11 @@ def boundary_checks(net: dict, result: dict) -> list[dict]:
             "limit": critical,
             "limit_field": "critical_length_mm",
             "status": "fail" if over else "pass",
+            "code": None,
+            "method": "critical_length_mm = rise_length_mm / 6",
+            "range": "mm",
+            "sample_point": "length_mm, rise_ns, er",
+            "criterion_version": BOUNDARY_VERSION,
             "note": (
                 "length exceeds the rule-of-thumb critical length; termination required"
                 if over
@@ -114,6 +119,11 @@ def boundary_checks(net: dict, result: dict) -> list[dict]:
                 "limit": 3.0,
                 "limit_field": "3w_rule_s_over_h",
                 "status": "pass" if ratio >= 3.0 else "fail",
+                "code": None,
+                "method": "spacing_to_height = spacing_mm / height_mm",
+                "range": "ratio (s/h)",
+                "sample_point": "spacing_mm, height_mm",
+                "criterion_version": BOUNDARY_VERSION,
                 "note": "s/h >= 3 keeps first-order coupling at or below 10 percent",
             }
         )
@@ -125,6 +135,11 @@ def boundary_checks(net: dict, result: dict) -> list[dict]:
                 "limit": 3.0,
                 "limit_field": "3w_rule_s_over_h",
                 "status": "not_evaluable",
+                "code": None,
+                "method": "spacing_to_height = spacing_mm / height_mm",
+                "range": "ratio (s/h)",
+                "sample_point": "spacing_mm, height_mm",
+                "criterion_version": BOUNDARY_VERSION,
                 "note": "input needs spacing_mm and height_mm",
             }
         )
@@ -135,7 +150,12 @@ def evaluate(net: dict) -> dict:
     for key in ("rise_ns", "length_mm"):
         if key not in net:
             raise ValueError(f"missing net field: {key}")
-    er = float(net.get("er", 4.2))
+    assumptions: list[str] = []
+    if "er" in net:
+        er = float(net["er"])
+    else:
+        er = 4.2
+        assumptions.append("er default 4.2 (FR-4)")
     result = termination_check(
         float(net["rise_ns"]),
         er,
@@ -147,10 +167,16 @@ def evaluate(net: dict) -> dict:
     if "spacing_mm" in net and "height_mm" in net:
         result["crosstalk"] = crosstalk_ratio(float(net["spacing_mm"]), float(net["height_mm"]))
     if all(key in net for key in ("width_mm", "height_mm")):
+        if "thickness_mm" in net:
+            thickness_mm = float(net["thickness_mm"])
+        else:
+            thickness_mm = 0.035
+            assumptions.append("thickness_mm default 0.035 mm (1 oz copper)")
         result["microstrip_z0_ohm"] = round(
-            microstrip_z0(float(net["width_mm"]), float(net["height_mm"]), float(net.get("thickness_mm", 0.035)), er),
+            microstrip_z0(float(net["width_mm"]), float(net["height_mm"]), thickness_mm, er),
             1,
         )
+    result["assumptions"] = assumptions
     checks = boundary_checks(net, result)
     statuses = [entry["status"] for entry in checks]
     evaluated = sum(1 for status in statuses if status != "not_evaluable")
@@ -178,7 +204,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rise-ns", type=float)
     parser.add_argument("--length-mm", type=float)
-    parser.add_argument("--er", type=float, default=4.2)
+    parser.add_argument("--er", type=float, help="substrate relative permittivity (default 4.2, listed in assumptions)")
     parser.add_argument("--z0", type=float, dest="z0_ohm")
     parser.add_argument("--driver-ohm", type=float)
     parser.add_argument("--multidrop", action="store_true")

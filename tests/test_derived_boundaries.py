@@ -62,6 +62,25 @@ class ProceduralBoundaryTests(unittest.TestCase):
                     self.assertIsInstance(item, str)
 
 
+class SchemaTests(unittest.TestCase):
+    def assert_boundary(self, boundary: dict) -> None:
+        self.assertTrue(SCHEMA_KEYS <= set(boundary), boundary.keys())
+        if boundary["verdict"] == "pass":
+            self.assertGreaterEqual(boundary["evaluated"], 1)
+            self.assertNotIn("fail", [entry["status"] for entry in boundary["checks"]])
+        for check in boundary["checks"]:
+            for key in ("id", "value", "limit", "limit_field", "status", "note", "method", "range", "sample_point", "criterion_version"):
+                self.assertIn(key, check, f"{check.get('id')} missing {key}")
+
+    def test_structured_boundaries_share_one_schema(self) -> None:
+        cases = [
+            run("signal-integrity-review/scripts/critical_length.py", "--rise-ns", "2", "--length-mm", "10", "--er", "4.2", "--json"),
+            run("industrial-fieldbus/scripts/fieldbus_lint.py", "--mode", "rs485", "--nodes", "2", "--length-m", "1", "--baud", "9600", "--json"),
+        ]
+        for completed in cases:
+            self.assert_boundary(payload(completed)["boundary"])
+
+
 class CriticalLengthBoundaryTests(unittest.TestCase):
     def test_short_trace_passes_termination_check_and_needs_crosstalk_inputs(self) -> None:
         result = payload(run("signal-integrity-review/scripts/critical_length.py",
@@ -97,6 +116,15 @@ class CriticalLengthBoundaryTests(unittest.TestCase):
         self.assertEqual(wide["boundary"]["evaluated"], 2)
 
 
+    def test_defaults_used_are_printed(self) -> None:
+        result = payload(run("signal-integrity-review/scripts/critical_length.py",
+                             "--rise-ns", "2", "--length-mm", "10", "--json"))
+        self.assertIn("er default 4.2 (FR-4)", result["assumptions"])
+        explicit = payload(run("signal-integrity-review/scripts/critical_length.py",
+                               "--rise-ns", "2", "--length-mm", "10", "--er", "4.2", "--json"))
+        self.assertEqual(explicit["assumptions"], [])
+
+
 class FieldbusBoundaryTests(unittest.TestCase):
     def test_rs485_overload_fails_unit_load(self) -> None:
         result = payload(run("industrial-fieldbus/scripts/fieldbus_lint.py",
@@ -114,6 +142,10 @@ class FieldbusBoundaryTests(unittest.TestCase):
         self.assertEqual(boundary["verdict"], "pass")
         self.assertEqual(boundary["evaluated"], 4)
         self.assertEqual(boundary["not_evaluable"], 0)
+        self.assertEqual(result["unit_load_per_node"], 1.0)
+        for check in boundary["checks"]:
+            self.assertIn("method", check)
+            self.assertIn("criterion_version", check)
 
     def test_register_map_is_not_evaluable_boundary(self) -> None:
         with tempfile.TemporaryDirectory() as temp:

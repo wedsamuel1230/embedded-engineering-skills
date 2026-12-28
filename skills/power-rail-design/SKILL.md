@@ -3,7 +3,7 @@ name: power-rail-design
 description: Own regulator topology, ripple, inductor choice, inrush, ORing, dissipation, and rail protection for embedded boards. Use when a design needs a buck, boost, LDO, or power mux decision, a ripple or thermal check, or protection against inrush and reverse current.
 license: MIT
 metadata:
-  version: 3.2.0
+  version: 3.3.0
   triggers:
     - buck, boost, or LDO for this rail
     - regulator ripple, inductor, or capacitor sizing
@@ -51,9 +51,17 @@ supply is `not_evaluable`, never `pass`; `verdict` is `pass` only when at least
 one check ran and none failed. `--strict` exits 1 on `fail`. Every result carries
 `input_sha256` (canonical JSON of the input) so a verdict can be tied to the exact
 numbers that produced it, plus `boundary_version` and the `canonicalization` id.
-The `junction` check requires `ambient_c` in the input — a missing ambient is
-`not_evaluable`, not 25 °C. Not modelled whatever the inputs: loop stability, the
-real board's thermal resistance, inrush through real parasitics.
+Give each input field a unit in `units` (for example `{"i_out_max": "A",
+"inductor_isat_a": "A"}`): a missing unit makes the check `not_evaluable` with
+code `UNIT_UNKNOWN`, a wrong unit makes it `fail` with `UNIT_MISMATCH`; a bare
+float never passes by default. Put datasheet provenance in `limit_meta` per
+limit field (`{"inductor_isat_a": {"as_of": "DS rev C 2024-03-01",
+"fetched_at": "2026-12-29"}}`); checks echo `as_of` / `fetched_at` and report
+`UNKNOWN` when absent. Each check also carries `method`, `range`,
+`sample_point`, `criterion_version`. The `junction` check requires `ambient_c`
+in the input — a missing ambient is `not_evaluable`, not 25 °C. Not modelled
+whatever the inputs: loop stability, the real board's thermal resistance,
+inrush through real parasitics.
 
 ## Rules that decide whether it works
 

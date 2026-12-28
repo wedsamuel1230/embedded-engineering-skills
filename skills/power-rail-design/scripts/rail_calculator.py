@@ -29,6 +29,15 @@ EXAMPLE = {
     "load_cap_uf": 10.0,
     "esr_ohm": 1.0,
     "max_junction_c": 85.0,
+    "units": {
+        "vin_min": "V", "vin_max": "V", "vout": "V", "i_out_max": "A",
+        "dropout_v": "V", "theta_ja_c_per_w": "°C/W", "ambient_c": "°C",
+        "max_junction_c": "°C",
+    },
+    "limit_meta": {
+        "dropout_v": {"as_of": "Example datasheet rev 1.0, 2026-01-15", "fetched_at": "2026-12-29"},
+        "max_junction_c": {"as_of": "Example datasheet rev 1.0, 2026-01-15", "fetched_at": "2026-12-29"},
+    },
 }
 
 BUCK_EXAMPLE = {
@@ -43,6 +52,15 @@ BUCK_EXAMPLE = {
     "load_cap_uf": 47.0,
     "inductor_isat_a": 3.0,
     "vout_ripple_budget_v": 0.05,
+    "units": {
+        "vin_min": "V", "vin_max": "V", "vout": "V", "i_out_max": "A",
+        "fsw_hz": "Hz", "inductor_uh": "uH", "load_cap_uf": "uF",
+        "inductor_isat_a": "A", "vout_ripple_budget_v": "V",
+    },
+    "limit_meta": {
+        "inductor_isat_a": {"as_of": "Example datasheet rev 1.0, 2026-01-15", "fetched_at": "2026-12-29"},
+        "vout_ripple_budget_v": {"as_of": "Example design budget, 2026-01-15", "fetched_at": "2026-12-29"},
+    },
 }
 
 REQUIRED = ("topology", "vin_min", "vin_max", "vout", "i_out_max")
@@ -110,7 +128,7 @@ NOT_MODELLED = (
     "inrush through real parasitics",
 )
 
-BOUNDARY_VERSION = "1"
+BOUNDARY_VERSION = "2"
 CANONICALIZATION = "json.dumps(sort_keys=True,separators=(',',':'),ensure_ascii=True)/utf-8"
 
 
@@ -119,33 +137,85 @@ def input_sha256(rail: dict) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+CHECK_UNITS = {
+    "inductor_saturation": {
+        "i_out_max": "A", "vout": "V", "vin_max": "V", "fsw_hz": "Hz",
+        "inductor_uh": "uH", "inductor_isat_a": "A",
+    },
+    "output_ripple": {
+        "vout": "V", "vin_max": "V", "fsw_hz": "Hz", "inductor_uh": "uH",
+        "load_cap_uf": "uF", "vout_ripple_budget_v": "V",
+    },
+    "headroom": {"vin_min": "V", "vout": "V", "dropout_v": "V"},
+    "junction": {
+        "vin_max": "V", "vout": "V", "i_out_max": "A", "theta_ja_c_per_w": "°C/W",
+        "ambient_c": "°C", "max_junction_c": "°C",
+    },
+}
+
+UNIT_ALIASES = {
+    "a": "A", "v": "V", "hz": "Hz", "uh": "uH", "uf": "uF",
+    "°c": "°C", "c": "°C", "degc": "°C",
+    "°c/w": "°C/W", "c/w": "°C/W", "degc/w": "°C/W",
+}
+
+
+def normalize_unit(unit: str) -> str:
+    text = str(unit).strip().replace("µ", "u").replace("μ", "u")
+    return UNIT_ALIASES.get(text.lower(), text)
+
+
+def unit_problems(rail: dict, check_id: str) -> tuple[list[str], list[str]]:
+    declared = rail.get("units") or {}
+    wrong: list[str] = []
+    missing: list[str] = []
+    for field, expected in CHECK_UNITS[check_id].items():
+        given = declared.get(field)
+        if given is None or not str(given).strip():
+            missing.append(field)
+        elif normalize_unit(given) != expected:
+            wrong.append(f"{field}: {given!r} (expected {expected})")
+    return wrong, missing
+
+
 def boundary_checks(rail: dict, result: dict) -> list[dict]:
     checks: list[dict] = []
+    meta = rail.get("limit_meta") if isinstance(rail.get("limit_meta"), dict) else {}
 
-    def add(check_id: str, value, limit_field: str, fail_if, note: str) -> None:
+    def add(check_id: str, value, limit_field: str, fail_if, note: str, *, method: str, unit_range: str, sample_point: str) -> None:
         limit = rail.get(limit_field)
-        if value is None or limit is None:
-            checks.append(
-                {
-                    "id": check_id,
-                    "value": value,
-                    "limit": limit,
-                    "limit_field": limit_field,
-                    "status": "not_evaluable",
-                    "note": f"input has no {limit_field}" if limit is None else "no computed value",
-                }
-            )
-            return
-        checks.append(
-            {
-                "id": check_id,
-                "value": value,
-                "limit": limit,
-                "limit_field": limit_field,
-                "status": "fail" if fail_if(value, limit) else "pass",
-                "note": note,
-            }
-        )
+        wrong, missing = unit_problems(rail, check_id)
+        limit_meta = meta.get(limit_field) if isinstance(meta.get(limit_field), dict) else {}
+        entry = {
+            "id": check_id,
+            "value": value,
+            "limit": limit,
+            "limit_field": limit_field,
+            "status": "",
+            "code": None,
+            "note": "",
+            "method": method,
+            "range": unit_range,
+            "sample_point": sample_point,
+            "criterion_version": BOUNDARY_VERSION,
+            "as_of": limit_meta.get("as_of") or "UNKNOWN",
+            "fetched_at": limit_meta.get("fetched_at") or "UNKNOWN",
+        }
+        if wrong:
+            entry["status"] = "fail"
+            entry["code"] = "UNIT_MISMATCH"
+            entry["note"] = "unit mismatch: " + "; ".join(wrong)
+        elif missing:
+            entry["status"] = "not_evaluable"
+            entry["code"] = "UNIT_UNKNOWN"
+            entry["note"] = "unit missing for: " + ", ".join(missing)
+        elif value is None or limit is None:
+            entry["status"] = "not_evaluable"
+            entry["note"] = f"input has no {limit_field}" if limit is None else "no computed value"
+        else:
+            entry["status"] = "fail" if fail_if(value, limit) else "pass"
+            entry["note"] = note
+        checks.append(entry)
 
     if result["topology"] == "buck":
         peak = round(rail["i_out_max"] + result["inductor_ripple_a"] / 2, 3)
@@ -155,6 +225,9 @@ def boundary_checks(rail: dict, result: dict) -> list[dict]:
             "inductor_isat_a",
             lambda value, limit: value >= limit,
             "peak = Iout_max + dIL/2; must stay below the saturation rating",
+            method="peak = Iout_max + dIL/2; dIL = Vout*(1-D)/(fsw*L), D = Vout/Vin_max",
+            unit_range="A (L uH, fsw Hz, V)",
+            sample_point="buck, Vin_max, Iout_max",
         )
         add(
             "output_ripple",
@@ -162,6 +235,9 @@ def boundary_checks(rail: dict, result: dict) -> list[dict]:
             "vout_ripple_budget_v",
             lambda value, limit: value >= limit,
             "dV must stay below the load ripple budget",
+            method="dV = dIL/(8*fsw*Cout)",
+            unit_range="V (Cout uF)",
+            sample_point="buck, Vin_max, Iout_max, load_cap_uf",
         )
     else:
         add(
@@ -170,6 +246,9 @@ def boundary_checks(rail: dict, result: dict) -> list[dict]:
             "dropout_v",
             lambda value, limit: value <= limit,
             "Vin_min - Vout must exceed dropout at peak load",
+            method="headroom = Vin_min - Vout",
+            unit_range="V",
+            sample_point="ldo, Vin_min",
         )
         add(
             "junction",
@@ -177,6 +256,9 @@ def boundary_checks(rail: dict, result: dict) -> list[dict]:
             "max_junction_c",
             lambda value, limit: value >= limit,
             "Tj = Tamb + P * theta_ja must stay below the junction limit",
+            method="Tj = Tamb + (Vin_max - Vout)*Iout_max*theta_ja",
+            unit_range="°C (theta °C/W, P W)",
+            sample_point="ldo, Vin_max, Iout_max, ambient_c",
         )
     return checks
 
