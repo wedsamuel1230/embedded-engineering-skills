@@ -39,7 +39,7 @@ def boundary_text(boundary: dict) -> str:
     return "; ".join(boundary["not_modelled"])
 
 
-def rs485_boundary(load: float, length_m: float, baud: int, length_rule: float | None) -> list[dict]:
+def rs485_boundary(load: float, length_m: float, baud: int, length_rule: float | None, unit_load: float = 1.0) -> list[dict]:
     checks = [
         {
             "id": "unit_load",
@@ -47,6 +47,11 @@ def rs485_boundary(load: float, length_m: float, baud: int, length_rule: float |
             "limit": 32.0,
             "limit_field": "32_ul_classic",
             "status": "fail" if load > 32.0 else "pass",
+            "code": None,
+            "method": "unit_load_total = nodes * unit_load_per_node",
+            "range": "UL (unit loads)",
+            "sample_point": f"nodes, unit_load_per_node={unit_load}",
+            "criterion_version": BOUNDARY_VERSION,
             "note": "nodes x unit_load must not exceed the classic 32 UL limit",
         }
     ]
@@ -58,6 +63,11 @@ def rs485_boundary(load: float, length_m: float, baud: int, length_rule: float |
                 "limit": None,
                 "limit_field": "length_guideline_m",
                 "status": "not_evaluable",
+                "code": None,
+                "method": "length * baud <= 10^7",
+                "range": "m, baud",
+                "sample_point": "length_m, baud",
+                "criterion_version": BOUNDARY_VERSION,
                 "note": "baud is zero, so no length guideline can be computed",
             }
         )
@@ -69,6 +79,11 @@ def rs485_boundary(load: float, length_m: float, baud: int, length_rule: float |
                 "limit": round(length_rule),
                 "limit_field": "length_guideline_m",
                 "status": "fail" if length_m > length_rule else "pass",
+                "code": None,
+                "method": "length * baud <= 10^7",
+                "range": "m, baud",
+                "sample_point": "length_m, baud",
+                "criterion_version": BOUNDARY_VERSION,
                 "note": "length x baud <= 10^7",
             }
         )
@@ -79,6 +94,11 @@ def rs485_boundary(load: float, length_m: float, baud: int, length_rule: float |
             "limit": 1.0,
             "limit_field": "termination_rule_m",
             "status": "fail" if length_m > 1.0 else "pass",
+            "code": None,
+            "method": "termination required when length > 1 m",
+            "range": "m",
+            "sample_point": "length_m",
+            "criterion_version": BOUNDARY_VERSION,
             "note": "termination required above 1 m",
         }
     )
@@ -89,6 +109,11 @@ def rs485_boundary(load: float, length_m: float, baud: int, length_rule: float |
             "limit": 100000,
             "limit_field": "termination_rule_baud",
             "status": "fail" if baud > 100000 else "pass",
+            "code": None,
+            "method": "termination required when baud > 100 kHz",
+            "range": "baud",
+            "sample_point": "baud",
+            "criterion_version": BOUNDARY_VERSION,
             "note": "termination required above 100 kHz",
         }
     )
@@ -198,7 +223,7 @@ def rs485(nodes: int, length_m: float, baud: int, unit_load: float = 1.0) -> dic
         problems.append(f"unit load {load:.1f} exceeds the 32 UL classic limit; use half-load or quarter-load transceivers")
     if length_rule is not None and length_m > length_rule:
         problems.append(f"length {length_m} m exceeds the {length_rule:.0f} m guideline at {baud} baud (length x baud <= 10^7)")
-    checks = rs485_boundary(load, length_m, baud, length_rule)
+    checks = rs485_boundary(load, length_m, baud, length_rule, unit_load)
     statuses = [entry["status"] for entry in checks]
     evaluated = sum(1 for status in statuses if status != "not_evaluable")
     if "fail" in statuses:
@@ -212,6 +237,7 @@ def rs485(nodes: int, length_m: float, baud: int, unit_load: float = 1.0) -> dic
         "nodes": nodes,
         "length_m": length_m,
         "baud": baud,
+        "unit_load_per_node": unit_load,
         "unit_load_total": round(load, 2),
         "max_nodes_classic": int(max_load / unit_load) if unit_load else None,
         "recommended_termination_ohm": 120,
@@ -239,7 +265,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--nodes", type=int)
     parser.add_argument("--length-m", type=float)
     parser.add_argument("--baud", type=int)
-    parser.add_argument("--unit-load", type=float, default=1.0)
+    parser.add_argument("--unit-load", type=float, default=1.0, help="unit load per transceiver (default 1.0; passed through to output and checks)")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     if args.mode == "rs485":
